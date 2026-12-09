@@ -461,7 +461,7 @@
       opacity: 0.85;
     }
 
-    /* Classic Browser Search Result Cards (matching screenshot layout) */
+    /* Classic Browser Search Result Cards */
     .results-feed {
       display: flex;
       flex-direction: column;
@@ -858,7 +858,7 @@
         </div>
       </article>
 
-      <!-- Main Web Search Results Feed (like Yandex/Google SERP cards) -->
+      <!-- Main Web Search Results Feed -->
       <div class="results-feed" id="webResultsFeed"></div>
 
       <!-- News Feed -->
@@ -1013,7 +1013,6 @@
       }
     }
 
-    // Build a classic browser SERP card: White Serif Title -> Favicon + Domain -> Blue-tinted Sans Snippet
     function createSerpCard({ title, url, domain, snippet, date }) {
       const a = document.createElement("a");
       a.className = "serp-card";
@@ -1078,7 +1077,6 @@
       }
     }
 
-    // Quick Links
     function renderQuickLinks() {
       const container = document.getElementById("quickLinksContainer");
       const links = getQuickLinks();
@@ -1168,7 +1166,6 @@
         .replace(/^\*\s+/gm, "• ");
     }
 
-    // Fetch real Google Search results + Gemini brief via Gemini Google Search Grounding
     async function fetchGeminiAndWebResults(query, searchId) {
       const bodyEl = document.getElementById("geminiBody");
       const footerEl = document.getElementById("geminiFooter");
@@ -1182,13 +1179,21 @@
           <a class="btn-outline" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Открыть Gemini ↗</a>
         `;
         document.getElementById("inlineSetupKeyBtn").addEventListener("click", () => openModal("settingsModal"));
-        // Without API key, populate web feed with live news cards so it's never empty
         return false;
       }
 
       bodyEl.innerHTML = `<div class="loading-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Gemini ищет в сети...</span></div>`;
       footerEl.innerHTML = `<a class="btn-outline" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Продолжить в Gemini ↗</a>`;
       webFeed.innerHTML = `<div class="card"><div class="loading-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Загружаем сайты по запросу...</span></div></div>`;
+
+      const sysPrompt = [
+        "Ты поисковый движок браузера The Browser. Используй Google Поиск и ответь СТРОГО в формате:",
+        "SUMMARY: <краткая точная справка 2-3 предложения на языке запроса>",
+        "---",
+        "SITES:",
+        "- <Точный заголовок страницы> | <домен.ru> | <краткое описание страницы 1-2 предложения>",
+        "(Перечисли 5-7 самых полезных реальных сайтов по запросу, включая официальные сайты и главные новостные порталы по теме)."
+      ].join("\n");
 
       try {
         const res = await fetch(
@@ -1199,14 +1204,7 @@
             body: JSON.stringify({
               tools: [{ google_search: {} }],
               system_instruction: {
-                parts: [{
-                  text: "Ты поисковый движок браузера The Browser. Используй Google Поиск и ответь СТРОГО в формате:
-SUMMARY: <краткая точная справка 2-3 предложения на языке запроса>
----
-SITES:
-- <Точный заголовок страницы> | <домен.ru> | <краткое описание страницы 1-2 предложения>
-(Перечисли 5-7 самых полезных реальных сайтов по запросу, включая официальные сайты и главные новостные порталы по теме)."
-                }]
+                parts: [{ text: sysPrompt }]
               },
               contents: [{ parts: [{ text: query }] }]
             })
@@ -1220,7 +1218,6 @@ SITES:
         const candidate = data?.candidates?.[0];
         const fullText = candidate?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
 
-        // Parse SUMMARY and SITES
         let summaryText = fullText;
         const parsedDescriptions = [];
         if (fullText.includes("SITES:")) {
@@ -1243,7 +1240,6 @@ SITES:
 
         bodyEl.innerHTML = summaryText ? formatGeminiText(summaryText) : "Готово.";
 
-        // Combine real Google Search grounding URLs with rich titles & snippets
         const chunks = candidate?.groundingMetadata?.groundingChunks || [];
         const webCards = [];
         const seenUrls = new Set();
@@ -1253,7 +1249,6 @@ SITES:
           if (!web?.uri || seenUrls.has(web.uri)) return;
           seenUrls.add(web.uri);
           const title = web.title || extractDomain(web.uri);
-          // Match with parsed description if possible
           const match = parsedDescriptions.find((d) =>
             title.toLowerCase().includes(d.domain.toLowerCase()) ||
             d.title.toLowerCase().includes(title.toLowerCase())
@@ -1266,7 +1261,6 @@ SITES:
           });
         });
 
-        // If groundingChunks had fewer items, add parsed sites with direct https://domain links
         parsedDescriptions.forEach((d) => {
           const already = webCards.some((c) => c.domain.toLowerCase() === d.domain.toLowerCase());
           if (!already && d.domain.includes(".")) {
@@ -1294,7 +1288,6 @@ SITES:
       }
     }
 
-    // Fetch Live News Cards (Google News RSS)
     async function fetchLiveNews(query, searchId, alsoFillWebIfEmpty) {
       const newsFeed = document.getElementById("newsResultsFeed");
       const webFeed = document.getElementById("webResultsFeed");
@@ -1355,7 +1348,6 @@ SITES:
       }
     }
 
-    // Show Search Results View
     async function showResults(query) {
       currentSearchId += 1;
       const searchId = currentSearchId;
@@ -1385,7 +1377,6 @@ SITES:
         const gotWeb = await fetchGeminiAndWebResults(query, searchId);
         if (!gotWeb && searchId === currentSearchId) {
           await newsPromise;
-          // Copy news cards to web feed as fallback
           document.getElementById("webResultsFeed").innerHTML = document.getElementById("newsResultsFeed").innerHTML;
         }
       } else {
@@ -1416,7 +1407,6 @@ SITES:
       showResults(query);
     }
 
-    // Modals
     function openModal(id) {
       if (id === "historyModal") renderHistory();
       if (id === "settingsModal") {
@@ -1430,7 +1420,6 @@ SITES:
       document.getElementById(id).classList.remove("open");
     }
 
-    // Event Listeners
     const homeInput = document.getElementById("homeSearchInput");
     const homeClear = document.getElementById("homeClearBtn");
 
@@ -1513,7 +1502,6 @@ SITES:
       showToast("Настройки сохранены");
     });
 
-    // Init
     renderQuickLinks();
   </script>
 </body>
