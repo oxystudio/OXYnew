@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FlowSpace — Workspace, Code Simulator & AI</title>
+  <title>index</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,13 +29,14 @@
   </script>
 
   <style>
-    /* ==================== STRICT MONOCHROME APPLE/iPadOS PALETTE ==================== */
+    /* ==================== STRICT APPLE / iPadOS MONOCHROME PALETTE ==================== */
     :root {
       --bg-main: #0A0A0B;
       --bg-sidebar: #111113;
       --bg-panel: #141416;
       --bg-card: #161618;
       --bg-elevated: #1C1C1E;
+      --bg-input: #141416;
       --bg-hover: #242427;
       --bg-active: #2C2C2E;
       --border-subtle: rgba(255, 255, 255, 0.08);
@@ -44,9 +45,9 @@
       --text-secondary: #8E8E93;
       --text-muted: #636366;
       --btn-primary-bg: #E5E5EA;
-      --btn-primary-text: #0D0D0F;
+      --btn-primary-text: #0A0A0B;
       --btn-primary-hover: #FFFFFF;
-      --dock-bg: rgba(22, 22, 24, 0.82);
+      --dock-bg: rgba(22, 22, 24, 0.84);
       --dock-active-bg: #323236;
       --dock-active-text: #F5F5F7;
       --bubble-user-bg: #2C2C2E;
@@ -65,6 +66,7 @@
       --bg-panel: #FFFFFF;
       --bg-card: #FFFFFF;
       --bg-elevated: #F2F2F5;
+      --bg-input: #F5F5F7;
       --bg-hover: #E8E8EC;
       --bg-active: #E5E5EA;
       --border-subtle: rgba(0, 0, 0, 0.08);
@@ -104,6 +106,17 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* Fix Safari / iOS / Chrome yellow autofill background */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px var(--bg-input) inset !important;
+      -webkit-text-fill-color: var(--text-primary) !important;
+      caret-color: var(--text-primary) !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
     .surface-sidebar {
       background-color: var(--bg-sidebar);
       border-color: var(--border-subtle);
@@ -134,12 +147,8 @@
       color: var(--btn-primary-text);
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
-    .btn-primary:hover {
-      background-color: var(--btn-primary-hover);
-    }
-    .btn-primary:active {
-      transform: scale(0.97);
-    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); }
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-secondary {
       background-color: var(--bg-elevated);
@@ -147,9 +156,7 @@
       border: 1px solid var(--border-subtle);
       transition: background-color 0.15s ease;
     }
-    .btn-secondary:hover {
-      background-color: var(--bg-hover);
-    }
+    .btn-secondary:hover { background-color: var(--bg-hover); }
 
     .chip-btn {
       background-color: var(--chip-bg);
@@ -184,7 +191,7 @@
     }
 
     .mono-input {
-      background-color: transparent;
+      background-color: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
     }
@@ -241,10 +248,10 @@
     <div class="h-16 px-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
       <div class="flex items-center gap-2.5 overflow-hidden">
         <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">
-          FS
+          A
         </div>
         <div class="sidebar-label truncate">
-          <div class="font-semibold text-sm tracking-tight leading-tight">FlowSpace</div>
+          <div class="font-semibold text-sm tracking-tight leading-tight">Anything</div>
           <div class="text-[11px]" style="color: var(--text-secondary);" data-i18n="workspaceSubtitle">Рабочее пространство</div>
         </div>
       </div>
@@ -272,7 +279,7 @@
       </button>
       <button data-nav="ai" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
         <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-        <span class="sidebar-label truncate" data-i18n="navAi">ИИ-Агент</span>
+        <span class="sidebar-label truncate">Anything AI</span>
       </button>
       <div class="pt-3 mt-3 border-t" style="border-color: var(--border-subtle);">
         <button data-nav="settings" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
@@ -284,7 +291,7 @@
 
     <div class="p-3 border-t" style="border-color: var(--border-subtle);">
       <button onclick="navigateTo('settings')" class="w-full flex items-center gap-2.5 p-2 rounded-xl surface-hover transition text-left">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 surface-elevated" id="sidebarAvatar">G</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 surface-elevated" id="sidebarAvatar">A</div>
         <div class="sidebar-label min-w-0 flex-1">
           <div class="text-xs font-medium truncate" id="sidebarUserName">Гость</div>
           <div class="flex items-center gap-1.5 text-[11px]" style="color: var(--text-secondary);">
@@ -302,7 +309,7 @@
     <!-- Top Header -->
     <header class="h-14 md:h-16 px-4 md:px-6 flex items-center justify-between border-b shrink-0 surface-panel z-10">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="md:hidden w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">FS</div>
+        <div class="md:hidden w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">A</div>
         <h1 id="headerTitle" class="text-base md:text-lg font-semibold tracking-tight truncate" data-i18n="navHome">Главная</h1>
       </div>
 
@@ -313,7 +320,7 @@
         </button>
         <button id="toggleAiDrawerBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline" data-i18n="askAi">Спросить ИИ</span>
+          <span class="hidden sm:inline">Anything AI</span>
         </button>
       </div>
     </header>
@@ -328,8 +335,8 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <p class="text-xs uppercase tracking-wider font-medium mb-1" style="color: var(--text-secondary);" id="homeDateText"></p>
-              <h2 class="text-2xl md:text-3xl font-bold tracking-tight" data-i18n="welcomeTitle">Добро пожаловать</h2>
-              <p class="text-sm mt-1" style="color: var(--text-secondary);" data-i18n="welcomeSub">Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и бесплатный ИИ.</p>
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Anything</h2>
+              <p class="text-sm mt-1" style="color: var(--text-secondary);" data-i18n="welcomeSub">Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и Anything AI.</p>
             </div>
             <div class="flex gap-2">
               <button onclick="triggerFileUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl btn-secondary text-xs font-medium">
@@ -376,7 +383,7 @@
                   <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
                   <span class="text-2xl font-bold" id="statAi">0</span>
                 </div>
-                <div class="text-sm font-medium" data-i18n="statAiLabel">Сообщения ИИ</div>
+                <div class="text-sm font-medium">Anything AI</div>
                 <div class="text-xs mt-0.5" style="color: var(--text-secondary);" data-i18n="statAiSub">ИИ-помощник</div>
               </div>
             </div>
@@ -400,7 +407,7 @@
               </button>
               <button onclick="navigateTo('ai')" class="surface-card p-4 flex flex-col items-start gap-2.5 surface-hover transition text-left">
                 <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4"></i></div>
-                <span class="text-xs font-medium" data-i18n="qaAskAi">Спросить ИИ</span>
+                <span class="text-xs font-medium">Anything AI</span>
               </button>
             </div>
           </div>
@@ -459,7 +466,6 @@
         <!-- ==================== 2B. DEDICATED FILE VIEWER & LIVE CODE STUDIO ==================== -->
         <section id="screen-viewer" class="screen hidden max-w-7xl mx-auto animate-fade">
           <div class="flex flex-col h-[calc(100dvh-10.2rem)] gap-3">
-            <!-- Top Viewer Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <button onclick="navigateTo('files')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary shrink-0">
@@ -469,11 +475,8 @@
                 <span id="viewerFileBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold uppercase surface-elevated shrink-0">HTML</span>
                 <h2 id="viewerFileName" class="text-sm font-semibold truncate">index.html</h2>
               </div>
-
               <div class="flex flex-wrap items-center gap-2" id="viewerTopActions"></div>
             </div>
-
-            <!-- Dynamic Viewer Workspace -->
             <div id="viewerWorkspace" class="flex-1 min-h-0 flex flex-col lg:flex-row gap-3"></div>
           </div>
         </section>
@@ -481,7 +484,6 @@
         <!-- ==================== 3. SIMPLE PLAIN-TEXT NOTES SCREEN ==================== -->
         <section id="screen-notes" class="screen hidden max-w-6xl mx-auto animate-fade">
           <div class="flex flex-col md:flex-row gap-4 h-[calc(100dvh-10.2rem)]">
-            <!-- Notes List -->
             <div class="w-full md:w-64 shrink-0 surface-card flex flex-col overflow-hidden max-h-44 md:max-h-none">
               <div class="p-3 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
                 <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="allNotes">Все заметки</span>
@@ -492,14 +494,13 @@
               <div id="notesList" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
             </div>
 
-            <!-- Plain Text Note Editor -->
             <div class="flex-1 surface-card flex flex-col overflow-hidden">
               <div class="px-4 py-2.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
                 <span id="noteSaveStatus" class="text-xs" style="color: var(--text-secondary);" data-i18n="saved">Сохранено</span>
                 <div class="flex items-center gap-2">
                   <button onclick="toggleAiSidePanel(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="askAi">Спросить ИИ</span>
+                    <span>Anything AI</span>
                   </button>
                   <button onclick="deleteCurrentNote()" class="p-1.5 rounded-lg surface-hover transition" style="color: var(--text-secondary);" title="Delete Note">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -514,7 +515,7 @@
           </div>
         </section>
 
-        <!-- ==================== 4. INTERACTIVE PROJECT BOARD (ДОСКА) ==================== -->
+        <!-- ==================== 4. INTERACTIVE PROJECT BOARD ==================== -->
         <section id="screen-board" class="screen hidden max-w-7xl mx-auto animate-fade">
           <div class="flex flex-col h-[calc(100dvh-10.2rem)] gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -537,7 +538,7 @@
           </div>
         </section>
 
-        <!-- ==================== 5. FULL-SCREEN AI AGENT CHAT ==================== -->
+        <!-- ==================== 5. FULL-SCREEN ANYTHING AI CHAT ==================== -->
         <section id="screen-ai" class="screen hidden max-w-4xl mx-auto animate-fade">
           <div class="surface-card flex flex-col h-[calc(100dvh-10.2rem)] overflow-hidden">
             <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
@@ -546,14 +547,13 @@
                   <i data-lucide="sparkles" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <div class="text-sm font-semibold" data-i18n="aiAgentTitle">ИИ-Агент FlowSpace</div>
+                  <div class="text-sm font-semibold">Anything AI</div>
                   <div class="text-[11px]" style="color: var(--text-secondary);" id="aiModelIndicator">Бесплатный ИИ (Автовыбор)</div>
                 </div>
               </div>
               <button onclick="clearAiHistory()" class="px-3 py-1.5 rounded-xl text-xs btn-secondary" data-i18n="clearChat">Очистить чат</button>
             </div>
 
-            <!-- Quick Chips in Full Chat -->
             <div class="px-4 py-2.5 border-b flex flex-wrap gap-1.5" style="border-color: var(--border-subtle);">
               <button onclick="sendPresetPrompt('full', 'Создай красивую современную HTML-страницу портфолио с тёмной монохромной темой в стиле Apple. Верни полный код в блоке ```html.')" class="px-3 py-1.5 rounded-lg text-[11px] font-medium chip-btn" data-i18n="chipCreateHtml">Создай красивую HTML-страницу</button>
               <button onclick="sendPresetPrompt('full', 'Предложи 5 интересных идей для минималистичного веб-проекта на GitHub Pages.')" class="px-3 py-1.5 rounded-lg text-[11px] font-medium chip-btn" data-i18n="chipProjectIdeas">Идеи для проекта</button>
@@ -563,7 +563,7 @@
 
             <div class="p-3 md:p-4 border-t" style="border-color: var(--border-subtle);">
               <div class="flex items-end gap-2">
-                <textarea id="fullAiInput" rows="1" class="flex-1 px-4 py-3 rounded-xl text-sm mono-input resize-none max-h-32" placeholder="Спросите что угодно или попросите написать HTML-страницу..." data-i18n-placeholder="aiPlaceholder"></textarea>
+                <textarea id="fullAiInput" rows="1" class="flex-1 px-4 py-3 rounded-xl text-sm mono-input resize-none max-h-32" placeholder="Спросите Anything AI или попросите написать HTML-страницу..." data-i18n-placeholder="aiPlaceholder"></textarea>
                 <button onclick="sendAiMessage('full')" class="p-3 rounded-xl btn-primary shrink-0">
                   <i data-lucide="arrow-up" class="w-4 h-4"></i>
                 </button>
@@ -572,34 +572,97 @@
           </div>
         </section>
 
-        <!-- ==================== 6. SETTINGS & PROFILE ==================== -->
+        <!-- ==================== 6. SETTINGS, ACCOUNT & FREE CLOUD SYNC ==================== -->
         <section id="screen-settings" class="screen hidden max-w-3xl mx-auto space-y-5 animate-fade">
+
+          <!-- Account Card -->
           <div class="surface-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl surface-elevated flex items-center justify-center text-lg font-bold" id="settingsAvatar">G</div>
-                <div>
-                  <div class="font-semibold text-base" id="settingsUserName">Гостевой режим</div>
-                  <div class="text-xs font-mono mt-0.5" style="color: var(--text-secondary);" id="settingsUserId">UID: local</div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl surface-elevated flex items-center justify-center text-lg font-bold shrink-0" id="settingsAvatar">A</div>
+                <div class="min-w-0">
+                  <div class="font-semibold text-base truncate" id="settingsUserName">Гостевой режим</div>
+                  <div class="text-xs font-mono mt-0.5 truncate" style="color: var(--text-secondary);" id="settingsUserId">ID: guest</div>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-medium surface-elevated" id="settingsSyncBadge" data-i18n="syncReady">Активно</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium surface-elevated shrink-0" id="settingsSyncBadge" data-i18n="syncReady">Готово</span>
             </div>
 
-            <div class="pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
-              <p class="text-xs" style="color: var(--text-secondary);" data-i18n="authDesc">Войдите или создайте аккаунт для облачной синхронизации заметок, кода, доски и чата с ИИ между устройствами.</p>
+            <!-- Auth Form (Shown when Guest) -->
+            <div id="authFormBlock" class="pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
+              <p class="text-xs" style="color: var(--text-secondary);" data-i18n="authDesc">Создайте аккаунт или войдите, чтобы сохранить личное пространство (файлы, заметки, доску и чаты Anything AI) и синхронизировать его между устройствами.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input id="authEmail" type="email" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Email" />
-                <input id="authPassword" type="password" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Пароль (мин. 6 симв.)" data-i18n-placeholder="passwordPlaceholder" />
+                <input id="authEmail" type="email" autocomplete="email" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Email" />
+                <input id="authPassword" type="password" autocomplete="current-password" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Пароль (мин. 6 симв.)" data-i18n-placeholder="passwordPlaceholder" />
               </div>
               <div class="flex flex-wrap gap-2">
                 <button onclick="handleEmailSignIn()" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="signIn">Войти</button>
                 <button onclick="handleEmailSignUp()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signUp">Регистрация</button>
-                <button id="signOutBtn" onclick="handleSignOut()" class="hidden px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signOut">Выйти</button>
+              </div>
+            </div>
+
+            <!-- Logged-in Account Actions + Collapsible Free Cloud Sync (0 ₽) -->
+            <div id="loggedInBlock" class="hidden pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="toggleCloudSyncPanel()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary">
+                  <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="cloudSyncTitle">Облачная синхронизация (0 ₽)</span>
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5" id="cloudSyncChevron"></i>
+                </button>
+                <button onclick="handleSignOut()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signOut">Выйти</button>
+              </div>
+
+              <!-- Collapsible Cloud Sync Panel -->
+              <div id="cloudSyncPanel" class="hidden space-y-4 pt-3 border-t" style="border-color: var(--border-subtle);">
+                <!-- 1. GitHub Gist Sync -->
+                <div class="p-4 rounded-xl surface-elevated space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-semibold">GitHub Gist Sync (0 ₽)</div>
+                      <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);" data-i18n="gistDesc">Синхронизация iPhone, iPad и ПК через приватный Gist (anything-sync.json). Нужен бесплатный токен GitHub с правом gist.</div>
+                    </div>
+                  </div>
+                  <input id="gistTokenInput" type="password" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono mono-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="flex items-center gap-2 text-xs cursor-pointer">
+                      <input type="checkbox" id="gistAutoSyncCheck" class="accent-zinc-400 rounded" />
+                      <span style="color: var(--text-secondary);" data-i18n="autoSync">Автосинхронизация</span>
+                    </label>
+                    <div class="flex gap-2">
+                      <button onclick="saveGistSettings()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="save">Сохранить</button>
+                      <button onclick="syncWithGitHubGist(true)" class="px-3.5 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="syncNow">Синхронизировать сейчас</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Custom Firebase Config -->
+                <div class="p-4 rounded-xl surface-elevated space-y-2.5">
+                  <div class="text-xs font-semibold">Firebase Config (Опционально)</div>
+                  <div class="text-[11px]" style="color: var(--text-secondary);" data-i18n="fbCustomDesc">Вставьте JSON-конфиг вашего бесплатного проекта Firebase для синхронизации в реальном времени.</div>
+                  <textarea id="customFbConfigInput" rows="3" class="w-full px-3 py-2 rounded-xl text-[11px] font-mono mono-input resize-none" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+                  <div class="flex gap-2">
+                    <button onclick="saveCustomFirebaseConfig()" class="px-3.5 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="connectFirebase">Подключить Firebase</button>
+                    <button onclick="clearCustomFirebaseConfig()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="reset">Сбросить</button>
+                  </div>
+                </div>
+
+                <!-- 3. Backup Export / Import -->
+                <div class="p-4 rounded-xl surface-elevated flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-semibold" data-i18n="backupTitle">Резервная копия (JSON)</div>
+                    <div class="text-[11px]" style="color: var(--text-secondary);" data-i18n="backupDesc">Экспорт или перенос всего рабочего пространства в один клик.</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="exportWorkspaceJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="exportBtn">Экспорт</button>
+                    <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="importBtn">Импорт</button>
+                    <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- Appearance & Language -->
           <div class="surface-card p-5 space-y-4">
             <h3 class="text-sm font-semibold" data-i18n="appearance">Внешний вид и язык</h3>
             <div class="flex items-center justify-between py-1">
@@ -623,9 +686,10 @@
             </div>
           </div>
 
+          <!-- Anything AI Settings -->
           <div class="surface-card p-5 space-y-4">
             <div>
-              <h3 class="text-sm font-semibold" data-i18n="aiEngineTitle">Настройки ИИ-Агента</h3>
+              <h3 class="text-sm font-semibold" data-i18n="aiEngineTitle">Настройки Anything AI</h3>
               <p class="text-xs mt-0.5" style="color: var(--text-secondary);" data-i18n="aiEngineDesc">По умолчанию работает бесплатный ИИ без ключа (включая GitHub Pages). При желании можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.</p>
             </div>
             <div class="flex gap-2">
@@ -654,12 +718,12 @@
 
       </main>
 
-      <!-- ==================== COLLAPSIBLE AI SIDE PANEL (Context-Aware) ==================== -->
+      <!-- ==================== COLLAPSIBLE ANYTHING AI SIDE PANEL ==================== -->
       <aside id="aiSidePanel" class="hidden w-full sm:w-80 lg:w-96 shrink-0 border-l surface-panel flex-col h-full absolute sm:relative right-0 top-0 z-30">
         <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span class="text-sm font-semibold" data-i18n="aiAssistant">ИИ-Помощник</span>
+            <span class="text-sm font-semibold">Anything AI</span>
           </div>
           <button onclick="toggleAiSidePanel(false)" class="p-1.5 rounded-lg surface-hover">
             <i data-lucide="x" class="w-4 h-4"></i>
@@ -678,7 +742,7 @@
 
         <div class="p-3 border-t pb-20 sm:pb-3" style="border-color: var(--border-subtle);">
           <div class="flex items-end gap-2">
-            <textarea id="sideAiInput" rows="1" class="flex-1 px-3 py-2 rounded-xl text-xs mono-input resize-none max-h-24" placeholder="Напишите задачу для ИИ..." data-i18n-placeholder="aiSidePlaceholder"></textarea>
+            <textarea id="sideAiInput" rows="1" class="flex-1 px-3 py-2 rounded-xl text-xs mono-input resize-none max-h-24" placeholder="Напишите задачу для Anything AI..." data-i18n-placeholder="aiSidePlaceholder"></textarea>
             <button onclick="sendAiMessage('side')" class="p-2.5 rounded-xl btn-primary shrink-0">
               <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
             </button>
@@ -694,7 +758,7 @@
         <button data-nav="files" class="dock-item p-2.5 rounded-full transition" title="Files"><i data-lucide="folder-open" class="w-5 h-5"></i></button>
         <button data-nav="notes" class="dock-item p-2.5 rounded-full transition" title="Notes"><i data-lucide="file-text" class="w-5 h-5"></i></button>
         <button data-nav="board" class="dock-item p-2.5 rounded-full transition" title="Board"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></button>
-        <button data-nav="ai" class="dock-item p-2.5 rounded-full transition" title="AI Agent"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
+        <button data-nav="ai" class="dock-item p-2.5 rounded-full transition" title="Anything AI"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
         <button data-nav="settings" class="dock-item p-2.5 rounded-full transition" title="Settings"><i data-lucide="settings" class="w-5 h-5"></i></button>
       </nav>
     </div>
@@ -702,7 +766,6 @@
 
   <!-- ==================== TRUE 100vw x 100vh FULLSCREEN PREVIEW OVERLAY ==================== -->
   <div id="fullscreenOverlay" class="hidden fixed inset-0 w-screen h-screen z-[9999] flex flex-col" style="background: #0A0A0B;">
-    <!-- Minimal Floating Monochrome Top Bar -->
     <div class="h-14 px-4 flex items-center justify-between border-b shrink-0" style="background: rgba(20,20,22,0.92); backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.08); color: #F5F5F7;">
       <div class="flex items-center gap-2.5 min-w-0">
         <button onclick="closeFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition" style="background: #2C2C2E; color: #F5F5F7;">
@@ -712,7 +775,6 @@
         <span id="fsFileName" class="text-xs font-mono truncate opacity-75">index.html</span>
       </div>
 
-      <!-- Viewport Switcher (Shown for HTML/CSS/JS) -->
       <div id="fsViewportControls" class="hidden sm:flex items-center gap-1 p-1 rounded-xl" style="background: #1C1C1E; border: 1px solid rgba(255,255,255,0.08);">
         <button onclick="setFullscreenViewport('full')" id="fsVpFull" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">100%</button>
         <button onclick="setFullscreenViewport('desktop')" id="fsVpDesktop" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">1280px</button>
@@ -724,20 +786,17 @@
         <button id="fsReloadBtn" onclick="reloadFullscreenPreview()" class="p-2 rounded-xl transition" style="background: #1C1C1E; color: #F5F5F7;" title="Reload">
           <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
         </button>
-        <button id="fsNewTabBtn" onclick="openPreviewInNewTab()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition" style="background: #E5E5EA; color: #0D0D0F;">
+        <button id="fsNewTabBtn" onclick="openPreviewInNewTab()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition" style="background: #E5E5EA; color: #0A0A0B;">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" data-i18n="openInNewTab">В новой вкладке</span>
         </button>
       </div>
     </div>
 
-    <!-- Fullscreen Content Container -->
     <div id="fullscreenBody" class="flex-1 w-full h-full flex items-center justify-center overflow-auto" style="background: #0A0A0B;"></div>
   </div>
 
   <!-- ==================== MODALS ==================== -->
-
-  <!-- New File Modal -->
   <div id="newFileModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-md p-5 space-y-4 animate-fade">
       <div class="flex items-center justify-between">
@@ -751,7 +810,7 @@
         </div>
         <div>
           <label class="text-xs block mb-1" style="color: var(--text-secondary);" data-i18n="fileType">Формат</label>
-          <select id="newFileType" class="w-full px-3.5 py-2.5 rounded-xl text-sm mono-input" style="background: var(--bg-elevated);">
+          <select id="newFileType" class="w-full px-3.5 py-2.5 rounded-xl text-sm mono-input">
             <option value="html">HTML (.html) — с превью браузера</option>
             <option value="css">CSS (.css) — с живой витриной стилей</option>
             <option value="js">JavaScript (.js) — с консолью вывода</option>
@@ -768,7 +827,6 @@
     </div>
   </div>
 
-  <!-- Board Asset Picker Modal -->
   <div id="boardAssetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-lg max-h-[80dvh] flex flex-col overflow-hidden animate-fade">
       <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
@@ -779,7 +837,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="hidden fixed top-5 right-5 z-[10000] px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl animate-fade" style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong);"></div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
@@ -811,14 +868,11 @@
         navFiles: "Документы / Файлы",
         navNotes: "Заметки",
         navBoard: "Доска проекта",
-        navAi: "ИИ-Агент",
         navSettings: "Настройки",
         syncReady: "Готово к работе",
         syncSynced: "Синхронизировано",
         syncSaving: "Сохранение...",
-        askAi: "Спросить ИИ",
-        welcomeTitle: "Добро пожаловать",
-        welcomeSub: "Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и бесплатный ИИ.",
+        welcomeSub: "Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и Anything AI.",
         upload: "Загрузить файл",
         newFile: "+ Новый файл",
         overview: "Обзор",
@@ -828,13 +882,11 @@
         statNotesSub: "Тексты и идеи",
         statBoardLabel: "Карточки доски",
         statBoardSub: "Пространство проекта",
-        statAiLabel: "Сообщения ИИ",
         statAiSub: "ИИ-помощник",
         quickAccess: "Быстрый доступ",
         qaUpload: "Загрузить файл",
         qaNewHtml: "Новый HTML",
         qaOpenBoard: "Открыть доску",
-        qaAskAi: "Спросить ИИ",
         recentActivity: "Недавние файлы и заметки",
         searchFiles: "Поиск файлов...",
         filterAll: "Все",
@@ -851,22 +903,32 @@
         addTextCard: "Текстовая карточка",
         addFileToBoard: "Прикрепить файл / фото",
         boardHint: "Перетаскивайте карточки свободно по доске",
-        aiAgentTitle: "ИИ-Агент FlowSpace",
         clearChat: "Очистить чат",
-        aiPlaceholder: "Спросите что угодно или попросите написать HTML-страницу...",
-        aiSidePlaceholder: "Напишите задачу для ИИ...",
-        aiAssistant: "ИИ-Помощник",
+        aiPlaceholder: "Спросите Anything AI или попросите написать HTML-страницу...",
+        aiSidePlaceholder: "Напишите задачу для Anything AI...",
         includeContext: "Учитывать открытый файл / заметку",
-        authDesc: "Войдите или создайте аккаунт для облачной синхронизации заметок, кода, доски и чата с ИИ между устройствами.",
+        authDesc: "Создайте аккаунт или войдите, чтобы сохранить личное пространство (файлы, заметки, доску и чаты Anything AI) и синхронизировать его между устройствами.",
         passwordPlaceholder: "Пароль (мин. 6 симв.)",
         signIn: "Войти",
         signUp: "Регистрация",
         signOut: "Выйти",
+        cloudSyncTitle: "Облачная синхронизация (0 ₽)",
+        gistDesc: "Синхронизация iPhone, iPad и ПК через приватный Gist (anything-sync.json). Нужен бесплатный токен GitHub с правом gist.",
+        autoSync: "Автосинхронизация",
+        save: "Сохранить",
+        syncNow: "Синхронизировать сейчас",
+        fbCustomDesc: "Вставьте JSON-конфиг вашего бесплатного проекта Firebase для синхронизации в реальном времени.",
+        connectFirebase: "Подключить Firebase",
+        reset: "Сбросить",
+        backupTitle: "Резервная копия (JSON)",
+        backupDesc: "Экспорт или перенос всего рабочего пространства в один клик.",
+        exportBtn: "Экспорт",
+        importBtn: "Импорт",
         appearance: "Внешний вид и язык",
         darkTheme: "Темная тема",
         darkThemeDesc: "Монохромный стиль в духе Apple",
         language: "Язык интерфейса",
-        aiEngineTitle: "Настройки ИИ-Агента",
+        aiEngineTitle: "Настройки Anything AI",
         aiEngineDesc: "По умолчанию работает бесплатный ИИ без ключа (включая GitHub Pages). При желании можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.",
         aiBuiltin: "Бесплатный ИИ (Без ключа)",
         aiCustom: "Свой API (OpenRouter / Groq / Ollama)",
@@ -883,7 +945,7 @@
         chipFindBugs: "Найди ошибки",
         chipSummarize: "Сократи текст",
         applyToCurrent: "Применить в текущий файл",
-        saveAsNewHtml: "Создать HTML-файл",
+        saveAsNewHtml: "Сохранить как новый HTML",
         insertIntoNote: "Вставить в заметку",
         addToBoardBtn: "На доску",
         fullscreen: "На весь экран",
@@ -902,14 +964,11 @@
         navFiles: "Documents / Files",
         navNotes: "Notes",
         navBoard: "Project Board",
-        navAi: "AI Agent",
         navSettings: "Settings",
         syncReady: "Ready",
         syncSynced: "Synced",
         syncSaving: "Saving...",
-        askAi: "Ask AI",
-        welcomeTitle: "Welcome",
-        welcomeSub: "Files, fullscreen GitHub Pages simulator, notes, board, and free AI.",
+        welcomeSub: "Files, fullscreen GitHub Pages simulator, notes, board, and Anything AI.",
         upload: "Upload File",
         newFile: "+ New File",
         overview: "Overview",
@@ -919,13 +978,11 @@
         statNotesSub: "Plain text & ideas",
         statBoardLabel: "Board Cards",
         statBoardSub: "Spatial workspace",
-        statAiLabel: "AI Messages",
         statAiSub: "AI Assistant",
         quickAccess: "Quick Access",
         qaUpload: "Upload File",
         qaNewHtml: "New HTML",
         qaOpenBoard: "Open Board",
-        qaAskAi: "Ask AI",
         recentActivity: "Recent Files & Notes",
         searchFiles: "Search files...",
         filterAll: "All",
@@ -942,22 +999,32 @@
         addTextCard: "Text Card",
         addFileToBoard: "Attach File / Image",
         boardHint: "Drag cards freely anywhere on the board",
-        aiAgentTitle: "FlowSpace AI Agent",
         clearChat: "Clear Chat",
-        aiPlaceholder: "Ask anything or generate an HTML page...",
-        aiSidePlaceholder: "Ask AI about this file...",
-        aiAssistant: "AI Assistant",
+        aiPlaceholder: "Ask Anything AI or generate an HTML page...",
+        aiSidePlaceholder: "Ask Anything AI about this file...",
         includeContext: "Include open file / note context",
-        authDesc: "Sign in or create an account to sync your notes, code, board, and AI chats across devices.",
+        authDesc: "Create an account or sign in to save your workspace (files, notes, board, Anything AI chats) and sync across devices.",
         passwordPlaceholder: "Password (min 6 chars)",
         signIn: "Sign In",
         signUp: "Sign Up",
         signOut: "Sign Out",
+        cloudSyncTitle: "Cloud Sync (Free)",
+        gistDesc: "Sync across iPhone, iPad, and PC via a private GitHub Gist (anything-sync.json). Requires a free GitHub PAT with gist scope.",
+        autoSync: "Auto-sync",
+        save: "Save",
+        syncNow: "Sync Now",
+        fbCustomDesc: "Paste your free Firebase project JSON config for real-time cloud sync.",
+        connectFirebase: "Connect Firebase",
+        reset: "Reset",
+        backupTitle: "Backup (JSON)",
+        backupDesc: "Export or import your entire workspace in one click.",
+        exportBtn: "Export",
+        importBtn: "Import",
         appearance: "Appearance & Language",
         darkTheme: "Dark Theme",
         darkThemeDesc: "Minimalist Apple monochrome mode",
         language: "Interface Language",
-        aiEngineTitle: "AI Agent Settings",
+        aiEngineTitle: "Anything AI Settings",
         aiEngineDesc: "Free zero-key AI works out of the box (including GitHub Pages). You can also connect OpenRouter (Qwen/Llama), Groq, or local Ollama.",
         aiBuiltin: "Free AI (No Key)",
         aiCustom: "Custom API (OpenRouter / Groq / Ollama)",
@@ -974,7 +1041,7 @@
         chipFindBugs: "Find bugs",
         chipSummarize: "Summarize text",
         applyToCurrent: "Apply to current file",
-        saveAsNewHtml: "Create HTML file",
+        saveAsNewHtml: "Save as new HTML",
         insertIntoNote: "Insert into note",
         addToBoardBtn: "Add to board",
         fullscreen: "Fullscreen",
@@ -1000,7 +1067,7 @@
         </defs>
         <rect width="800" height="450" rx="24" fill="url(#bg)"/>
         <rect x="64" y="84" width="672" height="282" rx="20" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
-        <text x="110" y="185" fill="#F5F5F7" font-family="sans-serif" font-size="42" font-weight="700">FlowSpace</text>
+        <text x="110" y="185" fill="#F5F5F7" font-family="sans-serif" font-size="44" font-weight="700">Anything</text>
         <text x="110" y="235" fill="#8E8E93" font-family="sans-serif" font-size="22">Монохромное рабочее пространство для GitHub Pages</text>
         <rect x="110" y="275" width="210" height="44" rx="12" fill="#E5E5EA"/>
         <text x="148" y="303" fill="#0A0A0B" font-family="sans-serif" font-size="16" font-weight="600">Готово к работе</text>
@@ -1023,7 +1090,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мой проект на GitHub Pages</title>
+  <title>Мой проект — Anything</title>
   <style>
     :root { --bg: #0A0A0B; --card: #161618; --text: #F5F5F7; --muted: #8E8E93; --btn: #E5E5EA; --btnText: #0A0A0B; }
     body.light { --bg: #F5F5F7; --card: #FFFFFF; --text: #1C1C1E; --muted: #6E6E73; --btn: #1C1C1E; --btnText: #FFFFFF; }
@@ -1045,7 +1112,7 @@
     .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     button {
       border: none; padding: 11px 20px; border-radius: 12px; font-weight: 600;
-      cursor: pointer; font-size: 13px; transition: transform 0.15s, opacity 0.15s;
+      cursor: pointer; font-size: 13px; transition: transform 0.15s;
     }
     button:active { transform: scale(0.96); }
     .btn-primary { background: var(--btn); color: var(--btnText); }
@@ -1054,7 +1121,7 @@
 </head>
 <body>
   <div class="card">
-    <h1>Привет, GitHub Pages!</h1>
+    <h1>Привет из Anything!</h1>
     <p>Нажми кнопку «На весь экран» сверху, чтобы открыть этот сайт на весь экран или в новой вкладке браузера.</p>
     <div class="counter" id="count">0</div>
     <div class="actions">
@@ -1077,7 +1144,7 @@
             name: 'styles.css',
             ext: 'css',
             mime: 'text/css',
-            size: 480,
+            size: 460,
             updatedAt: now - 1000,
             content: `/* Изменяйте эти стили — справа сразу обновится витрина! */
 body {
@@ -1108,12 +1175,12 @@ body {
             name: 'app.js',
             ext: 'js',
             mime: 'text/javascript',
-            size: 360,
+            size: 350,
             updatedAt: now - 2000,
             content: `// Нажмите "На весь экран" или просто редактируйте код!
-console.log("FlowSpace JS Runner запущен!");
+console.log("Anything JS Runner запущен!");
 
-const items = ["Полноэкранное превью", "Монохромный дизайн", "Заметки", "Бесплатный ИИ"];
+const items = ["Полноэкранное превью", "Монохромный дизайн", "Заметки", "Anything AI"];
 items.forEach((item, index) => {
   console.log(\`\${index + 1}. Модуль активен: \${item}\`);
 });
@@ -1128,36 +1195,33 @@ document.body.appendChild(box);`
             name: 'project-notes.md',
             ext: 'md',
             mime: 'text/markdown',
-            size: 390,
+            size: 360,
             updatedAt: now - 3000,
-            content: `# План проекта FlowSpace
+            content: `# План проекта Anything
 
 Добро пожаловать в ваш репозиторий!
 
 ## Что уже работает:
 - **Полноэкранный симулятор браузера** для HTML, CSS и JS
 - **Просмотр любых файлов**: фото, видео, аудио, PDF, JSON, Markdown
-- **Бесплатный ИИ-Агент** без ключа на GitHub Pages
-
-\`\`\`html
-<h1>Привет из Markdown!</h1>
-\`\`\``
+- **Anything AI** — бесплатный ИИ-агент без ключа на GitHub Pages
+- **Свой аккаунт и облачная синхронизация (0 ₽)** через GitHub Gist`
           },
           {
             id: 'demo-config-json',
             name: 'config.json',
             ext: 'json',
             mime: 'application/json',
-            size: 240,
+            size: 210,
             updatedAt: now - 4000,
-            content: `{\n  "project": "FlowSpace",\n  "version": "3.0.0",\n  "theme": "Apple Monochrome",\n  "hosting": "GitHub Pages (0₽)"\n}`
+            content: `{\n  "project": "Anything",\n  "version": "4.0.0",\n  "theme": "Apple Monochrome",\n  "hosting": "GitHub Pages (0₽)"\n}`
           },
           {
             id: 'demo-cover-svg',
             name: 'cover-preview.svg',
             ext: 'svg',
             mime: 'image/svg+xml',
-            size: 1120,
+            size: 1100,
             updatedAt: now - 5000,
             dataUrl: demoSvgDataUri
           }
@@ -1166,7 +1230,7 @@ document.body.appendChild(box);`
           {
             id: 'demo-note-1',
             title: 'Мои идеи для проекта',
-            content: 'Здесь можно просто писать обычный текст без лишних команд.\n\nЗадачи:\n1. Открыть index.html и развернуть предпросмотр на весь экран\n2. Попросить ИИ улучшить дизайн страницы\n3. Загрузить свои картинки и прикрепить их на доску проекта',
+            content: 'Здесь можно просто писать обычный текст без лишних команд.\n\nЗадачи:\n1. Зарегистрировать аккаунт в Настройках\n2. Открыть index.html и развернуть предпросмотр на весь экран\n3. Попросить Anything AI улучшить дизайн страницы',
             updatedAt: now
           }
         ],
@@ -1175,7 +1239,7 @@ document.body.appendChild(box);`
             id: 'demo-card-1',
             type: 'text',
             title: 'Главная идея',
-            content: 'Собрать стильный монохромный проект в одном файле и выложить бесплатно на GitHub Pages.',
+            content: 'Собрать стильный монохромный проект Anything в одном файле и выложить бесплатно на GitHub Pages.',
             x: 50,
             y: 50,
             tint: 'default'
@@ -1189,7 +1253,8 @@ document.body.appendChild(box);`
             y: 70,
             tint: 'elevated'
           }
-        ]
+        ],
+        aiMessages: []
       };
     }
 
@@ -1202,8 +1267,8 @@ document.body.appendChild(box);`
       fileFilter: 'all',
       fileView: 'grid',
       viewerFileId: null,
-      codeViewMode: 'split', // 'code' | 'split' | 'preview'
-      fsViewport: 'full', // 'full' | 'desktop' | 'tablet' | 'mobile'
+      codeViewMode: 'split',
+      fsViewport: 'full',
       imgZoom: 1,
       aiSideOpen: false,
       aiProvider: 'builtin',
@@ -1212,7 +1277,11 @@ document.body.appendChild(box);`
         model: 'qwen/qwen-2.5-72b-instruct:free',
         key: ''
       },
-      user: null,
+      // Hybrid auth state: { uid, email, isAnonymous, mode: 'firebase' | 'local' }
+      user: { uid: 'guest', email: null, isAnonymous: true, mode: 'local' },
+      gistToken: '',
+      gistId: '',
+      gistAutoSync: false,
       files: initialDemo.files,
       notes: initialDemo.notes,
       boardCards: initialDemo.boardCards,
@@ -1222,12 +1291,76 @@ document.body.appendChild(box);`
       firebaseReady: false
     };
 
+    // ==================== LOCAL STORAGE KEYS ====================
+    const LS_USERS_KEY = 'anything_accounts_v1';
+    const LS_SESSION_KEY = 'anything_active_session_v1';
+    const LS_CUSTOM_FB_KEY = 'anything_custom_fb_v1';
+
+    function lsGet(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function getWorkspaceStorageKey(uid) {
+      return `anything_ws_${uid || 'guest'}`;
+    }
+
+    function saveLocalWorkspace() {
+      const uid = state.user?.uid || 'guest';
+      const payload = {
+        files: state.files,
+        notes: state.notes,
+        boardCards: state.boardCards,
+        aiMessages: state.aiMessages,
+        updatedAt: Date.now()
+      };
+      lsSet(getWorkspaceStorageKey(uid), payload);
+      if (state.gistAutoSync && state.gistToken && !state.user?.isAnonymous) {
+        debouncedGistSync();
+      }
+    }
+
+    function loadLocalWorkspace(uid) {
+      const saved = lsGet(getWorkspaceStorageKey(uid));
+      if (saved && Array.isArray(saved.files)) {
+        state.files = saved.files;
+        state.notes = saved.notes || [];
+        state.boardCards = saved.boardCards || [];
+        state.aiMessages = saved.aiMessages || [];
+      } else {
+        const fresh = createInitialDemoData();
+        state.files = fresh.files;
+        state.notes = fresh.notes;
+        state.boardCards = fresh.boardCards;
+        state.aiMessages = [];
+      }
+      state.activeNoteId = state.notes[0]?.id || null;
+      state.viewerFileId = null;
+    }
+
+    // ==================== PASSWORD HASHING (SHA-256 WITH FALLBACK) ====================
+    async function hashPassword(password) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode('anything_salt_v1_' + password);
+          const hashBuf = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch {}
+      // Graceful fallback for non-HTTPS contexts
+      let hash = 5381;
+      for (let i = 0; i < password.length; i++) hash = ((hash << 5) + hash) + password.charCodeAt(i);
+      return 'fb_' + Math.abs(hash).toString(16);
+    }
+
     // ==================== INDEXEDDB FOR LARGE BINARY FILES ====================
     let idb = null;
     function openMediaDB() {
       return new Promise((resolve) => {
         try {
-          const req = indexedDB.open('FlowSpaceMediaDB', 1);
+          const req = indexedDB.open('AnythingMediaDB', 1);
           req.onupgradeneeded = (e) => {
             const dbRef = e.target.result;
             if (!dbRef.objectStoreNames.contains('blobs')) dbRef.createObjectStore('blobs');
@@ -1246,18 +1379,43 @@ document.body.appendChild(box);`
       } catch {}
     }
 
-    // ==================== FIREBASE SYNC (NON-BLOCKING) ====================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'flowspace-default-app';
+    // ==================== HYBRID FIREBASE + BUILT-IN ACCOUNT SYSTEM ====================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'anything-app';
     let fbApp = null, auth = null, db = null;
     let unsubs = [];
 
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const config = JSON.parse(__firebase_config);
-          fbApp = initializeApp(config);
+    async function initAuthAndSync() {
+      // Load saved Gist & AI preferences
+      const prefs = lsGet('anything_prefs_v1', {});
+      if (prefs.gistToken) { state.gistToken = prefs.gistToken; document.getElementById('gistTokenInput').value = prefs.gistToken; }
+      if (prefs.gistId) state.gistId = prefs.gistId;
+      if (prefs.gistAutoSync) { state.gistAutoSync = true; document.getElementById('gistAutoSyncCheck').checked = true; }
+      if (prefs.customAi) {
+        state.customAi = { ...state.customAi, ...prefs.customAi };
+        document.getElementById('customAiUrl').value = state.customAi.url;
+        document.getElementById('customAiModel').value = state.customAi.model;
+        document.getElementById('customAiKey').value = state.customAi.key;
+      }
+      if (prefs.aiProvider) setAiProvider(prefs.aiProvider);
+
+      // Check for built-in __firebase_config OR user-saved custom Firebase config
+      let fbConfig = null;
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try { fbConfig = JSON.parse(__firebase_config); } catch {}
+      } else {
+        const customFb = lsGet(LS_CUSTOM_FB_KEY);
+        if (customFb && customFb.apiKey) {
+          fbConfig = customFb;
+          document.getElementById('customFbConfigInput').value = JSON.stringify(customFb);
+        }
+      }
+
+      if (fbConfig) {
+        try {
+          fbApp = initializeApp(fbConfig);
           auth = getAuth(fbApp);
           db = getFirestore(fbApp);
+          state.firebaseReady = true;
 
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
@@ -1266,13 +1424,28 @@ document.body.appendChild(box);`
           }
 
           onAuthStateChanged(auth, (user) => {
-            state.user = user;
-            state.firebaseReady = !!user;
-            updateUserUI();
-            if (user) subscribeToFirestore(user.uid);
+            if (user) {
+              state.user = { uid: user.uid, email: user.email, isAnonymous: user.isAnonymous, mode: 'firebase' };
+              updateUserUI();
+              subscribeToFirestore(user.uid);
+            }
           });
+          return;
+        } catch (err) {
+          state.firebaseReady = false;
         }
-      } catch {}
+      }
+
+      // Standalone GitHub Pages mode -> Restore built-in account session
+      const activeSession = lsGet(LS_SESSION_KEY);
+      if (activeSession && activeSession.uid && activeSession.email) {
+        state.user = { uid: activeSession.uid, email: activeSession.email, isAnonymous: false, mode: 'local' };
+      } else {
+        state.user = { uid: 'guest', email: null, isAnonymous: true, mode: 'local' };
+      }
+      loadLocalWorkspace(state.user.uid);
+      updateUserUI();
+      renderAll();
     }
 
     function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', state.user.uid, name); }
@@ -1322,7 +1495,9 @@ document.body.appendChild(box);`
 
       if (colName === 'aiMessages') arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-      if (db && state.user) {
+      saveLocalWorkspace();
+
+      if (db && state.user?.mode === 'firebase') {
         try {
           setSyncIndicator('saving');
           await setDoc(getUserDoc(colName, id), data, { merge: true });
@@ -1335,7 +1510,8 @@ document.body.appendChild(box);`
 
     async function deleteRecord(colName, id) {
       state[colName] = state[colName].filter(x => x.id !== id);
-      if (db && state.user) {
+      saveLocalWorkspace();
+      if (db && state.user?.mode === 'firebase') {
         try { await deleteDoc(getUserDoc(colName, id)); } catch {}
       }
     }
@@ -1343,7 +1519,265 @@ document.body.appendChild(box);`
     function setSyncIndicator(status) {
       const key = status === 'saving' ? 'syncSaving' : (status === 'synced' ? 'syncSynced' : 'syncReady');
       document.getElementById('syncTextSidebar').textContent = i18n[state.lang][key];
+      document.getElementById('settingsSyncBadge').textContent = i18n[state.lang][key];
     }
+
+    // ==================== AUTH HANDLERS (NEVER BLOCKED ON GITHUB PAGES) ====================
+    window.handleEmailSignUp = async function() {
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('authPassword').value;
+      if (!email || !email.includes('@')) return showToast(state.lang === 'ru' ? 'Введите корректный Email' : 'Enter a valid Email');
+      if (pass.length < 6) return showToast(state.lang === 'ru' ? 'Пароль должен быть от 6 символов' : 'Password must be at least 6 chars');
+
+      if (auth && state.firebaseReady) {
+        try {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          showToast(state.lang === 'ru' ? 'Аккаунт создан!' : 'Account created!');
+          return;
+        } catch (e) {
+          showToast(e.message);
+          return;
+        }
+      }
+
+      // Built-in Account System (works 100% offline / on GitHub Pages)
+      const accounts = lsGet(LS_USERS_KEY, {});
+      if (accounts[email]) {
+        return showToast(state.lang === 'ru' ? 'Аккаунт с таким Email уже существует. Нажмите «Войти».' : 'Account already exists. Click Sign In.');
+      }
+      const passHash = await hashPassword(pass);
+      const uid = 'usr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      accounts[email] = { uid, email, passHash, createdAt: Date.now() };
+      lsSet(LS_USERS_KEY, accounts);
+      lsSet(LS_SESSION_KEY, { uid, email });
+
+      // Migrate current guest workspace into the new account
+      state.user = { uid, email, isAnonymous: false, mode: 'local' };
+      saveLocalWorkspace();
+      document.getElementById('authPassword').value = '';
+      updateUserUI();
+      showToast(state.lang === 'ru' ? 'Регистрация успешна! Добро пожаловать в Anything.' : 'Registered! Welcome to Anything.');
+    };
+
+    window.handleEmailSignIn = async function() {
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('authPassword').value;
+      if (!email || !pass) return showToast(state.lang === 'ru' ? 'Введите Email и пароль' : 'Enter Email and password');
+
+      if (auth && state.firebaseReady) {
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast(state.lang === 'ru' ? 'Вход выполнен!' : 'Signed in!');
+          return;
+        } catch (e) {
+          showToast(e.message);
+          return;
+        }
+      }
+
+      // Built-in Account System
+      const accounts = lsGet(LS_USERS_KEY, {});
+      const acc = accounts[email];
+      if (!acc) {
+        return showToast(state.lang === 'ru' ? 'Аккаунт не найден. Нажмите «Регистрация».' : 'Account not found. Click Sign Up.');
+      }
+      const passHash = await hashPassword(pass);
+      if (acc.passHash !== passHash) {
+        return showToast(state.lang === 'ru' ? 'Неверный пароль' : 'Incorrect password');
+      }
+
+      lsSet(LS_SESSION_KEY, { uid: acc.uid, email: acc.email });
+      state.user = { uid: acc.uid, email: acc.email, isAnonymous: false, mode: 'local' };
+      loadLocalWorkspace(acc.uid);
+      document.getElementById('authPassword').value = '';
+      updateUserUI();
+      renderAll();
+      showToast(state.lang === 'ru' ? 'Вход выполнен!' : 'Signed in!');
+    };
+
+    window.handleSignOut = async function() {
+      if (auth && state.firebaseReady) {
+        await signOut(auth);
+        await signInAnonymously(auth);
+      } else {
+        localStorage.removeItem(LS_SESSION_KEY);
+        state.user = { uid: 'guest', email: null, isAnonymous: true, mode: 'local' };
+        loadLocalWorkspace('guest');
+      }
+      updateUserUI();
+      renderAll();
+      showToast(state.lang === 'ru' ? 'Вы вышли из аккаунта' : 'Signed out');
+    };
+
+    function updateUserUI() {
+      const u = state.user;
+      const isAnon = !u || u.isAnonymous;
+      const name = isAnon ? (state.lang === 'ru' ? 'Гостевой режим' : 'Guest Mode') : u.email;
+      const init = (name[0] || 'A').toUpperCase();
+      document.getElementById('sidebarAvatar').textContent = init;
+      document.getElementById('settingsAvatar').textContent = init;
+      document.getElementById('sidebarUserName').textContent = name;
+      document.getElementById('settingsUserName').textContent = name;
+      document.getElementById('settingsUserId').textContent = `ID: ${u ? u.uid : 'guest'}`;
+
+      document.getElementById('authFormBlock').classList.toggle('hidden', !isAnon);
+      document.getElementById('loggedInBlock').classList.toggle('hidden', isAnon);
+    }
+
+    // ==================== FREE CROSS-DEVICE CLOUD SYNC (GITHUB GIST / CUSTOM FIREBASE / JSON) ====================
+    window.toggleCloudSyncPanel = function() {
+      const p = document.getElementById('cloudSyncPanel');
+      p.classList.toggle('hidden');
+      const ch = document.getElementById('cloudSyncChevron');
+      if (ch) ch.style.transform = p.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    };
+
+    function savePrefs() {
+      lsSet('anything_prefs_v1', {
+        gistToken: state.gistToken,
+        gistId: state.gistId,
+        gistAutoSync: state.gistAutoSync,
+        aiProvider: state.aiProvider,
+        customAi: state.customAi
+      });
+    }
+
+    window.saveGistSettings = function() {
+      state.gistToken = document.getElementById('gistTokenInput').value.trim();
+      state.gistAutoSync = document.getElementById('gistAutoSyncCheck').checked;
+      savePrefs();
+      showToast(state.lang === 'ru' ? 'Настройки Gist сохранены' : 'Gist settings saved');
+    };
+
+    window.syncWithGitHubGist = async function(manual = false) {
+      const token = document.getElementById('gistTokenInput').value.trim() || state.gistToken;
+      if (!token) {
+        if (manual) showToast(state.lang === 'ru' ? 'Вставьте GitHub Token (право gist)' : 'Paste a GitHub Token (gist scope)');
+        return;
+      }
+      state.gistToken = token;
+      setSyncIndicator('saving');
+
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        // 1. Find existing anything-sync.json gist if no gistId cached
+        let gistId = state.gistId;
+        if (!gistId) {
+          const listRes = await fetch('https://api.github.com/gists', { headers });
+          if (!listRes.ok) throw new Error(`GitHub HTTP ${listRes.status}`);
+          const gists = await listRes.json();
+          const found = gists.find(g => g.files && g.files['anything-sync.json']);
+          if (found) gistId = found.id;
+        }
+
+        const localPayload = {
+          email: state.user?.email || 'guest',
+          updatedAt: Date.now(),
+          files: state.files.map(f => ({ ...f, dataUrl: (f.dataUrl && f.dataUrl.length < 300000) ? f.dataUrl : '' })),
+          notes: state.notes,
+          boardCards: state.boardCards,
+          aiMessages: state.aiMessages
+        };
+
+        if (gistId) {
+          // Fetch remote to merge if remote is newer on manual first sync
+          if (manual && !state.gistId) {
+            const getRes = await fetch(`https://api.github.com/gists/${gistId}`, { headers });
+            if (getRes.ok) {
+              const gData = await getRes.json();
+              const raw = gData.files?.['anything-sync.json']?.content;
+              if (raw) {
+                const remote = JSON.parse(raw);
+                if (remote.files && remote.files.length) {
+                  state.files = remote.files;
+                  state.notes = remote.notes || state.notes;
+                  state.boardCards = remote.boardCards || state.boardCards;
+                  state.aiMessages = remote.aiMessages || state.aiMessages;
+                  saveLocalWorkspace();
+                  renderAll();
+                }
+              }
+            }
+          }
+          // Update Gist
+          const patchRes = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: 'PATCH',
+            headers,
+            body: JSON.stringify({
+              files: { 'anything-sync.json': { content: JSON.stringify(localPayload, null, 2) } }
+            })
+          });
+          if (!patchRes.ok) throw new Error(`GitHub PATCH ${patchRes.status}`);
+          state.gistId = gistId;
+        } else {
+          // Create new private Gist
+          const createRes = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              description: 'Anything Workspace Cloud Sync',
+              public: false,
+              files: { 'anything-sync.json': { content: JSON.stringify(localPayload, null, 2) } }
+            })
+          });
+          if (!createRes.ok) throw new Error(`GitHub POST ${createRes.status}`);
+          const created = await createRes.json();
+          state.gistId = created.id;
+        }
+
+        savePrefs();
+        setSyncIndicator('synced');
+        if (manual) showToast(state.lang === 'ru' ? 'Синхронизировано с GitHub Gist!' : 'Synced with GitHub Gist!');
+      } catch (e) {
+        setSyncIndicator('ready');
+        if (manual) showToast(state.lang === 'ru' ? `Ошибка Gist: ${e.message}` : `Gist Error: ${e.message}`);
+      }
+    };
+
+    const debouncedGistSync = debounce(() => syncWithGitHubGist(false), 3000);
+
+    window.saveCustomFirebaseConfig = function() {
+      const raw = document.getElementById('customFbConfigInput').value.trim();
+      if (!raw) return showToast('Вставьте JSON-конфиг Firebase');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey) throw new Error('Нет apiKey');
+        lsSet(LS_CUSTOM_FB_KEY, parsed);
+        showToast(state.lang === 'ru' ? 'Firebase сохранён! Перезагрузите страницу.' : 'Firebase saved! Reload the page.');
+      } catch {
+        showToast(state.lang === 'ru' ? 'Неверный формат JSON' : 'Invalid JSON format');
+      }
+    };
+
+    window.clearCustomFirebaseConfig = function() {
+      localStorage.removeItem(LS_CUSTOM_FB_KEY);
+      document.getElementById('customFbConfigInput').value = '';
+      showToast(state.lang === 'ru' ? 'Конфиг Firebase сброшен' : 'Firebase config cleared');
+    };
+
+    window.exportWorkspaceJson = function() {
+      const data = {
+        app: 'Anything',
+        exportedAt: new Date().toISOString(),
+        files: state.files,
+        notes: state.notes,
+        boardCards: state.boardCards,
+        aiMessages: state.aiMessages
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `anything-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(state.lang === 'ru' ? 'Резервная копия скачана' : 'Backup downloaded');
+    };
 
     // ==================== NAVIGATION ====================
     window.navigateTo = function(screenName) {
@@ -1365,13 +1799,18 @@ document.body.appendChild(box);`
         else btn.style.color = '';
       });
 
-      const titleMap = {
-        home: 'navHome', files: 'navFiles', viewer: 'navFiles',
-        notes: 'navNotes', board: 'navBoard', ai: 'navAi', settings: 'navSettings'
-      };
       const ht = document.getElementById('headerTitle');
-      ht.dataset.i18n = titleMap[screenName];
-      ht.textContent = i18n[state.lang][titleMap[screenName]];
+      if (screenName === 'ai') {
+        ht.removeAttribute('data-i18n');
+        ht.textContent = 'Anything AI';
+      } else {
+        const titleMap = {
+          home: 'navHome', files: 'navFiles', viewer: 'navFiles',
+          notes: 'navNotes', board: 'navBoard', settings: 'navSettings'
+        };
+        ht.dataset.i18n = titleMap[screenName];
+        ht.textContent = i18n[state.lang][titleMap[screenName]];
+      }
 
       const showAiBtn = ['viewer', 'notes', 'board'].includes(screenName);
       const aiBtn = document.getElementById('toggleAiDrawerBtn');
@@ -1593,11 +2032,10 @@ document.body.appendChild(box);`
       showToast(state.lang === 'ru' ? 'Файл удален' : 'File deleted');
     };
 
-    // ==================== BUILD LIVE HTML DOCUMENT (WITH WORKSPACE LINKS) ====================
+    // ==================== BUILD LIVE HTML DOCUMENT ====================
     function buildLiveHtmlForFile(file, customCode) {
       const code = typeof customCode === 'string' ? customCode : (file.content || '');
       if (file.ext === 'html') {
-        // Inline referenced local CSS/JS files from workspace if present
         let output = code;
         state.files.forEach(f => {
           if (f.ext === 'css' && f.content) {
@@ -1656,7 +2094,6 @@ document.body.appendChild(box);`
       if (!file) return;
       state.viewerFileId = id;
       state.imgZoom = 1;
-      // Default to preview tab on mobile, split on desktop
       state.codeViewMode = window.innerWidth < 1024 ? 'preview' : 'split';
       navigateTo('viewer');
 
@@ -1667,7 +2104,6 @@ document.body.appendChild(box);`
       const ws = document.getElementById('viewerWorkspace');
       const src = state.mediaBlobUrls[file.id] || file.dataUrl;
 
-      // 1. HTML / CSS / JS -> Spacious Code + Live Preview + Fullscreen
       if (['html', 'css', 'js'].includes(file.ext)) {
         actionsEl.innerHTML = `
           <div class="flex items-center p-1 rounded-xl surface-card text-xs">
@@ -1685,7 +2121,6 @@ document.body.appendChild(box);`
         `;
 
         ws.innerHTML = `
-          <!-- Code Panel -->
           <div id="codePane" class="flex-1 surface-card flex flex-col overflow-hidden min-h-0">
             <div class="px-4 py-2 border-b flex items-center justify-between text-xs" style="border-color: var(--border-subtle);">
               <span class="font-mono opacity-75">${escapeHtml(file.name)}</span>
@@ -1694,7 +2129,6 @@ document.body.appendChild(box);`
             <textarea id="liveCodeEditor" spellcheck="false" class="code-textarea flex-1 w-full p-4 bg-transparent text-xs md:text-sm"></textarea>
           </div>
 
-          <!-- Preview Panel -->
           <div id="previewPane" class="flex-1 surface-card flex flex-col overflow-hidden min-h-0">
             <div class="px-3 py-2 border-b flex items-center gap-2" style="border-color: var(--border-subtle);">
               <button onclick="runLiveCodePreview()" class="p-1.5 rounded-lg surface-hover transition" title="Reload">
@@ -1702,7 +2136,7 @@ document.body.appendChild(box);`
               </button>
               <div class="flex-1 flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-mono truncate border" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-secondary);">
                 <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
-                <span class="truncate">https://user.github.io/flowspace/${escapeHtml(file.name)}</span>
+                <span class="truncate">https://user.github.io/anything/${escapeHtml(file.name)}</span>
               </div>
               <button onclick="openFullscreenPreview()" class="p-1.5 rounded-lg surface-hover transition" title="${i18n[state.lang].fullscreen}">
                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
@@ -1726,9 +2160,7 @@ document.body.appendChild(box);`
 
         setCodeViewMode(state.codeViewMode);
         runLiveCodePreview();
-      }
-      // 2. IMAGES
-      else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(file.ext)) {
+      } else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(file.ext)) {
         actionsEl.innerHTML = `
           <div class="flex items-center gap-1 surface-card p-1">
             <button onclick="adjustImgZoom(-0.2)" class="p-1.5 rounded-lg surface-hover"><i data-lucide="zoom-out" class="w-3.5 h-3.5"></i></button>
@@ -1748,57 +2180,17 @@ document.body.appendChild(box);`
             ${src ? `<img id="viewerImgEl" src="${src}" class="max-w-full max-h-full rounded-xl shadow-2xl transition-transform duration-150" alt="${escapeHtml(file.name)}" />` : `<p class="text-sm" style="color: var(--text-secondary);">Изображение недоступно</p>`}
           </div>
         `;
-      }
-      // 3. VIDEO
-      else if (['mp4', 'webm', 'mov'].includes(file.ext)) {
-        actionsEl.innerHTML = `
-          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
-            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
-          </button>
-        `;
-        ws.innerHTML = `
-          <div class="flex-1 surface-card flex items-center justify-center p-4 bg-black/50">
-            ${src ? `<video controls playsinline src="${src}" class="max-w-full max-h-full rounded-xl"></video>` : `<p class="text-sm" style="color: var(--text-secondary);">Видеофайл недоступен</p>`}
-          </div>
-        `;
-      }
-      // 4. AUDIO
-      else if (['mp3', 'wav', 'ogg', 'm4a'].includes(file.ext)) {
-        actionsEl.innerHTML = `
-          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
-            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
-          </button>
-        `;
-        ws.innerHTML = `
-          <div class="flex-1 surface-card flex items-center justify-center p-6">
-            <div class="w-full max-w-md surface-elevated rounded-2xl p-6 text-center space-y-4">
-              <div class="w-16 h-16 rounded-2xl surface-card flex items-center justify-center mx-auto"><i data-lucide="music" class="w-7 h-7"></i></div>
-              <div class="font-semibold text-sm truncate">${escapeHtml(file.name)}</div>
-              ${src ? `<audio controls src="${src}" class="w-full"></audio>` : `<p class="text-xs" style="color: var(--text-secondary);">Аудиофайл недоступен</p>`}
-            </div>
-          </div>
-        `;
-      }
-      // 5. PDF
-      else if (file.ext === 'pdf') {
-        actionsEl.innerHTML = `
-          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
-            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
-          </button>
-        `;
-        ws.innerHTML = `
-          <div class="flex-1 surface-card overflow-hidden flex flex-col">
-            ${src ? `<iframe src="${src}" class="w-full h-full bg-white border-0"></iframe>` : `<div class="p-8 text-center text-sm" style="color: var(--text-secondary);">PDF недоступен</div>`}
-          </div>
-        `;
-      }
-      // 6. MARKDOWN (.md)
-      else if (file.ext === 'md') {
-        actionsEl.innerHTML = `
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary">
-            <i data-lucide="pin" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].pinToBoard}</span>
-          </button>
-        `;
+      } else if (['mp4', 'webm', 'mov'].includes(file.ext)) {
+        actionsEl.innerHTML = `<button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span></button>`;
+        ws.innerHTML = `<div class="flex-1 surface-card flex items-center justify-center p-4 bg-black/50">${src ? `<video controls playsinline src="${src}" class="max-w-full max-h-full rounded-xl"></video>` : `<p class="text-sm" style="color: var(--text-secondary);">Видеофайл недоступен</p>`}</div>`;
+      } else if (['mp3', 'wav', 'ogg', 'm4a'].includes(file.ext)) {
+        actionsEl.innerHTML = `<button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span></button>`;
+        ws.innerHTML = `<div class="flex-1 surface-card flex items-center justify-center p-6"><div class="w-full max-w-md surface-elevated rounded-2xl p-6 text-center space-y-4"><div class="w-16 h-16 rounded-2xl surface-card flex items-center justify-center mx-auto"><i data-lucide="music" class="w-7 h-7"></i></div><div class="font-semibold text-sm truncate">${escapeHtml(file.name)}</div>${src ? `<audio controls src="${src}" class="w-full"></audio>` : `<p class="text-xs" style="color: var(--text-secondary);">Аудиофайл недоступен</p>`}</div></div>`;
+      } else if (file.ext === 'pdf') {
+        actionsEl.innerHTML = `<button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span></button>`;
+        ws.innerHTML = `<div class="flex-1 surface-card overflow-hidden flex flex-col">${src ? `<iframe src="${src}" class="w-full h-full bg-white border-0"></iframe>` : `<div class="p-8 text-center text-sm" style="color: var(--text-secondary);">PDF недоступен</div>`}</div>`;
+      } else if (file.ext === 'md') {
+        actionsEl.innerHTML = `<button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary"><i data-lucide="pin" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].pinToBoard}</span></button>`;
         ws.innerHTML = `
           <div class="flex-1 surface-card flex flex-col overflow-hidden">
             <div class="px-4 py-2 border-b text-xs font-mono opacity-75" style="border-color: var(--border-subtle);">Markdown</div>
@@ -1818,17 +2210,11 @@ document.body.appendChild(box);`
           file.content = ta.value;
           saveRecord('files', file.id, { content: ta.value, size: ta.value.length, updatedAt: Date.now() });
         }, 200));
-      }
-      // 7. TXT / JSON
-      else {
+      } else {
         actionsEl.innerHTML = file.ext === 'json'
           ? `<button onclick="prettyPrintJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">${i18n[state.lang].formatJson}</button>`
           : '';
-        ws.innerHTML = `
-          <div class="flex-1 surface-card flex flex-col overflow-hidden">
-            <textarea id="plainFileEditor" class="code-textarea flex-1 w-full p-5 bg-transparent text-sm"></textarea>
-          </div>
-        `;
+        ws.innerHTML = `<div class="flex-1 surface-card flex flex-col overflow-hidden"><textarea id="plainFileEditor" class="code-textarea flex-1 w-full p-5 bg-transparent text-sm"></textarea></div>`;
         const ta = document.getElementById('plainFileEditor');
         ta.value = file.content || '';
         ta.addEventListener('input', debounce(() => {
@@ -1961,10 +2347,8 @@ document.body.appendChild(box);`
     window.prettyPrintJson = function() {
       const ta = document.getElementById('plainFileEditor');
       if (!ta) return;
-      try {
-        ta.value = JSON.stringify(JSON.parse(ta.value), null, 2);
-        showToast('JSON отформатирован');
-      } catch { showToast('Ошибка синтаксиса JSON'); }
+      try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); showToast('JSON отформатирован'); }
+      catch { showToast('Ошибка синтаксиса JSON'); }
     };
 
     window.pinActiveFileToBoard = async function() {
@@ -2155,7 +2539,7 @@ document.body.appendChild(box);`
 
     window.selectFileForBoard = function(fileId) { addBoardCard('file', fileId); closeModal('boardAssetModal'); };
 
-    // ==================== MULTI-TIER FREE AI AGENT (FIXES HTTP 403 ON GITHUB PAGES) ====================
+    // ==================== ANYTHING AI (MULTI-TIER FREE ENGINE) ====================
     window.toggleAiSidePanel = function(force) {
       state.aiSideOpen = typeof force === 'boolean' ? force : !state.aiSideOpen;
       const panel = document.getElementById('aiSidePanel');
@@ -2230,28 +2614,24 @@ document.body.appendChild(box);`
       showTyping(true);
 
       const prompt = userText + (source === 'side' ? getActiveContext() : '');
-      const sysPrompt = `You are FlowSpace AI, a helpful coding and productivity assistant. Reply in ${state.lang === 'ru' ? 'Russian' : 'English'}. When generating HTML, CSS, or JS code, ALWAYS wrap the complete runnable code inside a single markdown code block like \`\`\`html ... \`\`\`.`;
+      const sysPrompt = `You are Anything AI, a helpful coding and productivity assistant. Reply in ${state.lang === 'ru' ? 'Russian' : 'English'}. When generating HTML, CSS, or JS code, ALWAYS wrap the complete runnable code inside a single markdown code block like \`\`\`html ... \`\`\`.`;
 
       let reply = null;
 
       try {
-        // TIER 1: Custom User API (OpenRouter / Groq / Ollama)
         if (state.aiProvider === 'custom' && state.customAi.url) {
           reply = await callCustomAi(prompt, sysPrompt);
         } else {
-          // TIER 2: Built-in Gemini API (works seamlessly inside Canvas preview)
           try {
             reply = await callGeminiApi(prompt, sysPrompt);
-          } catch (geminiErr) {
-            // TIER 3: Free Zero-Key Public AI for GitHub Pages (Pollinations.ai — no Authorization header, no 403)
+          } catch {
             reply = await callPollinationsAi(prompt, sysPrompt);
           }
         }
 
         const aId = 'msg-' + (Date.now() + 1);
         await saveRecord('aiMessages', aId, { id: aId, role: 'assistant', text: reply, createdAt: Date.now() + 1 });
-      } catch (err) {
-        // TIER 4: Graceful helpful error message (never raw dead-end 403)
+      } catch {
         const eId = 'msg-' + (Date.now() + 1);
         await saveRecord('aiMessages', eId, {
           id: eId,
@@ -2289,7 +2669,6 @@ document.body.appendChild(box);`
 
     async function callPollinationsAi(prompt, sysPrompt) {
       const models = ['openai', 'mistral', 'qwen'];
-      // Attempt POST first (supports longer prompts & system messages, no Authorization header)
       for (const model of models) {
         try {
           const res = await fetch('https://text.pollinations.ai/', {
@@ -2309,7 +2688,6 @@ document.body.appendChild(box);`
           }
         } catch {}
       }
-      // Fallback to simple GET endpoint (maximum CORS compatibility)
       const shortPrompt = encodeURIComponent(`${sysPrompt}\n\nUser: ${prompt.slice(0, 1400)}`);
       const resGet = await fetch(`https://text.pollinations.ai/${shortPrompt}?model=openai`);
       if (resGet.ok) {
@@ -2343,7 +2721,7 @@ document.body.appendChild(box);`
       const html = state.aiMessages.length === 0
         ? `<div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
              <i data-lucide="sparkles" class="w-8 h-8 mb-2"></i>
-             <p class="text-xs">${state.lang === 'ru' ? 'Напишите задачу ИИ-агенту — он поможет с кодом, заметками и идеями.' : 'Ask the AI agent anything about your code, notes, or project.'}</p>
+             <p class="text-xs">${state.lang === 'ru' ? 'Напишите задачу Anything AI — он поможет с кодом, заметками и идеями.' : 'Ask Anything AI about your code, notes, or project.'}</p>
            </div>`
         : state.aiMessages.map((m, idx) => {
             const isUser = m.role === 'user';
@@ -2451,43 +2829,7 @@ document.body.appendChild(box);`
       });
     }
 
-    // ==================== AUTH, THEME & LANGUAGE ====================
-    function updateUserUI() {
-      const u = state.user;
-      const isAnon = !u || u.isAnonymous;
-      const name = isAnon ? (state.lang === 'ru' ? 'Гостевой режим' : 'Guest Mode') : u.email;
-      const init = (name[0] || 'G').toUpperCase();
-      document.getElementById('sidebarAvatar').textContent = init;
-      document.getElementById('settingsAvatar').textContent = init;
-      document.getElementById('sidebarUserName').textContent = name;
-      document.getElementById('settingsUserName').textContent = name;
-      document.getElementById('settingsUserId').textContent = `UID: ${u ? u.uid : 'local'}`;
-      document.getElementById('signOutBtn').classList.toggle('hidden', isAnon);
-    }
-
-    window.handleEmailSignIn = async function() {
-      if (!auth) return showToast('Локальный режим (Firebase не подключен)');
-      try {
-        await signInWithEmailAndPassword(auth, document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value);
-        showToast(state.lang === 'ru' ? 'Вход выполнен!' : 'Signed in!');
-      } catch (e) { showToast(e.message); }
-    };
-
-    window.handleEmailSignUp = async function() {
-      if (!auth) return showToast('Локальный режим (Firebase не подключен)');
-      try {
-        await createUserWithEmailAndPassword(auth, document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value);
-        showToast(state.lang === 'ru' ? 'Аккаунт создан!' : 'Account created!');
-      } catch (e) { showToast(e.message); }
-    };
-
-    window.handleSignOut = async function() {
-      if (!auth) return;
-      await signOut(auth);
-      await signInAnonymously(auth);
-      showToast(state.lang === 'ru' ? 'Вы вышли' : 'Signed out');
-    };
-
+    // ==================== THEME, LANGUAGE & AI SETTINGS ====================
     window.toggleTheme = function() {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
@@ -2533,6 +2875,7 @@ document.body.appendChild(box);`
       document.getElementById('aiModelIndicator').textContent = prov === 'builtin'
         ? (state.lang === 'ru' ? 'Бесплатный ИИ (Автовыбор)' : 'Free AI (Auto)')
         : (state.customAi.model || 'Custom API');
+      savePrefs();
     };
 
     window.saveAiSettings = function() {
@@ -2540,7 +2883,8 @@ document.body.appendChild(box);`
       state.customAi.model = document.getElementById('customAiModel').value.trim();
       state.customAi.key = document.getElementById('customAiKey').value.trim();
       setAiProvider('custom');
-      showToast(state.lang === 'ru' ? 'Настройки ИИ сохранены' : 'AI settings saved');
+      savePrefs();
+      showToast(state.lang === 'ru' ? 'Настройки Anything AI сохранены' : 'Anything AI settings saved');
     };
 
     // ==================== UTILITIES ====================
@@ -2551,7 +2895,7 @@ document.body.appendChild(box);`
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
     function escapeHtml(str) {
@@ -2599,6 +2943,27 @@ document.body.appendChild(box);`
       if (e.dataTransfer.files.length) handleFileUploadList(e.dataTransfer.files);
     });
 
+    // Import JSON backup
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await readFileAsText(file);
+        const data = JSON.parse(text);
+        if (Array.isArray(data.files)) state.files = data.files;
+        if (Array.isArray(data.notes)) state.notes = data.notes;
+        if (Array.isArray(data.boardCards)) state.boardCards = data.boardCards;
+        if (Array.isArray(data.aiMessages)) state.aiMessages = data.aiMessages;
+        state.activeNoteId = state.notes[0]?.id || null;
+        saveLocalWorkspace();
+        renderAll();
+        showToast(state.lang === 'ru' ? 'Рабочее пространство импортировано!' : 'Workspace imported!');
+      } catch {
+        showToast(state.lang === 'ru' ? 'Ошибка чтения JSON' : 'Invalid JSON file');
+      }
+      e.target.value = '';
+    });
+
     // ESC key exits Fullscreen
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !document.getElementById('fullscreenOverlay').classList.contains('hidden')) {
@@ -2633,8 +2998,8 @@ document.body.appendChild(box);`
     openMediaDB();
     setLanguage('ru');
     setAiProvider('builtin');
+    initAuthAndSync();
     navigateTo('home');
-    initFirebase();
   </script>
 </body>
 </html>
