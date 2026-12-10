@@ -590,75 +590,28 @@
 
             <!-- Auth Form (Shown when Guest) -->
             <div id="authFormBlock" class="pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
-              <p class="text-xs" style="color: var(--text-secondary);" data-i18n="authDesc">Создайте аккаунт или войдите, чтобы сохранить личное пространство (файлы, заметки, доску и чаты Anything AI) и синхронизировать его между устройствами.</p>
+              <p class="text-xs" style="color: var(--text-secondary);" data-i18n="authDesc">Войдите или зарегистрируйтесь, чтобы ваши файлы, заметки, доска и чаты Anything AI автоматически синхронизировались в облаке между всеми устройствами.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <input id="authEmail" type="email" autocomplete="email" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Email" />
                 <input id="authPassword" type="password" autocomplete="current-password" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Пароль (мин. 6 симв.)" data-i18n-placeholder="passwordPlaceholder" />
               </div>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="handleEmailSignIn()" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="signIn">Войти</button>
-                <button onclick="handleEmailSignUp()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signUp">Регистрация</button>
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button onclick="handleEmailSignIn()" id="btnEmailSignIn" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="signIn">Войти</button>
+                <button onclick="handleEmailSignUp()" id="btnEmailSignUp" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signUp">Регистрация</button>
+                <button onclick="handleGoogleSignIn()" id="btnGoogleSignIn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium btn-secondary">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1H12v2.98h5.35c-.23 1.48-1.72 4.34-5.35 4.34-3.22 0-5.85-2.67-5.85-5.96s2.63-5.96 5.85-5.96c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.94 14.54 3 12 3 6.98 3 2.9 7.08 2.9 12.1s4.08 9.1 9.1 9.1c5.25 0 8.74-3.69 8.74-8.89 0-.6-.07-1.05-.15-1.21z"/></svg>
+                  <span data-i18n="signInGoogle">Войти через Google</span>
+                </button>
               </div>
             </div>
 
-            <!-- Logged-in Account Actions + Collapsible Free Cloud Sync (0 ₽) -->
-            <div id="loggedInBlock" class="hidden pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <button onclick="toggleCloudSyncPanel()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary">
-                  <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
-                  <span data-i18n="cloudSyncTitle">Облачная синхронизация (0 ₽)</span>
-                  <i data-lucide="chevron-down" class="w-3.5 h-3.5" id="cloudSyncChevron"></i>
-                </button>
-                <button onclick="handleSignOut()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signOut">Выйти</button>
+            <!-- Logged-in Account Status -->
+            <div id="loggedInBlock" class="hidden pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+              <div class="flex items-center gap-2 text-xs" style="color: var(--text-secondary);">
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                <span id="cloudStatusDetail" data-i18n="cloudSyncedRealTime">Синхронизировано с облаком в реальном времени</span>
               </div>
-
-              <!-- Collapsible Cloud Sync Panel -->
-              <div id="cloudSyncPanel" class="hidden space-y-4 pt-3 border-t" style="border-color: var(--border-subtle);">
-                <!-- 1. GitHub Gist Sync -->
-                <div class="p-4 rounded-xl surface-elevated space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <div class="text-xs font-semibold">GitHub Gist Sync (0 ₽)</div>
-                      <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);" data-i18n="gistDesc">Синхронизация iPhone, iPad и ПК через приватный Gist (anything-sync.json). Нужен бесплатный токен GitHub с правом gist.</div>
-                    </div>
-                  </div>
-                  <input id="gistTokenInput" type="password" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono mono-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <label class="flex items-center gap-2 text-xs cursor-pointer">
-                      <input type="checkbox" id="gistAutoSyncCheck" class="accent-zinc-400 rounded" />
-                      <span style="color: var(--text-secondary);" data-i18n="autoSync">Автосинхронизация</span>
-                    </label>
-                    <div class="flex gap-2">
-                      <button onclick="saveGistSettings()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="save">Сохранить</button>
-                      <button onclick="syncWithGitHubGist(true)" class="px-3.5 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="syncNow">Синхронизировать сейчас</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 2. Custom Firebase Config -->
-                <div class="p-4 rounded-xl surface-elevated space-y-2.5">
-                  <div class="text-xs font-semibold">Firebase Config (Опционально)</div>
-                  <div class="text-[11px]" style="color: var(--text-secondary);" data-i18n="fbCustomDesc">Вставьте JSON-конфиг вашего бесплатного проекта Firebase для синхронизации в реальном времени.</div>
-                  <textarea id="customFbConfigInput" rows="3" class="w-full px-3 py-2 rounded-xl text-[11px] font-mono mono-input resize-none" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
-                  <div class="flex gap-2">
-                    <button onclick="saveCustomFirebaseConfig()" class="px-3.5 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="connectFirebase">Подключить Firebase</button>
-                    <button onclick="clearCustomFirebaseConfig()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="reset">Сбросить</button>
-                  </div>
-                </div>
-
-                <!-- 3. Backup Export / Import -->
-                <div class="p-4 rounded-xl surface-elevated flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-semibold" data-i18n="backupTitle">Резервная копия (JSON)</div>
-                    <div class="text-[11px]" style="color: var(--text-secondary);" data-i18n="backupDesc">Экспорт или перенос всего рабочего пространства в один клик.</div>
-                  </div>
-                  <div class="flex gap-2">
-                    <button onclick="exportWorkspaceJson()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" data-i18n="exportBtn">Экспорт</button>
-                    <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-1.5 rounded-xl text-xs font-medium btn-primary" data-i18n="importBtn">Импорт</button>
-                    <input type="file" id="importJsonInput" accept=".json" class="hidden" />
-                  </div>
-                </div>
-              </div>
+              <button onclick="handleSignOut()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signOut">Выйти</button>
             </div>
           </div>
 
@@ -844,10 +797,12 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -855,10 +810,20 @@
       getFirestore,
       doc,
       setDoc,
-      deleteDoc,
-      collection,
+      getDoc,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== BUILT-IN FIREBASE CONFIGURATION ====================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAT9QA1GdgwYPgC3helfxLIjTCUqpswVKA",
+      authDomain: "anything-959d1.firebaseapp.com",
+      projectId: "anything-959d1",
+      storageBucket: "anything-959d1.firebasestorage.app",
+      messagingSenderId: "373754355656",
+      appId: "1:373754355656:web:9a075fb26f5cafd1e06afd",
+      measurementId: "G-PR58W541ZH"
+    };
 
     // ==================== I18N (RU / EN) ====================
     const i18n = {
@@ -869,9 +834,10 @@
         navNotes: "Заметки",
         navBoard: "Доска проекта",
         navSettings: "Настройки",
-        syncReady: "Готово к работе",
+        syncReady: "Локальный режим",
         syncSynced: "Синхронизировано",
-        syncSaving: "Сохранение...",
+        syncSaving: "Синхронизация...",
+        cloudSyncedRealTime: "Синхронизировано с облаком в реальном времени",
         welcomeSub: "Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и Anything AI.",
         upload: "Загрузить файл",
         newFile: "+ Новый файл",
@@ -907,23 +873,12 @@
         aiPlaceholder: "Спросите Anything AI или попросите написать HTML-страницу...",
         aiSidePlaceholder: "Напишите задачу для Anything AI...",
         includeContext: "Учитывать открытый файл / заметку",
-        authDesc: "Создайте аккаунт или войдите, чтобы сохранить личное пространство (файлы, заметки, доску и чаты Anything AI) и синхронизировать его между устройствами.",
+        authDesc: "Войдите или зарегистрируйтесь, чтобы ваши файлы, заметки, доска и чаты Anything AI автоматически синхронизировались в облаке между всеми устройствами.",
         passwordPlaceholder: "Пароль (мин. 6 симв.)",
         signIn: "Войти",
         signUp: "Регистрация",
+        signInGoogle: "Войти через Google",
         signOut: "Выйти",
-        cloudSyncTitle: "Облачная синхронизация (0 ₽)",
-        gistDesc: "Синхронизация iPhone, iPad и ПК через приватный Gist (anything-sync.json). Нужен бесплатный токен GitHub с правом gist.",
-        autoSync: "Автосинхронизация",
-        save: "Сохранить",
-        syncNow: "Синхронизировать сейчас",
-        fbCustomDesc: "Вставьте JSON-конфиг вашего бесплатного проекта Firebase для синхронизации в реальном времени.",
-        connectFirebase: "Подключить Firebase",
-        reset: "Сбросить",
-        backupTitle: "Резервная копия (JSON)",
-        backupDesc: "Экспорт или перенос всего рабочего пространства в один клик.",
-        exportBtn: "Экспорт",
-        importBtn: "Импорт",
         appearance: "Внешний вид и язык",
         darkTheme: "Темная тема",
         darkThemeDesc: "Монохромный стиль в духе Apple",
@@ -965,9 +920,10 @@
         navNotes: "Notes",
         navBoard: "Project Board",
         navSettings: "Settings",
-        syncReady: "Ready",
+        syncReady: "Local Mode",
         syncSynced: "Synced",
-        syncSaving: "Saving...",
+        syncSaving: "Syncing...",
+        cloudSyncedRealTime: "Synced with cloud in real time",
         welcomeSub: "Files, fullscreen GitHub Pages simulator, notes, board, and Anything AI.",
         upload: "Upload File",
         newFile: "+ New File",
@@ -1003,23 +959,12 @@
         aiPlaceholder: "Ask Anything AI or generate an HTML page...",
         aiSidePlaceholder: "Ask Anything AI about this file...",
         includeContext: "Include open file / note context",
-        authDesc: "Create an account or sign in to save your workspace (files, notes, board, Anything AI chats) and sync across devices.",
+        authDesc: "Sign in or create an account so your files, notes, board, and Anything AI chats sync automatically across all devices.",
         passwordPlaceholder: "Password (min 6 chars)",
         signIn: "Sign In",
         signUp: "Sign Up",
+        signInGoogle: "Continue with Google",
         signOut: "Sign Out",
-        cloudSyncTitle: "Cloud Sync (Free)",
-        gistDesc: "Sync across iPhone, iPad, and PC via a private GitHub Gist (anything-sync.json). Requires a free GitHub PAT with gist scope.",
-        autoSync: "Auto-sync",
-        save: "Save",
-        syncNow: "Sync Now",
-        fbCustomDesc: "Paste your free Firebase project JSON config for real-time cloud sync.",
-        connectFirebase: "Connect Firebase",
-        reset: "Reset",
-        backupTitle: "Backup (JSON)",
-        backupDesc: "Export or import your entire workspace in one click.",
-        exportBtn: "Export",
-        importBtn: "Import",
         appearance: "Appearance & Language",
         darkTheme: "Dark Theme",
         darkThemeDesc: "Minimalist Apple monochrome mode",
@@ -1277,25 +1222,18 @@ document.body.appendChild(box);`
         model: 'qwen/qwen-2.5-72b-instruct:free',
         key: ''
       },
-      // Hybrid auth state: { uid, email, isAnonymous, mode: 'firebase' | 'local' }
-      user: { uid: 'guest', email: null, isAnonymous: true, mode: 'local' },
-      gistToken: '',
-      gistId: '',
-      gistAutoSync: false,
+      user: { uid: 'guest', email: null, isAnonymous: true },
       files: initialDemo.files,
       notes: initialDemo.notes,
       boardCards: initialDemo.boardCards,
       aiMessages: [],
       activeNoteId: initialDemo.notes[0].id,
       mediaBlobUrls: {},
-      firebaseReady: false
+      lastSyncedAt: 0,
+      isApplyingRemote: false
     };
 
-    // ==================== LOCAL STORAGE KEYS ====================
-    const LS_USERS_KEY = 'anything_accounts_v1';
-    const LS_SESSION_KEY = 'anything_active_session_v1';
-    const LS_CUSTOM_FB_KEY = 'anything_custom_fb_v1';
-
+    // ==================== LOCAL CACHE & INDEXEDDB ====================
     function lsGet(key, fallback = null) {
       try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
     }
@@ -1309,22 +1247,18 @@ document.body.appendChild(box);`
 
     function saveLocalWorkspace() {
       const uid = state.user?.uid || 'guest';
-      const payload = {
+      lsSet(getWorkspaceStorageKey(uid), {
         files: state.files,
         notes: state.notes,
         boardCards: state.boardCards,
         aiMessages: state.aiMessages,
         updatedAt: Date.now()
-      };
-      lsSet(getWorkspaceStorageKey(uid), payload);
-      if (state.gistAutoSync && state.gistToken && !state.user?.isAnonymous) {
-        debouncedGistSync();
-      }
+      });
     }
 
     function loadLocalWorkspace(uid) {
       const saved = lsGet(getWorkspaceStorageKey(uid));
-      if (saved && Array.isArray(saved.files)) {
+      if (saved && Array.isArray(saved.files) && saved.files.length > 0) {
         state.files = saved.files;
         state.notes = saved.notes || [];
         state.boardCards = saved.boardCards || [];
@@ -1340,22 +1274,6 @@ document.body.appendChild(box);`
       state.viewerFileId = null;
     }
 
-    // ==================== PASSWORD HASHING (SHA-256 WITH FALLBACK) ====================
-    async function hashPassword(password) {
-      try {
-        if (window.crypto && window.crypto.subtle) {
-          const data = new TextEncoder().encode('anything_salt_v1_' + password);
-          const hashBuf = await crypto.subtle.digest('SHA-256', data);
-          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch {}
-      // Graceful fallback for non-HTTPS contexts
-      let hash = 5381;
-      for (let i = 0; i < password.length; i++) hash = ((hash << 5) + hash) + password.charCodeAt(i);
-      return 'fb_' + Math.abs(hash).toString(16);
-    }
-
-    // ==================== INDEXEDDB FOR LARGE BINARY FILES ====================
     let idb = null;
     function openMediaDB() {
       return new Promise((resolve) => {
@@ -1379,17 +1297,139 @@ document.body.appendChild(box);`
       } catch {}
     }
 
-    // ==================== HYBRID FIREBASE + BUILT-IN ACCOUNT SYSTEM ====================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'anything-app';
-    let fbApp = null, auth = null, db = null;
-    let unsubs = [];
+    async function restoreBlobsFromIDB() {
+      if (!idb) return;
+      for (const f of state.files) {
+        if (!f.content && !f.dataUrl && !state.mediaBlobUrls[f.id]) {
+          try {
+            const tx = idb.transaction('blobs', 'readonly');
+            const req = tx.objectStore('blobs').get(f.id);
+            await new Promise(res => {
+              req.onsuccess = () => {
+                if (req.result) state.mediaBlobUrls[f.id] = URL.createObjectURL(req.result);
+                res();
+              };
+              req.onerror = () => res();
+            });
+          } catch {}
+        }
+      }
+    }
+
+    // ==================== REAL-TIME FIREBASE AUTH & CLOUD FIRESTORE ====================
+    const fbApp = initializeApp(DEFAULT_FIREBASE_CONFIG);
+    const auth = getAuth(fbApp);
+    const db = getFirestore(fbApp);
+    let unsubWorkspace = null;
+
+    function getCloudWorkspaceDoc(uid) {
+      return doc(db, 'users', uid, 'workspace', 'data');
+    }
+
+    // Build Firestore-safe payload (< 900 KB limit)
+    function buildCloudPayload() {
+      const safeFiles = state.files.map(f => {
+        const copy = {
+          id: f.id,
+          name: f.name,
+          ext: f.ext,
+          mime: f.mime || 'text/plain',
+          size: f.size || 0,
+          updatedAt: f.updatedAt || Date.now()
+        };
+        if (typeof f.content === 'string') {
+          copy.content = f.content.slice(0, 220000);
+        }
+        // Only sync compact images/SVGs (< 160 KB) directly in Firestore doc; large media stays in IndexedDB
+        if (typeof f.dataUrl === 'string' && f.dataUrl.length > 0 && f.dataUrl.length < 160000) {
+          copy.dataUrl = f.dataUrl;
+        }
+        return copy;
+      });
+
+      return {
+        email: state.user?.email || '',
+        updatedAt: Date.now(),
+        files: safeFiles,
+        notes: state.notes.slice(0, 100),
+        boardCards: state.boardCards.slice(0, 120),
+        aiMessages: state.aiMessages.slice(-80)
+      };
+    }
+
+    async function pushWorkspaceToCloud() {
+      if (!state.user || state.user.isAnonymous || state.isApplyingRemote) return;
+      try {
+        setSyncIndicator('saving');
+        const payload = buildCloudPayload();
+        await setDoc(getCloudWorkspaceDoc(state.user.uid), payload, { merge: true });
+        state.lastSyncedAt = payload.updatedAt;
+        setSyncIndicator('synced');
+      } catch (err) {
+        console.warn('Cloud sync write error:', err);
+        setSyncIndicator('ready');
+      }
+    }
+
+    const debouncedCloudPush = debounce(pushWorkspaceToCloud, 700);
+
+    function subscribeToCloudWorkspace(uid) {
+      if (unsubWorkspace) { unsubWorkspace(); unsubWorkspace = null; }
+      const docRef = getCloudWorkspaceDoc(uid);
+
+      unsubWorkspace = onSnapshot(docRef, async (snap) => {
+        if (!snap.exists()) {
+          // First login on a brand-new account -> seed cloud with current workspace
+          await pushWorkspaceToCloud();
+          return;
+        }
+
+        const remote = snap.data();
+        if (!remote) return;
+
+        // Avoid overwriting while user is actively typing in an input/textarea if remote timestamp isn't newer
+        if (remote.updatedAt && remote.updatedAt <= state.lastSyncedAt) {
+          setSyncIndicator('synced');
+          return;
+        }
+
+        state.isApplyingRemote = true;
+        try {
+          if (Array.isArray(remote.files)) {
+            // Preserve local dataUrl/blobUrl for large media files that couldn't fit in Firestore
+            const localMap = new Map(state.files.map(f => [f.id, f]));
+            state.files = remote.files.map(rf => {
+              const lf = localMap.get(rf.id);
+              return {
+                ...rf,
+                dataUrl: rf.dataUrl || (lf ? lf.dataUrl : '')
+              };
+            });
+          }
+          if (Array.isArray(remote.notes)) state.notes = remote.notes;
+          if (Array.isArray(remote.boardCards)) state.boardCards = remote.boardCards;
+          if (Array.isArray(remote.aiMessages)) state.aiMessages = remote.aiMessages;
+
+          if (!state.notes.find(n => n.id === state.activeNoteId)) {
+            state.activeNoteId = state.notes[0]?.id || null;
+          }
+
+          state.lastSyncedAt = remote.updatedAt || Date.now();
+          saveLocalWorkspace();
+          await restoreBlobsFromIDB();
+          renderAll();
+          setSyncIndicator('synced');
+        } finally {
+          state.isApplyingRemote = false;
+        }
+      }, (err) => {
+        console.warn('Firestore snapshot error:', err);
+        setSyncIndicator('ready');
+      });
+    }
 
     async function initAuthAndSync() {
-      // Load saved Gist & AI preferences
       const prefs = lsGet('anything_prefs_v1', {});
-      if (prefs.gistToken) { state.gistToken = prefs.gistToken; document.getElementById('gistTokenInput').value = prefs.gistToken; }
-      if (prefs.gistId) state.gistId = prefs.gistId;
-      if (prefs.gistAutoSync) { state.gistAutoSync = true; document.getElementById('gistAutoSyncCheck').checked = true; }
       if (prefs.customAi) {
         state.customAi = { ...state.customAi, ...prefs.customAi };
         document.getElementById('customAiUrl').value = state.customAi.url;
@@ -1398,93 +1438,36 @@ document.body.appendChild(box);`
       }
       if (prefs.aiProvider) setAiProvider(prefs.aiProvider);
 
-      // Check for built-in __firebase_config OR user-saved custom Firebase config
-      let fbConfig = null;
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try { fbConfig = JSON.parse(__firebase_config); } catch {}
-      } else {
-        const customFb = lsGet(LS_CUSTOM_FB_KEY);
-        if (customFb && customFb.apiKey) {
-          fbConfig = customFb;
-          document.getElementById('customFbConfigInput').value = JSON.stringify(customFb);
+      // Handle Google redirect result (for mobile Safari / iOS)
+      try {
+        const res = await getRedirectResult(auth);
+        if (res?.user) {
+          showToast(state.lang === 'ru' ? 'Вход через Google выполнен!' : 'Signed in with Google!');
         }
+      } catch (err) {
+        showToast(mapFirebaseAuthError(err));
       }
 
-      if (fbConfig) {
-        try {
-          fbApp = initializeApp(fbConfig);
-          auth = getAuth(fbApp);
-          db = getFirestore(fbApp);
-          state.firebaseReady = true;
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          onAuthStateChanged(auth, (user) => {
-            if (user) {
-              state.user = { uid: user.uid, email: user.email, isAnonymous: user.isAnonymous, mode: 'firebase' };
-              updateUserUI();
-              subscribeToFirestore(user.uid);
-            }
-          });
-          return;
-        } catch (err) {
-          state.firebaseReady = false;
-        }
-      }
-
-      // Standalone GitHub Pages mode -> Restore built-in account session
-      const activeSession = lsGet(LS_SESSION_KEY);
-      if (activeSession && activeSession.uid && activeSession.email) {
-        state.user = { uid: activeSession.uid, email: activeSession.email, isAnonymous: false, mode: 'local' };
-      } else {
-        state.user = { uid: 'guest', email: null, isAnonymous: true, mode: 'local' };
-      }
-      loadLocalWorkspace(state.user.uid);
-      updateUserUI();
-      renderAll();
-    }
-
-    function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', state.user.uid, name); }
-    function getUserDoc(name, id) { return doc(db, 'artifacts', appId, 'users', state.user.uid, name, id); }
-
-    function subscribeToFirestore(uid) {
-      unsubs.forEach(u => u());
-      unsubs = [];
-
-      unsubs.push(onSnapshot(getUserCol('files'), (snap) => {
-        if (!snap.empty) {
-          state.files = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      onAuthStateChanged(auth, async (fbUser) => {
+        if (fbUser) {
+          state.user = { uid: fbUser.uid, email: fbUser.email || fbUser.displayName || 'User', isAnonymous: false };
+          state.lastSyncedAt = 0;
+          loadLocalWorkspace(fbUser.uid);
+          await restoreBlobsFromIDB();
+          updateUserUI();
           renderAll();
-        }
-      }, () => {}));
-
-      unsubs.push(onSnapshot(getUserCol('notes'), (snap) => {
-        if (!snap.empty) {
-          state.notes = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-          if (!state.notes.find(n => n.id === state.activeNoteId)) state.activeNoteId = state.notes[0]?.id || null;
+          setSyncIndicator('saving');
+          subscribeToCloudWorkspace(fbUser.uid);
+        } else {
+          if (unsubWorkspace) { unsubWorkspace(); unsubWorkspace = null; }
+          state.user = { uid: 'guest', email: null, isAnonymous: true };
+          loadLocalWorkspace('guest');
+          await restoreBlobsFromIDB();
+          updateUserUI();
           renderAll();
+          setSyncIndicator('ready');
         }
-      }, () => {}));
-
-      unsubs.push(onSnapshot(getUserCol('boardCards'), (snap) => {
-        if (!snap.empty) {
-          state.boardCards = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderBoard();
-          updateHomeStats();
-        }
-      }, () => {}));
-
-      unsubs.push(onSnapshot(getUserCol('aiMessages'), (snap) => {
-        if (!snap.empty) {
-          state.aiMessages = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          renderAiMessages();
-          updateHomeStats();
-        }
-      }, () => {}));
+      });
     }
 
     async function saveRecord(colName, id, data) {
@@ -1496,117 +1479,122 @@ document.body.appendChild(box);`
       if (colName === 'aiMessages') arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
       saveLocalWorkspace();
-
-      if (db && state.user?.mode === 'firebase') {
-        try {
-          setSyncIndicator('saving');
-          await setDoc(getUserDoc(colName, id), data, { merge: true });
-          setSyncIndicator('synced');
-        } catch {
-          setSyncIndicator('ready');
-        }
-      }
+      debouncedCloudPush();
     }
 
     async function deleteRecord(colName, id) {
       state[colName] = state[colName].filter(x => x.id !== id);
       saveLocalWorkspace();
-      if (db && state.user?.mode === 'firebase') {
-        try { await deleteDoc(getUserDoc(colName, id)); } catch {}
-      }
+      debouncedCloudPush();
     }
 
     function setSyncIndicator(status) {
       const key = status === 'saving' ? 'syncSaving' : (status === 'synced' ? 'syncSynced' : 'syncReady');
       document.getElementById('syncTextSidebar').textContent = i18n[state.lang][key];
       document.getElementById('settingsSyncBadge').textContent = i18n[state.lang][key];
+
+      const dot = document.getElementById('syncDotSidebar');
+      if (dot) {
+        dot.style.backgroundColor = status === 'synced' ? '#E5E5EA' : (status === 'saving' ? '#8E8E93' : '#525258');
+      }
+
+      const detail = document.getElementById('cloudStatusDetail');
+      if (detail && status === 'synced' && state.lastSyncedAt) {
+        const timeStr = new Date(state.lastSyncedAt).toLocaleTimeString(state.lang === 'ru' ? 'ru-RU' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        detail.textContent = `${i18n[state.lang].cloudSyncedRealTime} (${timeStr})`;
+      } else if (detail) {
+        detail.textContent = i18n[state.lang].cloudSyncedRealTime;
+      }
     }
 
-    // ==================== AUTH HANDLERS (NEVER BLOCKED ON GITHUB PAGES) ====================
+    // ==================== FIREBASE AUTHENTICATION HANDLERS ====================
+    function mapFirebaseAuthError(err) {
+      const code = err?.code || '';
+      const ru = state.lang === 'ru';
+      if (code === 'auth/email-already-in-use') return ru ? 'Этот Email уже зарегистрирован. Нажмите «Войти».' : 'Email is already in use. Click Sign In.';
+      if (code === 'auth/invalid-email') return ru ? 'Некорректный формат Email.' : 'Invalid email address.';
+      if (code === 'auth/weak-password') return ru ? 'Слабый пароль (минимум 6 символов).' : 'Password should be at least 6 characters.';
+      if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+        return ru ? 'Неверный Email или пароль.' : 'Invalid email or password.';
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return ru ? `Домен ${window.location.hostname} не добавлен в Firebase Authorized Domains.` : `Domain ${window.location.hostname} is not authorized in Firebase.`;
+      }
+      if (code === 'auth/too-many-requests') return ru ? 'Слишком много попыток. Попробуйте позже.' : 'Too many attempts. Try again later.';
+      return err?.message || (ru ? 'Ошибка авторизации' : 'Authentication error');
+    }
+
+    function setAuthButtonsLoading(loading) {
+      ['btnEmailSignIn', 'btnEmailSignUp', 'btnGoogleSignIn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) { b.disabled = loading; b.style.opacity = loading ? '0.6' : '1'; }
+      });
+    }
+
     window.handleEmailSignUp = async function() {
-      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const email = document.getElementById('authEmail').value.trim();
       const pass = document.getElementById('authPassword').value;
       if (!email || !email.includes('@')) return showToast(state.lang === 'ru' ? 'Введите корректный Email' : 'Enter a valid Email');
-      if (pass.length < 6) return showToast(state.lang === 'ru' ? 'Пароль должен быть от 6 символов' : 'Password must be at least 6 chars');
+      if (pass.length < 6) return showToast(state.lang === 'ru' ? 'Пароль должен быть от 6 символов' : 'Password must be at least 6 characters');
 
-      if (auth && state.firebaseReady) {
-        try {
-          await createUserWithEmailAndPassword(auth, email, pass);
-          showToast(state.lang === 'ru' ? 'Аккаунт создан!' : 'Account created!');
-          return;
-        } catch (e) {
-          showToast(e.message);
-          return;
-        }
+      setAuthButtonsLoading(true);
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        document.getElementById('authPassword').value = '';
+        showToast(state.lang === 'ru' ? 'Аккаунт создан! Облако подключено.' : 'Account created! Cloud connected.');
+      } catch (err) {
+        showToast(mapFirebaseAuthError(err));
+      } finally {
+        setAuthButtonsLoading(false);
       }
-
-      // Built-in Account System (works 100% offline / on GitHub Pages)
-      const accounts = lsGet(LS_USERS_KEY, {});
-      if (accounts[email]) {
-        return showToast(state.lang === 'ru' ? 'Аккаунт с таким Email уже существует. Нажмите «Войти».' : 'Account already exists. Click Sign In.');
-      }
-      const passHash = await hashPassword(pass);
-      const uid = 'usr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-      accounts[email] = { uid, email, passHash, createdAt: Date.now() };
-      lsSet(LS_USERS_KEY, accounts);
-      lsSet(LS_SESSION_KEY, { uid, email });
-
-      // Migrate current guest workspace into the new account
-      state.user = { uid, email, isAnonymous: false, mode: 'local' };
-      saveLocalWorkspace();
-      document.getElementById('authPassword').value = '';
-      updateUserUI();
-      showToast(state.lang === 'ru' ? 'Регистрация успешна! Добро пожаловать в Anything.' : 'Registered! Welcome to Anything.');
     };
 
     window.handleEmailSignIn = async function() {
-      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const email = document.getElementById('authEmail').value.trim();
       const pass = document.getElementById('authPassword').value;
       if (!email || !pass) return showToast(state.lang === 'ru' ? 'Введите Email и пароль' : 'Enter Email and password');
 
-      if (auth && state.firebaseReady) {
-        try {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showToast(state.lang === 'ru' ? 'Вход выполнен!' : 'Signed in!');
-          return;
-        } catch (e) {
-          showToast(e.message);
-          return;
+      setAuthButtonsLoading(true);
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        document.getElementById('authPassword').value = '';
+        showToast(state.lang === 'ru' ? 'Вход выполнен! Синхронизируем данные...' : 'Signed in! Syncing workspace...');
+      } catch (err) {
+        showToast(mapFirebaseAuthError(err));
+      } finally {
+        setAuthButtonsLoading(false);
+      }
+    };
+
+    window.handleGoogleSignIn = async function() {
+      const provider = new GoogleAuthProvider();
+      setAuthButtonsLoading(true);
+      try {
+        await signInWithPopup(auth, provider);
+        showToast(state.lang === 'ru' ? 'Вход через Google выполнен!' : 'Signed in with Google!');
+      } catch (err) {
+        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/cancelled-popup-request' || /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redErr) {
+            showToast(mapFirebaseAuthError(redErr));
+          }
+        } else {
+          showToast(mapFirebaseAuthError(err));
         }
+      } finally {
+        setAuthButtonsLoading(false);
       }
-
-      // Built-in Account System
-      const accounts = lsGet(LS_USERS_KEY, {});
-      const acc = accounts[email];
-      if (!acc) {
-        return showToast(state.lang === 'ru' ? 'Аккаунт не найден. Нажмите «Регистрация».' : 'Account not found. Click Sign Up.');
-      }
-      const passHash = await hashPassword(pass);
-      if (acc.passHash !== passHash) {
-        return showToast(state.lang === 'ru' ? 'Неверный пароль' : 'Incorrect password');
-      }
-
-      lsSet(LS_SESSION_KEY, { uid: acc.uid, email: acc.email });
-      state.user = { uid: acc.uid, email: acc.email, isAnonymous: false, mode: 'local' };
-      loadLocalWorkspace(acc.uid);
-      document.getElementById('authPassword').value = '';
-      updateUserUI();
-      renderAll();
-      showToast(state.lang === 'ru' ? 'Вход выполнен!' : 'Signed in!');
     };
 
     window.handleSignOut = async function() {
-      if (auth && state.firebaseReady) {
+      try {
         await signOut(auth);
-        await signInAnonymously(auth);
-      } else {
-        localStorage.removeItem(LS_SESSION_KEY);
-        state.user = { uid: 'guest', email: null, isAnonymous: true, mode: 'local' };
-        loadLocalWorkspace('guest');
+        showToast(state.lang === 'ru' ? 'Вы вышли из аккаунта' : 'Signed out');
+      } catch (err) {
+        showToast(mapFirebaseAuthError(err));
       }
-      updateUserUI();
-      renderAll();
-      showToast(state.lang === 'ru' ? 'Вы вышли из аккаунта' : 'Signed out');
     };
 
     function updateUserUI() {
@@ -1618,166 +1606,20 @@ document.body.appendChild(box);`
       document.getElementById('settingsAvatar').textContent = init;
       document.getElementById('sidebarUserName').textContent = name;
       document.getElementById('settingsUserName').textContent = name;
-      document.getElementById('settingsUserId').textContent = `ID: ${u ? u.uid : 'guest'}`;
+      document.getElementById('settingsUserId').textContent = isAnon
+        ? (state.lang === 'ru' ? 'Не выполнен вход в облако' : 'Not signed in to cloud')
+        : `Cloud ID: ${u.uid.slice(0, 12)}...`;
 
       document.getElementById('authFormBlock').classList.toggle('hidden', !isAnon);
       document.getElementById('loggedInBlock').classList.toggle('hidden', isAnon);
     }
 
-    // ==================== FREE CROSS-DEVICE CLOUD SYNC (GITHUB GIST / CUSTOM FIREBASE / JSON) ====================
-    window.toggleCloudSyncPanel = function() {
-      const p = document.getElementById('cloudSyncPanel');
-      p.classList.toggle('hidden');
-      const ch = document.getElementById('cloudSyncChevron');
-      if (ch) ch.style.transform = p.classList.contains('hidden') ? '' : 'rotate(180deg)';
-    };
-
     function savePrefs() {
       lsSet('anything_prefs_v1', {
-        gistToken: state.gistToken,
-        gistId: state.gistId,
-        gistAutoSync: state.gistAutoSync,
         aiProvider: state.aiProvider,
         customAi: state.customAi
       });
     }
-
-    window.saveGistSettings = function() {
-      state.gistToken = document.getElementById('gistTokenInput').value.trim();
-      state.gistAutoSync = document.getElementById('gistAutoSyncCheck').checked;
-      savePrefs();
-      showToast(state.lang === 'ru' ? 'Настройки Gist сохранены' : 'Gist settings saved');
-    };
-
-    window.syncWithGitHubGist = async function(manual = false) {
-      const token = document.getElementById('gistTokenInput').value.trim() || state.gistToken;
-      if (!token) {
-        if (manual) showToast(state.lang === 'ru' ? 'Вставьте GitHub Token (право gist)' : 'Paste a GitHub Token (gist scope)');
-        return;
-      }
-      state.gistToken = token;
-      setSyncIndicator('saving');
-
-      const headers = {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'Content-Type': 'application/json'
-      };
-
-      try {
-        // 1. Find existing anything-sync.json gist if no gistId cached
-        let gistId = state.gistId;
-        if (!gistId) {
-          const listRes = await fetch('https://api.github.com/gists', { headers });
-          if (!listRes.ok) throw new Error(`GitHub HTTP ${listRes.status}`);
-          const gists = await listRes.json();
-          const found = gists.find(g => g.files && g.files['anything-sync.json']);
-          if (found) gistId = found.id;
-        }
-
-        const localPayload = {
-          email: state.user?.email || 'guest',
-          updatedAt: Date.now(),
-          files: state.files.map(f => ({ ...f, dataUrl: (f.dataUrl && f.dataUrl.length < 300000) ? f.dataUrl : '' })),
-          notes: state.notes,
-          boardCards: state.boardCards,
-          aiMessages: state.aiMessages
-        };
-
-        if (gistId) {
-          // Fetch remote to merge if remote is newer on manual first sync
-          if (manual && !state.gistId) {
-            const getRes = await fetch(`https://api.github.com/gists/${gistId}`, { headers });
-            if (getRes.ok) {
-              const gData = await getRes.json();
-              const raw = gData.files?.['anything-sync.json']?.content;
-              if (raw) {
-                const remote = JSON.parse(raw);
-                if (remote.files && remote.files.length) {
-                  state.files = remote.files;
-                  state.notes = remote.notes || state.notes;
-                  state.boardCards = remote.boardCards || state.boardCards;
-                  state.aiMessages = remote.aiMessages || state.aiMessages;
-                  saveLocalWorkspace();
-                  renderAll();
-                }
-              }
-            }
-          }
-          // Update Gist
-          const patchRes = await fetch(`https://api.github.com/gists/${gistId}`, {
-            method: 'PATCH',
-            headers,
-            body: JSON.stringify({
-              files: { 'anything-sync.json': { content: JSON.stringify(localPayload, null, 2) } }
-            })
-          });
-          if (!patchRes.ok) throw new Error(`GitHub PATCH ${patchRes.status}`);
-          state.gistId = gistId;
-        } else {
-          // Create new private Gist
-          const createRes = await fetch('https://api.github.com/gists', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              description: 'Anything Workspace Cloud Sync',
-              public: false,
-              files: { 'anything-sync.json': { content: JSON.stringify(localPayload, null, 2) } }
-            })
-          });
-          if (!createRes.ok) throw new Error(`GitHub POST ${createRes.status}`);
-          const created = await createRes.json();
-          state.gistId = created.id;
-        }
-
-        savePrefs();
-        setSyncIndicator('synced');
-        if (manual) showToast(state.lang === 'ru' ? 'Синхронизировано с GitHub Gist!' : 'Synced with GitHub Gist!');
-      } catch (e) {
-        setSyncIndicator('ready');
-        if (manual) showToast(state.lang === 'ru' ? `Ошибка Gist: ${e.message}` : `Gist Error: ${e.message}`);
-      }
-    };
-
-    const debouncedGistSync = debounce(() => syncWithGitHubGist(false), 3000);
-
-    window.saveCustomFirebaseConfig = function() {
-      const raw = document.getElementById('customFbConfigInput').value.trim();
-      if (!raw) return showToast('Вставьте JSON-конфиг Firebase');
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed.apiKey) throw new Error('Нет apiKey');
-        lsSet(LS_CUSTOM_FB_KEY, parsed);
-        showToast(state.lang === 'ru' ? 'Firebase сохранён! Перезагрузите страницу.' : 'Firebase saved! Reload the page.');
-      } catch {
-        showToast(state.lang === 'ru' ? 'Неверный формат JSON' : 'Invalid JSON format');
-      }
-    };
-
-    window.clearCustomFirebaseConfig = function() {
-      localStorage.removeItem(LS_CUSTOM_FB_KEY);
-      document.getElementById('customFbConfigInput').value = '';
-      showToast(state.lang === 'ru' ? 'Конфиг Firebase сброшен' : 'Firebase config cleared');
-    };
-
-    window.exportWorkspaceJson = function() {
-      const data = {
-        app: 'Anything',
-        exportedAt: new Date().toISOString(),
-        files: state.files,
-        notes: state.notes,
-        boardCards: state.boardCards,
-        aiMessages: state.aiMessages
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `anything-backup-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(state.lang === 'ru' ? 'Резервная копия скачана' : 'Backup downloaded');
-    };
 
     // ==================== NAVIGATION ====================
     window.navigateTo = function(screenName) {
