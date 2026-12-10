@@ -29,28 +29,63 @@
   </script>
 
   <style>
+    /* ==================== STRICT MONOCHROME APPLE/iPadOS PALETTE ==================== */
     :root {
-      --bg-main: #0d0d0f;
-      --bg-panel: #141417;
-      --bg-card: #17171a;
-      --bg-elevated: #1f1f23;
-      --bg-hover: #25252b;
+      --bg-main: #0A0A0B;
+      --bg-sidebar: #111113;
+      --bg-panel: #141416;
+      --bg-card: #161618;
+      --bg-elevated: #1C1C1E;
+      --bg-hover: #242427;
+      --bg-active: #2C2C2E;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #f5f5f7;
-      --text-secondary: #8e8e93;
-      --dock-bg: rgba(23, 23, 26, 0.82);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F5F5F7;
+      --text-secondary: #8E8E93;
+      --text-muted: #636366;
+      --btn-primary-bg: #E5E5EA;
+      --btn-primary-text: #0D0D0F;
+      --btn-primary-hover: #FFFFFF;
+      --dock-bg: rgba(22, 22, 24, 0.82);
+      --dock-active-bg: #323236;
+      --dock-active-text: #F5F5F7;
+      --bubble-user-bg: #2C2C2E;
+      --bubble-user-text: #F5F5F7;
+      --bubble-ai-bg: #18181A;
+      --chip-bg: #1C1C1E;
+      --chip-border: #2E2E32;
+      --chip-text: #D1D1D6;
+      --switch-on: #525258;
+      --switch-off: #2C2C2E;
     }
 
     html.light {
-      --bg-main: #f5f5f7;
-      --bg-panel: #ffffff;
-      --bg-card: #ffffff;
-      --bg-elevated: #f0f0f5;
-      --bg-hover: #e8e8ed;
+      --bg-main: #F5F5F7;
+      --bg-sidebar: #EFEFF2;
+      --bg-panel: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F2F2F5;
+      --bg-hover: #E8E8EC;
+      --bg-active: #E5E5EA;
       --border-subtle: rgba(0, 0, 0, 0.08);
-      --text-primary: #1c1c1e;
-      --text-secondary: #6e6e73;
-      --dock-bg: rgba(255, 255, 255, 0.85);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --text-primary: #1C1C1E;
+      --text-secondary: #6E6E73;
+      --text-muted: #8E8E93;
+      --btn-primary-bg: #1C1C1E;
+      --btn-primary-text: #FFFFFF;
+      --btn-primary-hover: #000000;
+      --dock-bg: rgba(255, 255, 255, 0.86);
+      --dock-active-bg: #1C1C1E;
+      --dock-active-text: #FFFFFF;
+      --bubble-user-bg: #1C1C1E;
+      --bubble-user-text: #FFFFFF;
+      --bubble-ai-bg: #F2F2F5;
+      --chip-bg: #F2F2F5;
+      --chip-border: #DCDCE0;
+      --chip-text: #3A3A3C;
+      --switch-on: #3A3A3C;
+      --switch-off: #D1D1D6;
     }
 
     * {
@@ -67,6 +102,11 @@
       width: 100vw;
       margin: 0;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .surface-sidebar {
+      background-color: var(--bg-sidebar);
+      border-color: var(--border-subtle);
     }
 
     .surface-panel {
@@ -89,16 +129,68 @@
       background-color: var(--bg-hover);
     }
 
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--btn-primary-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .chip-btn {
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--chip-text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .chip-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
     .glass-dock {
       background: var(--dock-bg);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     }
-
     html.light .glass-dock {
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .dock-item-active {
+      background-color: var(--dock-active-bg);
+      color: var(--dock-active-text);
+    }
+
+    .nav-item-active {
+      background-color: var(--bg-active);
+      color: var(--text-primary);
+    }
+
+    .mono-input {
+      background-color: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .mono-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -124,20 +216,20 @@
     .md-preview h3 { font-size: 1.05rem; font-weight: 600; margin: 0.4rem 0; }
     .md-preview p { margin: 0.4rem 0; line-height: 1.65; }
     .md-preview ul { list-style-type: disc; padding-left: 1.4rem; margin: 0.4rem 0; }
-    .md-preview code { background: rgba(99, 102, 241, 0.15); padding: 2px 6px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
-    .md-preview pre { background: rgba(0, 0, 0, 0.35); padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.6rem 0; }
+    .md-preview code { background: var(--bg-elevated); padding: 2px 6px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+    .md-preview pre { background: var(--bg-main); border: 1px solid var(--border-subtle); padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.6rem 0; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.18s ease-out forwards; }
 
     .dot-pulse span { animation: pulseDot 1.4s infinite ease-in-out both; }
     .dot-pulse span:nth-child(1) { animation-delay: -0.32s; }
     .dot-pulse span:nth-child(2) { animation-delay: -0.16s; }
     @keyframes pulseDot {
-      0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+      0%, 80%, 100% { transform: scale(0.4); opacity: 0.35; }
       40% { transform: scale(1); opacity: 1; }
     }
   </style>
@@ -145,10 +237,10 @@
 <body class="flex flex-col md:flex-row select-none">
 
   <!-- ==================== LEFT SIDEBAR (Desktop / Tablet) ==================== -->
-  <aside id="sidebar" class="hidden md:flex flex-col w-64 shrink-0 h-full surface-panel border-r transition-all duration-200 z-20">
+  <aside id="sidebar" class="hidden md:flex flex-col w-64 shrink-0 h-full surface-sidebar border-r transition-all duration-200 z-20">
     <div class="h-16 px-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
       <div class="flex items-center gap-2.5 overflow-hidden">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-400 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0 shadow-sm">
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">
           FS
         </div>
         <div class="sidebar-label truncate">
@@ -192,11 +284,11 @@
 
     <div class="p-3 border-t" style="border-color: var(--border-subtle);">
       <button onclick="navigateTo('settings')" class="w-full flex items-center gap-2.5 p-2 rounded-xl surface-hover transition text-left">
-        <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-semibold shrink-0" id="sidebarAvatar">G</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 surface-elevated" id="sidebarAvatar">G</div>
         <div class="sidebar-label min-w-0 flex-1">
           <div class="text-xs font-medium truncate" id="sidebarUserName">Гость</div>
           <div class="flex items-center gap-1.5 text-[11px]" style="color: var(--text-secondary);">
-            <span id="syncDotSidebar" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="syncDotSidebar" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
             <span id="syncTextSidebar" data-i18n="syncReady">Готово к работе</span>
           </div>
         </div>
@@ -210,16 +302,16 @@
     <!-- Top Header -->
     <header class="h-14 md:h-16 px-4 md:px-6 flex items-center justify-between border-b shrink-0 surface-panel z-10">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="md:hidden w-7 h-7 rounded-lg bg-gradient-to-br from-zinc-100 to-zinc-400 flex items-center justify-center text-zinc-950 font-bold text-xs shrink-0">FS</div>
+        <div class="md:hidden w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">FS</div>
         <h1 id="headerTitle" class="text-base md:text-lg font-semibold tracking-tight truncate" data-i18n="navHome">Главная</h1>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="quickLangBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border surface-hover transition" style="border-color: var(--border-subtle);">RU</button>
-        <button id="quickThemeBtn" class="p-2 rounded-xl border surface-hover transition" style="border-color: var(--border-subtle);" title="Toggle Theme">
+        <button id="quickLangBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-medium btn-secondary transition">RU</button>
+        <button id="quickThemeBtn" class="p-2 rounded-xl btn-secondary transition" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
         </button>
-        <button id="toggleAiDrawerBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 border border-indigo-500/25 transition">
+        <button id="toggleAiDrawerBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" data-i18n="askAi">Спросить ИИ</span>
         </button>
@@ -237,14 +329,14 @@
             <div>
               <p class="text-xs uppercase tracking-wider font-medium mb-1" style="color: var(--text-secondary);" id="homeDateText"></p>
               <h2 class="text-2xl md:text-3xl font-bold tracking-tight" data-i18n="welcomeTitle">Добро пожаловать</h2>
-              <p class="text-sm mt-1" style="color: var(--text-secondary);" data-i18n="welcomeSub">Файлы, живой симулятор GitHub Pages, заметки, доска и встроенный ИИ.</p>
+              <p class="text-sm mt-1" style="color: var(--text-secondary);" data-i18n="welcomeSub">Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и бесплатный ИИ.</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="triggerFileUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl surface-card surface-hover text-xs font-medium transition">
+              <button onclick="triggerFileUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl btn-secondary text-xs font-medium">
                 <i data-lucide="upload" class="w-4 h-4"></i>
                 <span data-i18n="upload">Загрузить</span>
               </button>
-              <button onclick="openNewFileModal('html')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-500 text-white hover:bg-indigo-600 font-medium text-xs transition">
+              <button onclick="openNewFileModal('html')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl btn-primary font-medium text-xs">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span data-i18n="qaNewHtml">Новый HTML</span>
               </button>
@@ -257,7 +349,7 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               <div onclick="navigateTo('files')" class="surface-card p-4 cursor-pointer surface-hover transition">
                 <div class="flex items-center justify-between mb-3">
-                  <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center"><i data-lucide="folder" class="w-4 h-4"></i></div>
+                  <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="folder" class="w-4 h-4"></i></div>
                   <span class="text-2xl font-bold" id="statFiles">0</span>
                 </div>
                 <div class="text-sm font-medium" data-i18n="statFilesLabel">Файлы</div>
@@ -265,7 +357,7 @@
               </div>
               <div onclick="navigateTo('notes')" class="surface-card p-4 cursor-pointer surface-hover transition">
                 <div class="flex items-center justify-between mb-3">
-                  <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4"></i></div>
+                  <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4"></i></div>
                   <span class="text-2xl font-bold" id="statNotes">0</span>
                 </div>
                 <div class="text-sm font-medium" data-i18n="statNotesLabel">Заметки</div>
@@ -273,7 +365,7 @@
               </div>
               <div onclick="navigateTo('board')" class="surface-card p-4 cursor-pointer surface-hover transition">
                 <div class="flex items-center justify-between mb-3">
-                  <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></div>
+                  <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></div>
                   <span class="text-2xl font-bold" id="statBoard">0</span>
                 </div>
                 <div class="text-sm font-medium" data-i18n="statBoardLabel">Карточки доски</div>
@@ -281,7 +373,7 @@
               </div>
               <div onclick="navigateTo('ai')" class="surface-card p-4 cursor-pointer surface-hover transition">
                 <div class="flex items-center justify-between mb-3">
-                  <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                  <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
                   <span class="text-2xl font-bold" id="statAi">0</span>
                 </div>
                 <div class="text-sm font-medium" data-i18n="statAiLabel">Сообщения ИИ</div>
@@ -295,19 +387,19 @@
             <h3 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-secondary);" data-i18n="quickAccess">Быстрый доступ</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <button onclick="triggerFileUpload()" class="surface-card p-4 flex flex-col items-start gap-2.5 surface-hover transition text-left">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="upload-cloud" class="w-4 h-4"></i></div>
+                <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="upload-cloud" class="w-4 h-4"></i></div>
                 <span class="text-xs font-medium" data-i18n="qaUpload">Загрузить файл</span>
               </button>
               <button onclick="openNewFileModal('html')" class="surface-card p-4 flex flex-col items-start gap-2.5 surface-hover transition text-left">
-                <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center"><i data-lucide="globe" class="w-4 h-4"></i></div>
+                <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="globe" class="w-4 h-4"></i></div>
                 <span class="text-xs font-medium" data-i18n="qaNewHtml">Новый HTML</span>
               </button>
               <button onclick="navigateTo('board')" class="surface-card p-4 flex flex-col items-start gap-2.5 surface-hover transition text-left">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="sticky-note" class="w-4 h-4"></i></div>
+                <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="sticky-note" class="w-4 h-4"></i></div>
                 <span class="text-xs font-medium" data-i18n="qaOpenBoard">Открыть доску</span>
               </button>
               <button onclick="navigateTo('ai')" class="surface-card p-4 flex flex-col items-start gap-2.5 surface-hover transition text-left">
-                <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4"></i></div>
+                <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4"></i></div>
                 <span class="text-xs font-medium" data-i18n="qaAskAi">Спросить ИИ</span>
               </button>
             </div>
@@ -325,7 +417,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="relative flex-1 max-w-md">
               <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-secondary);"></i>
-              <input id="fileSearchInput" type="text" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm surface-card focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="Поиск файлов..." data-i18n-placeholder="searchFiles" />
+              <input id="fileSearchInput" type="text" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm surface-card mono-input" placeholder="Поиск файлов..." data-i18n-placeholder="searchFiles" />
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -341,11 +433,11 @@
                 <button id="viewListBtn" class="p-1.5 rounded-lg transition" title="List View"><i data-lucide="list" class="w-4 h-4"></i></button>
               </div>
 
-              <button onclick="triggerFileUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium surface-card surface-hover transition">
+              <button onclick="triggerFileUpload()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span data-i18n="upload">Загрузить файл</span>
               </button>
-              <button onclick="openNewFileModal('html')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition">
+              <button onclick="openNewFileModal('html')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium btn-primary">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 <span data-i18n="newFile">+ Новый файл</span>
               </button>
@@ -366,38 +458,34 @@
 
         <!-- ==================== 2B. DEDICATED FILE VIEWER & LIVE CODE STUDIO ==================== -->
         <section id="screen-viewer" class="screen hidden max-w-7xl mx-auto animate-fade">
-          <div class="flex flex-col h-[calc(100dvh-10.5rem)] gap-3">
+          <div class="flex flex-col h-[calc(100dvh-10.2rem)] gap-3">
             <!-- Top Viewer Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="navigateTo('files')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <button onclick="navigateTo('files')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary shrink-0">
                   <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                  <span data-i18n="backToFiles">Назад к файлам</span>
+                  <span class="hidden sm:inline" data-i18n="backToFiles">Назад</span>
                 </button>
-                <span id="viewerFileBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold uppercase bg-orange-500/20 text-orange-400 shrink-0">HTML</span>
+                <span id="viewerFileBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold uppercase surface-elevated shrink-0">HTML</span>
                 <h2 id="viewerFileName" class="text-sm font-semibold truncate">index.html</h2>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2" id="viewerTopActions">
-                <!-- Populated dynamically based on file type -->
-              </div>
+              <div class="flex flex-wrap items-center gap-2" id="viewerTopActions"></div>
             </div>
 
             <!-- Dynamic Viewer Workspace -->
-            <div id="viewerWorkspace" class="flex-1 min-h-0 flex flex-col lg:flex-row gap-3">
-              <!-- Populated dynamically for HTML/CSS/JS, Image, Video, Audio, PDF, MD, TXT/JSON -->
-            </div>
+            <div id="viewerWorkspace" class="flex-1 min-h-0 flex flex-col lg:flex-row gap-3"></div>
           </div>
         </section>
 
         <!-- ==================== 3. SIMPLE PLAIN-TEXT NOTES SCREEN ==================== -->
         <section id="screen-notes" class="screen hidden max-w-6xl mx-auto animate-fade">
-          <div class="flex flex-col md:flex-row gap-4 h-[calc(100dvh-10.5rem)]">
+          <div class="flex flex-col md:flex-row gap-4 h-[calc(100dvh-10.2rem)]">
             <!-- Notes List -->
             <div class="w-full md:w-64 shrink-0 surface-card flex flex-col overflow-hidden max-h-44 md:max-h-none">
               <div class="p-3 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
                 <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="allNotes">Все заметки</span>
-                <button onclick="createQuickNote()" class="p-1.5 rounded-lg bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 transition" title="New Note">
+                <button onclick="createQuickNote()" class="p-1.5 rounded-lg btn-secondary transition" title="New Note">
                   <i data-lucide="plus" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -409,11 +497,11 @@
               <div class="px-4 py-2.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
                 <span id="noteSaveStatus" class="text-xs" style="color: var(--text-secondary);" data-i18n="saved">Сохранено</span>
                 <div class="flex items-center gap-2">
-                  <button onclick="toggleAiSidePanel(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 transition">
+                  <button onclick="toggleAiSidePanel(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                     <span data-i18n="askAi">Спросить ИИ</span>
                   </button>
-                  <button onclick="deleteCurrentNote()" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 transition" title="Delete Note">
+                  <button onclick="deleteCurrentNote()" class="p-1.5 rounded-lg surface-hover transition" style="color: var(--text-secondary);" title="Delete Note">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -428,14 +516,14 @@
 
         <!-- ==================== 4. INTERACTIVE PROJECT BOARD (ДОСКА) ==================== -->
         <section id="screen-board" class="screen hidden max-w-7xl mx-auto animate-fade">
-          <div class="flex flex-col h-[calc(100dvh-10.5rem)] gap-3">
+          <div class="flex flex-col h-[calc(100dvh-10.2rem)] gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <button onclick="addBoardCard('text')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition">
+                <button onclick="addBoardCard('text')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium btn-primary">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                   <span data-i18n="addTextCard">Текстовая карточка</span>
                 </button>
-                <button onclick="openBoardAssetPicker()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium surface-card surface-hover transition">
+                <button onclick="openBoardAssetPicker()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary">
                   <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
                   <span data-i18n="addFileToBoard">Прикрепить файл / фото</span>
                 </button>
@@ -451,33 +539,33 @@
 
         <!-- ==================== 5. FULL-SCREEN AI AGENT CHAT ==================== -->
         <section id="screen-ai" class="screen hidden max-w-4xl mx-auto animate-fade">
-          <div class="surface-card flex flex-col h-[calc(100dvh-10.5rem)] overflow-hidden">
+          <div class="surface-card flex flex-col h-[calc(100dvh-10.2rem)] overflow-hidden">
             <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <div class="w-9 h-9 rounded-xl surface-elevated flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
                 </div>
                 <div>
                   <div class="text-sm font-semibold" data-i18n="aiAgentTitle">ИИ-Агент FlowSpace</div>
-                  <div class="text-[11px]" style="color: var(--text-secondary);" id="aiModelIndicator">Встроенный бесплатный ИИ (Gemini)</div>
+                  <div class="text-[11px]" style="color: var(--text-secondary);" id="aiModelIndicator">Бесплатный ИИ (Автовыбор)</div>
                 </div>
               </div>
-              <button onclick="clearAiHistory()" class="px-3 py-1.5 rounded-xl text-xs surface-hover border transition" style="border-color: var(--border-subtle); color: var(--text-secondary);" data-i18n="clearChat">Очистить чат</button>
+              <button onclick="clearAiHistory()" class="px-3 py-1.5 rounded-xl text-xs btn-secondary" data-i18n="clearChat">Очистить чат</button>
             </div>
 
             <!-- Quick Chips in Full Chat -->
             <div class="px-4 py-2.5 border-b flex flex-wrap gap-1.5" style="border-color: var(--border-subtle);">
-              <button onclick="sendPresetPrompt('full', 'Создай красивую современную HTML-страницу портфолио с темной темой и анимацией. Верни полный код в блоке ```html.')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition" data-i18n="chipCreateHtml">Создай красивую HTML-страницу</button>
-              <button onclick="sendPresetPrompt('full', 'Предложи 5 интересных идей для веб-проекта на GitHub Pages.')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition" data-i18n="chipProjectIdeas">Идеи для проекта</button>
+              <button onclick="sendPresetPrompt('full', 'Создай красивую современную HTML-страницу портфолио с тёмной монохромной темой в стиле Apple. Верни полный код в блоке ```html.')" class="px-3 py-1.5 rounded-lg text-[11px] font-medium chip-btn" data-i18n="chipCreateHtml">Создай красивую HTML-страницу</button>
+              <button onclick="sendPresetPrompt('full', 'Предложи 5 интересных идей для минималистичного веб-проекта на GitHub Pages.')" class="px-3 py-1.5 rounded-lg text-[11px] font-medium chip-btn" data-i18n="chipProjectIdeas">Идеи для проекта</button>
             </div>
 
             <div id="fullAiMessages" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4"></div>
 
             <div class="p-3 md:p-4 border-t" style="border-color: var(--border-subtle);">
               <div class="flex items-end gap-2">
-                <textarea id="fullAiInput" rows="1" class="flex-1 px-4 py-3 rounded-xl text-sm border bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none max-h-32" style="border-color: var(--border-subtle);" placeholder="Спросите что угодно или попросите написать HTML-страницу..." data-i18n-placeholder="aiPlaceholder"></textarea>
-                <button onclick="sendAiMessage('full')" class="p-3 rounded-xl bg-indigo-500 text-white hover:bg-indigo-600 transition shrink-0">
-                  <i data-lucide="send" class="w-4 h-4"></i>
+                <textarea id="fullAiInput" rows="1" class="flex-1 px-4 py-3 rounded-xl text-sm mono-input resize-none max-h-32" placeholder="Спросите что угодно или попросите написать HTML-страницу..." data-i18n-placeholder="aiPlaceholder"></textarea>
+                <button onclick="sendAiMessage('full')" class="p-3 rounded-xl btn-primary shrink-0">
+                  <i data-lucide="arrow-up" class="w-4 h-4"></i>
                 </button>
               </div>
             </div>
@@ -489,25 +577,25 @@
           <div class="surface-card p-5 space-y-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg font-bold" id="settingsAvatar">G</div>
+                <div class="w-12 h-12 rounded-2xl surface-elevated flex items-center justify-center text-lg font-bold" id="settingsAvatar">G</div>
                 <div>
                   <div class="font-semibold text-base" id="settingsUserName">Гостевой режим</div>
                   <div class="text-xs font-mono mt-0.5" style="color: var(--text-secondary);" id="settingsUserId">UID: local</div>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400" id="settingsSyncBadge" data-i18n="syncReady">Активно</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium surface-elevated" id="settingsSyncBadge" data-i18n="syncReady">Активно</span>
             </div>
 
             <div class="pt-4 border-t space-y-3" style="border-color: var(--border-subtle);">
               <p class="text-xs" style="color: var(--text-secondary);" data-i18n="authDesc">Войдите или создайте аккаунт для облачной синхронизации заметок, кода, доски и чата с ИИ между устройствами.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input id="authEmail" type="email" class="px-3.5 py-2.5 rounded-xl text-sm border bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500" style="border-color: var(--border-subtle);" placeholder="Email" />
-                <input id="authPassword" type="password" class="px-3.5 py-2.5 rounded-xl text-sm border bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500" style="border-color: var(--border-subtle);" placeholder="Пароль (мин. 6 симв.)" data-i18n-placeholder="passwordPlaceholder" />
+                <input id="authEmail" type="email" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Email" />
+                <input id="authPassword" type="password" class="px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="Пароль (мин. 6 симв.)" data-i18n-placeholder="passwordPlaceholder" />
               </div>
               <div class="flex flex-wrap gap-2">
-                <button onclick="handleEmailSignIn()" class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition" data-i18n="signIn">Войти</button>
-                <button onclick="handleEmailSignUp()" class="px-4 py-2 rounded-xl text-xs font-medium surface-hover border transition" style="border-color: var(--border-subtle);" data-i18n="signUp">Регистрация</button>
-                <button id="signOutBtn" onclick="handleSignOut()" class="hidden px-4 py-2 rounded-xl text-xs font-medium text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 transition" data-i18n="signOut">Выйти</button>
+                <button onclick="handleEmailSignIn()" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="signIn">Войти</button>
+                <button onclick="handleEmailSignUp()" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signUp">Регистрация</button>
+                <button id="signOutBtn" onclick="handleSignOut()" class="hidden px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="signOut">Выйти</button>
               </div>
             </div>
           </div>
@@ -517,10 +605,10 @@
             <div class="flex items-center justify-between py-1">
               <div>
                 <div class="text-sm font-medium" data-i18n="darkTheme">Темная тема</div>
-                <div class="text-xs" style="color: var(--text-secondary);" data-i18n="darkThemeDesc">Основной минималистичный стиль</div>
+                <div class="text-xs" style="color: var(--text-secondary);" data-i18n="darkThemeDesc">Монохромный стиль в духе Apple</div>
               </div>
-              <button id="settingsThemeToggle" onclick="toggleTheme()" class="w-12 h-6 rounded-full bg-indigo-500 relative transition">
-                <span id="settingsThemeKnob" class="w-5 h-5 rounded-full bg-white absolute top-0.5 right-0.5 transition-all"></span>
+              <button id="settingsThemeToggle" onclick="toggleTheme()" class="w-12 h-6 rounded-full relative transition" style="background: var(--switch-on);">
+                <span id="settingsThemeKnob" class="w-5 h-5 rounded-full bg-white absolute top-0.5 right-0.5 transition-all shadow-sm"></span>
               </button>
             </div>
             <div class="flex items-center justify-between py-1 border-t pt-3" style="border-color: var(--border-subtle);">
@@ -538,28 +626,28 @@
           <div class="surface-card p-5 space-y-4">
             <div>
               <h3 class="text-sm font-semibold" data-i18n="aiEngineTitle">Настройки ИИ-Агента</h3>
-              <p class="text-xs mt-0.5" style="color: var(--text-secondary);" data-i18n="aiEngineDesc">По умолчанию работает встроенный бесплатный ИИ. Также можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.</p>
+              <p class="text-xs mt-0.5" style="color: var(--text-secondary);" data-i18n="aiEngineDesc">По умолчанию работает бесплатный ИИ без ключа (включая GitHub Pages). При желании можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="setAiProvider('builtin')" id="aiProvBuiltin" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition" data-i18n="aiBuiltin">Встроенный (Бесплатно)</button>
-              <button onclick="setAiProvider('custom')" id="aiProvCustom" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition" data-i18n="aiCustom">Свой API (Qwen / Llama / Ollama)</button>
+              <button onclick="setAiProvider('builtin')" id="aiProvBuiltin" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition" data-i18n="aiBuiltin">Бесплатный ИИ (Без ключа)</button>
+              <button onclick="setAiProvider('custom')" id="aiProvCustom" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition" data-i18n="aiCustom">Свой API (OpenRouter / Groq / Ollama)</button>
             </div>
             <div id="customAiFields" class="hidden space-y-3 pt-2">
               <div>
                 <label class="text-xs block mb-1" style="color: var(--text-secondary);">Endpoint URL (OpenAI-compatible)</label>
-                <input id="customAiUrl" type="text" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono border bg-transparent" style="border-color: var(--border-subtle);" value="https://openrouter.ai/api/v1/chat/completions" />
+                <input id="customAiUrl" type="text" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono mono-input" value="https://openrouter.ai/api/v1/chat/completions" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="text-xs block mb-1" style="color: var(--text-secondary);">Model Name</label>
-                  <input id="customAiModel" type="text" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono border bg-transparent" style="border-color: var(--border-subtle);" value="qwen/qwen-2.5-72b-instruct:free" />
+                  <input id="customAiModel" type="text" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono mono-input" value="qwen/qwen-2.5-72b-instruct:free" />
                 </div>
                 <div>
                   <label class="text-xs block mb-1" style="color: var(--text-secondary);">API Key (optional for Ollama)</label>
-                  <input id="customAiKey" type="password" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono border bg-transparent" style="border-color: var(--border-subtle);" placeholder="sk-or-v1-..." />
+                  <input id="customAiKey" type="password" class="w-full px-3.5 py-2 rounded-xl text-xs font-mono mono-input" placeholder="sk-or-v1-..." />
                 </div>
               </div>
-              <button onclick="saveAiSettings()" class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition" data-i18n="saveSettings">Сохранить настройки ИИ</button>
+              <button onclick="saveAiSettings()" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="saveSettings">Сохранить настройки ИИ</button>
             </div>
           </div>
         </section>
@@ -570,7 +658,7 @@
       <aside id="aiSidePanel" class="hidden w-full sm:w-80 lg:w-96 shrink-0 border-l surface-panel flex-col h-full absolute sm:relative right-0 top-0 z-30">
         <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
             <span class="text-sm font-semibold" data-i18n="aiAssistant">ИИ-Помощник</span>
           </div>
           <button onclick="toggleAiSidePanel(false)" class="p-1.5 rounded-lg surface-hover">
@@ -581,7 +669,7 @@
         <div class="px-4 py-2.5 border-b space-y-2" style="border-color: var(--border-subtle);">
           <label class="flex items-center justify-between text-xs cursor-pointer">
             <span style="color: var(--text-secondary);" data-i18n="includeContext">Учитывать открытый файл / заметку</span>
-            <input type="checkbox" id="aiIncludeContext" checked class="accent-indigo-500 rounded" />
+            <input type="checkbox" id="aiIncludeContext" checked class="accent-zinc-400 rounded" />
           </label>
           <div id="aiQuickChips" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -590,9 +678,9 @@
 
         <div class="p-3 border-t pb-20 sm:pb-3" style="border-color: var(--border-subtle);">
           <div class="flex items-end gap-2">
-            <textarea id="sideAiInput" rows="1" class="flex-1 px-3 py-2 rounded-xl text-xs border bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none max-h-24" style="border-color: var(--border-subtle);" placeholder="Напишите задачу для ИИ..." data-i18n-placeholder="aiSidePlaceholder"></textarea>
-            <button onclick="sendAiMessage('side')" class="p-2.5 rounded-xl bg-indigo-500 text-white hover:bg-indigo-600 transition shrink-0">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <textarea id="sideAiInput" rows="1" class="flex-1 px-3 py-2 rounded-xl text-xs mono-input resize-none max-h-24" placeholder="Напишите задачу для ИИ..." data-i18n-placeholder="aiSidePlaceholder"></textarea>
+            <button onclick="sendAiMessage('side')" class="p-2.5 rounded-xl btn-primary shrink-0">
+              <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
             </button>
           </div>
         </div>
@@ -612,10 +700,45 @@
     </div>
   </div>
 
+  <!-- ==================== TRUE 100vw x 100vh FULLSCREEN PREVIEW OVERLAY ==================== -->
+  <div id="fullscreenOverlay" class="hidden fixed inset-0 w-screen h-screen z-[9999] flex flex-col" style="background: #0A0A0B;">
+    <!-- Minimal Floating Monochrome Top Bar -->
+    <div class="h-14 px-4 flex items-center justify-between border-b shrink-0" style="background: rgba(20,20,22,0.92); backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.08); color: #F5F5F7;">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="closeFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition" style="background: #2C2C2E; color: #F5F5F7;">
+          <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="exitFullscreen">Выйти (ESC)</span>
+        </button>
+        <span id="fsFileName" class="text-xs font-mono truncate opacity-75">index.html</span>
+      </div>
+
+      <!-- Viewport Switcher (Shown for HTML/CSS/JS) -->
+      <div id="fsViewportControls" class="hidden sm:flex items-center gap-1 p-1 rounded-xl" style="background: #1C1C1E; border: 1px solid rgba(255,255,255,0.08);">
+        <button onclick="setFullscreenViewport('full')" id="fsVpFull" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">100%</button>
+        <button onclick="setFullscreenViewport('desktop')" id="fsVpDesktop" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">1280px</button>
+        <button onclick="setFullscreenViewport('tablet')" id="fsVpTablet" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">768px</button>
+        <button onclick="setFullscreenViewport('mobile')" id="fsVpMobile" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">375px</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="fsReloadBtn" onclick="reloadFullscreenPreview()" class="p-2 rounded-xl transition" style="background: #1C1C1E; color: #F5F5F7;" title="Reload">
+          <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="fsNewTabBtn" onclick="openPreviewInNewTab()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition" style="background: #E5E5EA; color: #0D0D0F;">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline" data-i18n="openInNewTab">В новой вкладке</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Fullscreen Content Container -->
+    <div id="fullscreenBody" class="flex-1 w-full h-full flex items-center justify-center overflow-auto" style="background: #0A0A0B;"></div>
+  </div>
+
   <!-- ==================== MODALS ==================== -->
 
   <!-- New File Modal -->
-  <div id="newFileModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="newFileModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-md p-5 space-y-4 animate-fade">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold" data-i18n="createNewFile">Создать новый файл</h3>
@@ -624,11 +747,11 @@
       <div class="space-y-3">
         <div>
           <label class="text-xs block mb-1" style="color: var(--text-secondary);" data-i18n="fileName">Имя файла</label>
-          <input id="newFileName" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-sm border bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500" style="border-color: var(--border-subtle);" placeholder="landing.html" />
+          <input id="newFileName" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-sm mono-input" placeholder="landing.html" />
         </div>
         <div>
           <label class="text-xs block mb-1" style="color: var(--text-secondary);" data-i18n="fileType">Формат</label>
-          <select id="newFileType" class="w-full px-3.5 py-2.5 rounded-xl text-sm border bg-zinc-900 text-white focus:outline-none" style="border-color: var(--border-subtle);">
+          <select id="newFileType" class="w-full px-3.5 py-2.5 rounded-xl text-sm mono-input" style="background: var(--bg-elevated);">
             <option value="html">HTML (.html) — с превью браузера</option>
             <option value="css">CSS (.css) — с живой витриной стилей</option>
             <option value="js">JavaScript (.js) — с консолью вывода</option>
@@ -639,14 +762,14 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('newFileModal')" class="px-4 py-2 rounded-xl text-xs font-medium surface-hover border" style="border-color: var(--border-subtle);" data-i18n="cancel">Отмена</button>
-        <button onclick="confirmCreateFile()" class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600" data-i18n="create">Создать</button>
+        <button onclick="closeModal('newFileModal')" class="px-4 py-2 rounded-xl text-xs font-medium btn-secondary" data-i18n="cancel">Отмена</button>
+        <button onclick="confirmCreateFile()" class="px-4 py-2 rounded-xl text-xs font-medium btn-primary" data-i18n="create">Создать</button>
       </div>
     </div>
   </div>
 
   <!-- Board Asset Picker Modal -->
-  <div id="boardAssetModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="boardAssetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-lg max-h-[80dvh] flex flex-col overflow-hidden animate-fade">
       <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
         <h3 class="text-sm font-semibold" data-i18n="selectFileForBoard">Выберите файл для добавления на доску</h3>
@@ -657,7 +780,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed top-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-medium bg-zinc-900 text-white border border-white/10 shadow-xl animate-fade"></div>
+  <div id="toast" class="hidden fixed top-5 right-5 z-[10000] px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl animate-fade" style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-strong);"></div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script type="module">
@@ -695,7 +818,7 @@
         syncSaving: "Сохранение...",
         askAi: "Спросить ИИ",
         welcomeTitle: "Добро пожаловать",
-        welcomeSub: "Файлы, живой симулятор GitHub Pages, заметки, доска и встроенный ИИ.",
+        welcomeSub: "Файлы, полноэкранный симулятор GitHub Pages, заметки, доска и бесплатный ИИ.",
         upload: "Загрузить файл",
         newFile: "+ Новый файл",
         overview: "Обзор",
@@ -720,7 +843,7 @@
         filterDocs: "Документы",
         dropZoneTitle: "Перетащите любые файлы сюда или нажмите для выбора",
         dropZoneSub: "HTML, CSS, JS, MD, TXT, JSON, PDF, Изображения, Видео (MP4/WEBM), Аудио (MP3/WAV)",
-        backToFiles: "Назад к файлам",
+        backToFiles: "Назад",
         allNotes: "Все заметки",
         saved: "Сохранено",
         noteTitlePlaceholder: "Название заметки...",
@@ -741,12 +864,12 @@
         signOut: "Выйти",
         appearance: "Внешний вид и язык",
         darkTheme: "Темная тема",
-        darkThemeDesc: "Основной минималистичный стиль",
+        darkThemeDesc: "Монохромный стиль в духе Apple",
         language: "Язык интерфейса",
         aiEngineTitle: "Настройки ИИ-Агента",
-        aiEngineDesc: "По умолчанию работает встроенный бесплатный ИИ. Также можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.",
-        aiBuiltin: "Встроенный (Бесплатно)",
-        aiCustom: "Свой API (Qwen / Llama / Ollama)",
+        aiEngineDesc: "По умолчанию работает бесплатный ИИ без ключа (включая GitHub Pages). При желании можно подключить OpenRouter (Qwen/Llama), Groq или локальный Ollama.",
+        aiBuiltin: "Бесплатный ИИ (Без ключа)",
+        aiCustom: "Свой API (OpenRouter / Groq / Ollama)",
         saveSettings: "Сохранить настройки ИИ",
         createNewFile: "Создать новый файл",
         fileName: "Имя файла",
@@ -760,13 +883,18 @@
         chipFindBugs: "Найди ошибки",
         chipSummarize: "Сократи текст",
         applyToCurrent: "Применить в текущий файл",
-        saveAsNewHtml: "Сохранить как новый HTML",
+        saveAsNewHtml: "Создать HTML-файл",
         insertIntoNote: "Вставить в заметку",
         addToBoardBtn: "На доску",
-        runRefresh: "Обновить / Запустить",
+        fullscreen: "На весь экран",
+        exitFullscreen: "Выйти (ESC)",
+        openInNewTab: "В новой вкладке",
+        tabCode: "Код",
+        tabSplit: "Разделить",
+        tabPreview: "Предпросмотр",
         pinToBoard: "На доску",
         formatJson: "Форматировать JSON",
-        openNewTab: "Открыть / Скачать"
+        openSettings: "Открыть настройки"
       },
       en: {
         workspaceSubtitle: "Workspace",
@@ -781,7 +909,7 @@
         syncSaving: "Saving...",
         askAi: "Ask AI",
         welcomeTitle: "Welcome",
-        welcomeSub: "Files, live GitHub Pages simulator, notes, board, and built-in AI.",
+        welcomeSub: "Files, fullscreen GitHub Pages simulator, notes, board, and free AI.",
         upload: "Upload File",
         newFile: "+ New File",
         overview: "Overview",
@@ -806,7 +934,7 @@
         filterDocs: "Docs",
         dropZoneTitle: "Drag & drop any files here or click to browse",
         dropZoneSub: "HTML, CSS, JS, MD, TXT, JSON, PDF, Images, Video (MP4/WEBM), Audio (MP3/WAV)",
-        backToFiles: "Back to Files",
+        backToFiles: "Back",
         allNotes: "All Notes",
         saved: "Saved",
         noteTitlePlaceholder: "Note title...",
@@ -827,12 +955,12 @@
         signOut: "Sign Out",
         appearance: "Appearance & Language",
         darkTheme: "Dark Theme",
-        darkThemeDesc: "Minimalist obsidian dark mode",
+        darkThemeDesc: "Minimalist Apple monochrome mode",
         language: "Interface Language",
         aiEngineTitle: "AI Agent Settings",
-        aiEngineDesc: "Built-in Free AI works out of the box. You can also connect OpenRouter (Qwen/Llama), Groq, or local Ollama.",
-        aiBuiltin: "Built-in (Free)",
-        aiCustom: "Custom API (Qwen / Llama / Ollama)",
+        aiEngineDesc: "Free zero-key AI works out of the box (including GitHub Pages). You can also connect OpenRouter (Qwen/Llama), Groq, or local Ollama.",
+        aiBuiltin: "Free AI (No Key)",
+        aiCustom: "Custom API (OpenRouter / Groq / Ollama)",
         saveSettings: "Save AI Settings",
         createNewFile: "Create New File",
         fileName: "File Name",
@@ -846,13 +974,18 @@
         chipFindBugs: "Find bugs",
         chipSummarize: "Summarize text",
         applyToCurrent: "Apply to current file",
-        saveAsNewHtml: "Save as new HTML",
+        saveAsNewHtml: "Create HTML file",
         insertIntoNote: "Insert into note",
         addToBoardBtn: "Add to board",
-        runRefresh: "Run / Refresh",
+        fullscreen: "Fullscreen",
+        exitFullscreen: "Exit (ESC)",
+        openInNewTab: "Open in New Tab",
+        tabCode: "Code",
+        tabSplit: "Split",
+        tabPreview: "Preview",
         pinToBoard: "Pin to Board",
         formatJson: "Format JSON",
-        openNewTab: "Open / Download"
+        openSettings: "Open Settings"
       }
     };
 
@@ -861,22 +994,16 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#111118"/>
-            <stop offset="100%" stop-color="#1e1b4b"/>
-          </linearGradient>
-          <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#6366f1"/>
-            <stop offset="100%" stop-color="#a855f7"/>
+            <stop offset="0%" stop-color="#0A0A0B"/>
+            <stop offset="100%" stop-color="#1C1C1E"/>
           </linearGradient>
         </defs>
         <rect width="800" height="450" rx="24" fill="url(#bg)"/>
-        <circle cx="640" cy="110" r="140" fill="#6366f1" opacity="0.16"/>
-        <circle cx="160" cy="360" r="120" fill="#a855f7" opacity="0.14"/>
-        <rect x="70" y="90" width="660" height="270" rx="20" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-        <text x="110" y="185" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">FlowSpace Preview</text>
-        <text x="110" y="235" fill="#a1a1aa" font-family="sans-serif" font-size="22">Минималистичное рабочее пространство для GitHub Pages</text>
-        <rect x="110" y="275" width="210" height="44" rx="12" fill="url(#accent)"/>
-        <text x="148" y="303" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="600">Готово к работе</text>
+        <rect x="64" y="84" width="672" height="282" rx="20" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+        <text x="110" y="185" fill="#F5F5F7" font-family="sans-serif" font-size="42" font-weight="700">FlowSpace</text>
+        <text x="110" y="235" fill="#8E8E93" font-family="sans-serif" font-size="22">Монохромное рабочее пространство для GitHub Pages</text>
+        <rect x="110" y="275" width="210" height="44" rx="12" fill="#E5E5EA"/>
+        <text x="148" y="303" fill="#0A0A0B" font-family="sans-serif" font-size="16" font-weight="600">Готово к работе</text>
       </svg>
     `);
 
@@ -898,8 +1025,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мой проект на GitHub Pages</title>
   <style>
-    :root { --bg: #0f0f13; --card: #18181f; --text: #f4f4f5; --muted: #a1a1aa; --accent: #6366f1; }
-    body.light { --bg: #f5f5f7; --card: #ffffff; --text: #18181b; --muted: #52525b; }
+    :root { --bg: #0A0A0B; --card: #161618; --text: #F5F5F7; --muted: #8E8E93; --btn: #E5E5EA; --btnText: #0A0A0B; }
+    body.light { --bg: #F5F5F7; --card: #FFFFFF; --text: #1C1C1E; --muted: #6E6E73; --btn: #1C1C1E; --btnText: #FFFFFF; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
@@ -908,30 +1035,30 @@
       transition: background 0.25s, color 0.25s; padding: 20px;
     }
     .card {
-      background: var(--card); border: 1px solid rgba(128,128,128,0.2);
+      background: var(--card); border: 1px solid rgba(128,128,128,0.18);
       border-radius: 24px; padding: 36px; max-width: 440px; width: 100%;
       text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
-    h1 { font-size: 26px; margin-bottom: 10px; }
+    h1 { font-size: 26px; margin-bottom: 10px; letter-spacing: -0.02em; }
     p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
-    .counter { font-size: 42px; font-weight: 700; color: var(--accent); margin-bottom: 20px; }
+    .counter { font-size: 46px; font-weight: 700; margin-bottom: 20px; }
     .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     button {
       border: none; padding: 11px 20px; border-radius: 12px; font-weight: 600;
       cursor: pointer; font-size: 13px; transition: transform 0.15s, opacity 0.15s;
     }
     button:active { transform: scale(0.96); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost { background: rgba(128,128,128,0.15); color: var(--text); }
+    .btn-primary { background: var(--btn); color: var(--btnText); }
+    .btn-ghost { background: rgba(128,128,128,0.16); color: var(--text); }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Привет, GitHub Pages!</h1>
-    <p>Редактируй код слева — окно справа мгновенно показывает, как сайт будет выглядеть в браузере.</p>
+    <p>Нажми кнопку «На весь экран» сверху, чтобы открыть этот сайт на весь экран или в новой вкладке браузера.</p>
     <div class="counter" id="count">0</div>
     <div class="actions">
-      <button class="btn-primary" onclick="increment()">+ Увеличить счетчик</button>
+      <button class="btn-primary" onclick="increment()">+ Увеличить счётчик</button>
       <button class="btn-ghost" onclick="document.body.classList.toggle('light')">Сменить тему</button>
     </div>
   </div>
@@ -954,21 +1081,21 @@
             updatedAt: now - 1000,
             content: `/* Изменяйте эти стили — справа сразу обновится витрина! */
 body {
-  background: #0d0d12;
-  color: #f4f4f5;
+  background: #0A0A0B;
+  color: #F5F5F7;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   padding: 32px;
 }
 .demo-card {
-  background: #181820;
+  background: #161618;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 20px;
   padding: 24px;
   margin-top: 16px;
 }
 .demo-btn {
-  background: #6366f1;
-  color: white;
+  background: #E5E5EA;
+  color: #0A0A0B;
   border: none;
   padding: 10px 18px;
   border-radius: 12px;
@@ -983,16 +1110,16 @@ body {
             mime: 'text/javascript',
             size: 360,
             updatedAt: now - 2000,
-            content: `// Нажмите "Обновить / Запустить" или просто печатайте!
-console.log("🚀 FlowSpace JS Runner запущен!");
+            content: `// Нажмите "На весь экран" или просто редактируйте код!
+console.log("FlowSpace JS Runner запущен!");
 
-const items = ["HTML Превью", "Файлы", "Заметки", "ИИ-Агент"];
+const items = ["Полноэкранное превью", "Монохромный дизайн", "Заметки", "Бесплатный ИИ"];
 items.forEach((item, index) => {
   console.log(\`\${index + 1}. Модуль активен: \${item}\`);
 });
 
 const box = document.createElement("div");
-box.style.cssText = "margin-top:16px; padding:16px; border-radius:12px; background:#6366f1; color:#fff; font-weight:600;";
+box.style.cssText = "margin-top:16px; padding:16px; border-radius:12px; background:#2C2C2E; color:#F5F5F7; font-weight:500; border:1px solid rgba(255,255,255,0.1);";
 box.textContent = "DOM-элемент успешно создан через JavaScript!";
 document.body.appendChild(box);`
           },
@@ -1008,9 +1135,9 @@ document.body.appendChild(box);`
 Добро пожаловать в ваш репозиторий!
 
 ## Что уже работает:
-- **Живой симулятор браузера** для HTML, CSS и JS
+- **Полноэкранный симулятор браузера** для HTML, CSS и JS
 - **Просмотр любых файлов**: фото, видео, аудио, PDF, JSON, Markdown
-- **Встроенный ИИ-Агент**, который умеет писать и править код
+- **Бесплатный ИИ-Агент** без ключа на GitHub Pages
 
 \`\`\`html
 <h1>Привет из Markdown!</h1>
@@ -1023,7 +1150,7 @@ document.body.appendChild(box);`
             mime: 'application/json',
             size: 240,
             updatedAt: now - 4000,
-            content: `{\n  "project": "FlowSpace",\n  "version": "2.0.0",\n  "hosting": "GitHub Pages (0₽)",\n  "features": ["HTML Simulator", "Media Viewer", "AI Agent", "Project Board"]\n}`
+            content: `{\n  "project": "FlowSpace",\n  "version": "3.0.0",\n  "theme": "Apple Monochrome",\n  "hosting": "GitHub Pages (0₽)"\n}`
           },
           {
             id: 'demo-cover-svg',
@@ -1039,7 +1166,7 @@ document.body.appendChild(box);`
           {
             id: 'demo-note-1',
             title: 'Мои идеи для проекта',
-            content: 'Здесь можно просто писать обычный текст без лишних команд.\n\nЗадачи:\n1. Открыть index.html и проверить живое превью\n2. Попросить ИИ улучшить дизайн страницы\n3. Загрузить свои картинки и прикрепить их на доску проекта',
+            content: 'Здесь можно просто писать обычный текст без лишних команд.\n\nЗадачи:\n1. Открыть index.html и развернуть предпросмотр на весь экран\n2. Попросить ИИ улучшить дизайн страницы\n3. Загрузить свои картинки и прикрепить их на доску проекта',
             updatedAt: now
           }
         ],
@@ -1048,7 +1175,7 @@ document.body.appendChild(box);`
             id: 'demo-card-1',
             type: 'text',
             title: 'Главная идея',
-            content: 'Собрать стильный проект в одном файле и выложить бесплатно на GitHub Pages.',
+            content: 'Собрать стильный монохромный проект в одном файле и выложить бесплатно на GitHub Pages.',
             x: 50,
             y: 50,
             tint: 'default'
@@ -1060,7 +1187,7 @@ document.body.appendChild(box);`
             title: 'cover-preview.svg',
             x: 350,
             y: 70,
-            tint: 'indigo'
+            tint: 'elevated'
           }
         ]
       };
@@ -1075,8 +1202,8 @@ document.body.appendChild(box);`
       fileFilter: 'all',
       fileView: 'grid',
       viewerFileId: null,
-      previewViewport: 'desktop', // desktop | tablet | mobile
-      mdMode: 'split',
+      codeViewMode: 'split', // 'code' | 'split' | 'preview'
+      fsViewport: 'full', // 'full' | 'desktop' | 'tablet' | 'mobile'
       imgZoom: 1,
       aiSideOpen: false,
       aiProvider: 'builtin',
@@ -1091,7 +1218,7 @@ document.body.appendChild(box);`
       boardCards: initialDemo.boardCards,
       aiMessages: [],
       activeNoteId: initialDemo.notes[0].id,
-      mediaBlobUrls: {}, // In-memory Blob URLs for instant playback of uploaded media
+      mediaBlobUrls: {},
       firebaseReady: false
     };
 
@@ -1103,9 +1230,7 @@ document.body.appendChild(box);`
           const req = indexedDB.open('FlowSpaceMediaDB', 1);
           req.onupgradeneeded = (e) => {
             const dbRef = e.target.result;
-            if (!dbRef.objectStoreNames.contains('blobs')) {
-              dbRef.createObjectStore('blobs');
-            }
+            if (!dbRef.objectStoreNames.contains('blobs')) dbRef.createObjectStore('blobs');
           };
           req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
           req.onerror = () => resolve(null);
@@ -1118,7 +1243,7 @@ document.body.appendChild(box);`
       try {
         const tx = idb.transaction('blobs', 'readwrite');
         tx.objectStore('blobs').put(blob, id);
-      } catch (e) { console.warn('IDB save skipped:', e); }
+      } catch {}
     }
 
     // ==================== FIREBASE SYNC (NON-BLOCKING) ====================
@@ -1147,9 +1272,7 @@ document.body.appendChild(box);`
             if (user) subscribeToFirestore(user.uid);
           });
         }
-      } catch (err) {
-        console.warn('Running in local mode (Firebase unavailable):', err);
-      }
+      } catch {}
     }
 
     function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', state.user.uid, name); }
@@ -1192,23 +1315,19 @@ document.body.appendChild(box);`
     }
 
     async function saveRecord(colName, id, data) {
-      // Update local state immediately so UI never lags
       const arr = state[colName];
       const idx = arr.findIndex(x => x.id === id);
       if (idx >= 0) arr[idx] = { ...arr[idx], ...data };
       else arr.unshift({ id, ...data });
 
-      if (colName === 'aiMessages') {
-        arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      }
+      if (colName === 'aiMessages') arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-      // Sync to Firestore in background if available
       if (db && state.user) {
         try {
           setSyncIndicator('saving');
           await setDoc(getUserDoc(colName, id), data, { merge: true });
           setSyncIndicator('synced');
-        } catch (e) {
+        } catch {
           setSyncIndicator('ready');
         }
       }
@@ -1224,7 +1343,6 @@ document.body.appendChild(box);`
     function setSyncIndicator(status) {
       const key = status === 'saving' ? 'syncSaving' : (status === 'synced' ? 'syncSynced' : 'syncReady');
       document.getElementById('syncTextSidebar').textContent = i18n[state.lang][key];
-      document.getElementById('syncDotSidebar').className = `w-1.5 h-1.5 rounded-full ${status === 'saving' ? 'bg-amber-400' : 'bg-emerald-500'}`;
     }
 
     // ==================== NAVIGATION ====================
@@ -1237,11 +1355,14 @@ document.body.appendChild(box);`
       const navHighlight = screenName === 'viewer' ? 'files' : screenName;
       document.querySelectorAll('.nav-item').forEach(btn => {
         const active = btn.dataset.nav === navHighlight;
-        btn.className = `nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-indigo-500/15 text-indigo-400' : 'surface-hover'}`;
+        btn.className = `nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'nav-item-active' : 'surface-hover'}`;
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
       });
       document.querySelectorAll('.dock-item').forEach(btn => {
         const active = btn.dataset.nav === navHighlight;
-        btn.className = `dock-item p-2.5 rounded-full transition ${active ? 'bg-indigo-500 text-white shadow-md' : 'surface-hover'}`;
+        btn.className = `dock-item p-2.5 rounded-full transition ${active ? 'dock-item-active' : 'surface-hover'}`;
+        if (!active) btn.style.color = 'var(--text-secondary)';
+        else btn.style.color = '';
       });
 
       const titleMap = {
@@ -1296,7 +1417,7 @@ document.body.appendChild(box);`
       el.innerHTML = items.map(item => `
         <div onclick="${item.type === 'file' ? `openFileViewer('${item.id}')` : `openNoteById('${item.id}')`}" class="px-4 py-3 flex items-center justify-between cursor-pointer surface-hover transition">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-8 h-8 rounded-lg ${item.type === 'file' ? 'bg-blue-500/15 text-blue-400' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center shrink-0">
+            <div class="w-8 h-8 rounded-lg surface-elevated flex items-center justify-center shrink-0">
               <i data-lucide="${item.type === 'file' ? 'file-code' : 'file-text'}" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
@@ -1310,28 +1431,7 @@ document.body.appendChild(box);`
       lucide.createIcons();
     }
 
-    // ==================== FILES LIST, GRID & REAL UPLOAD ====================
-    function getBadgeStyle(ext) {
-      const map = {
-        html: 'bg-orange-500/20 text-orange-400',
-        css: 'bg-sky-500/20 text-sky-400',
-        js: 'bg-yellow-500/20 text-yellow-400',
-        json: 'bg-emerald-500/20 text-emerald-400',
-        md: 'bg-indigo-500/20 text-indigo-400',
-        pdf: 'bg-rose-500/20 text-rose-400',
-        png: 'bg-purple-500/20 text-purple-400',
-        jpg: 'bg-purple-500/20 text-purple-400',
-        jpeg: 'bg-purple-500/20 text-purple-400',
-        webp: 'bg-purple-500/20 text-purple-400',
-        svg: 'bg-purple-500/20 text-purple-400',
-        mp3: 'bg-pink-500/20 text-pink-400',
-        wav: 'bg-pink-500/20 text-pink-400',
-        mp4: 'bg-teal-500/20 text-teal-400',
-        webm: 'bg-teal-500/20 text-teal-400'
-      };
-      return map[ext] || 'bg-zinc-500/20 text-zinc-300';
-    }
-
+    // ==================== FILES LIST, GRID & UPLOAD ====================
     function renderFiles() {
       const container = document.getElementById('filesContainer');
       const query = (document.getElementById('fileSearchInput')?.value || '').toLowerCase();
@@ -1346,7 +1446,7 @@ document.body.appendChild(box);`
 
       document.querySelectorAll('.file-filter-btn').forEach(btn => {
         const active = btn.dataset.fileFilter === state.fileFilter;
-        btn.className = `file-filter-btn px-3 py-1.5 rounded-lg font-medium transition ${active ? 'bg-indigo-500 text-white' : 'surface-hover'}`;
+        btn.className = `file-filter-btn px-3 py-1.5 rounded-lg font-medium transition ${active ? 'btn-primary' : 'surface-hover'}`;
       });
 
       if (filtered.length === 0) {
@@ -1365,7 +1465,7 @@ document.body.appendChild(box);`
               <div class="h-28 rounded-xl overflow-hidden flex items-center justify-center border" style="background: var(--bg-main); border-color: var(--border-subtle);">
                 ${isImg && src
                   ? `<img src="${src}" class="w-full h-full object-cover" alt="${escapeHtml(f.name)}" />`
-                  : `<span class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold uppercase ${getBadgeStyle(f.ext)}">${f.ext}</span>`
+                  : `<span class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold uppercase surface-elevated">${f.ext}</span>`
                 }
               </div>
               <div class="flex items-center justify-between gap-2">
@@ -1373,7 +1473,7 @@ document.body.appendChild(box);`
                   <div class="text-xs font-medium truncate">${escapeHtml(f.name)}</div>
                   <div class="text-[10px] mt-0.5" style="color: var(--text-secondary);">${formatBytes(f.size || (f.content?.length || 0))}</div>
                 </div>
-                <button onclick="event.stopPropagation(); deleteFile('${f.id}')" class="p-1.5 rounded-lg text-rose-400 opacity-70 hover:opacity-100 hover:bg-rose-500/15 transition">
+                <button onclick="event.stopPropagation(); deleteFile('${f.id}')" class="p-1.5 rounded-lg opacity-60 hover:opacity-100 surface-hover transition" style="color: var(--text-secondary);">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -1385,12 +1485,12 @@ document.body.appendChild(box);`
         container.innerHTML = filtered.map(f => `
           <div onclick="openFileViewer('${f.id}')" class="px-4 py-3 flex items-center justify-between cursor-pointer surface-hover transition">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase ${getBadgeStyle(f.ext)}">${f.ext}</span>
+              <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold uppercase surface-elevated">${f.ext}</span>
               <span class="text-sm font-medium truncate">${escapeHtml(f.name)}</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="text-xs" style="color: var(--text-secondary);">${formatBytes(f.size || (f.content?.length || 0))}</span>
-              <button onclick="event.stopPropagation(); deleteFile('${f.id}')" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 transition">
+              <button onclick="event.stopPropagation(); deleteFile('${f.id}')" class="p-1.5 rounded-lg surface-hover transition" style="color: var(--text-secondary);">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -1421,12 +1521,10 @@ document.body.appendChild(box);`
             size: file.size, content: text, updatedAt: Date.now()
           });
         } else {
-          // Create instant Blob URL for video/audio/PDF/image playback
           const blobUrl = URL.createObjectURL(file);
           state.mediaBlobUrls[id] = blobUrl;
           saveBlobToIDB(id, file);
 
-          // Store DataURL for images/small files (< 650KB)
           let dataUrl = '';
           if (file.size < 650 * 1024) {
             dataUrl = await readFileAsDataURL(file);
@@ -1440,28 +1538,17 @@ document.body.appendChild(box);`
       }
       renderFiles();
       updateHomeStats();
-      showToast(state.lang === 'ru' ? 'Файл загружен и готов к просмотру!' : 'File uploaded and ready!');
+      showToast(state.lang === 'ru' ? 'Файл загружен!' : 'File uploaded!');
       if (fileList.length === 1 && lastUploadedId) {
         openFileViewer(lastUploadedId);
       }
     }
 
     function readFileAsText(file) {
-      return new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = rej;
-        r.readAsText(file);
-      });
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(file); });
     }
-
     function readFileAsDataURL(file) {
-      return new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
     }
 
     window.openNewFileModal = function(defaultExt = 'html') {
@@ -1477,8 +1564,8 @@ document.body.appendChild(box);`
       if (!name.includes('.')) name += `.${ext}`;
 
       const templates = {
-        html: `<!DOCTYPE html>\n<html lang="ru">\n<head>\n  <meta charset="UTF-8">\n  <title>${name}</title>\n  <style>\n    body { font-family: -apple-system, sans-serif; padding: 40px; background: #0f0f13; color: #fff; }\n    h1 { color: #818cf8; }\n  </style>\n</head>\n<body>\n  <h1>${name}</h1>\n  <p>Начните редактировать код слева — превью обновится мгновенно!</p>\n</body>\n</html>`,
-        css: `body {\n  background: #111116;\n  color: #f4f4f5;\n  font-family: sans-serif;\n  padding: 24px;\n}\n.demo-card {\n  background: #1d1d26;\n  padding: 20px;\n  border-radius: 16px;\n}`,
+        html: `<!DOCTYPE html>\n<html lang="ru">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${name}</title>\n  <style>\n    body { font-family: -apple-system, sans-serif; padding: 40px; background: #0A0A0B; color: #F5F5F7; }\n    h1 { font-size: 28px; }\n  </style>\n</head>\n<body>\n  <h1>${name}</h1>\n  <p>Начните редактировать код — предпросмотр обновится мгновенно!</p>\n</body>\n</html>`,
+        css: `body {\n  background: #0A0A0B;\n  color: #F5F5F7;\n  font-family: sans-serif;\n  padding: 24px;\n}\n.demo-card {\n  background: #161618;\n  padding: 20px;\n  border-radius: 16px;\n}`,
         js: `console.log("Запуск ${name}!");\nconst el = document.createElement("h2");\nel.textContent = "Привет из JavaScript!";\ndocument.body.appendChild(el);`,
         md: `# ${name}\n\nНапишите текст в формате Markdown...`,
         txt: '',
@@ -1506,38 +1593,100 @@ document.body.appendChild(box);`
       showToast(state.lang === 'ru' ? 'Файл удален' : 'File deleted');
     };
 
-    // ==================== DEDICATED FILE VIEWER & GITHUB PAGES SIMULATOR ====================
+    // ==================== BUILD LIVE HTML DOCUMENT (WITH WORKSPACE LINKS) ====================
+    function buildLiveHtmlForFile(file, customCode) {
+      const code = typeof customCode === 'string' ? customCode : (file.content || '');
+      if (file.ext === 'html') {
+        // Inline referenced local CSS/JS files from workspace if present
+        let output = code;
+        state.files.forEach(f => {
+          if (f.ext === 'css' && f.content) {
+            const linkRe = new RegExp(`<link[^>]+href=["'](?:\\./)?${escapeRegex(f.name)}["'][^>]*>`, 'gi');
+            output = output.replace(linkRe, `<style>${f.content}</style>`);
+          }
+          if (f.ext === 'js' && f.content) {
+            const scriptRe = new RegExp(`<script[^>]+src=["'](?:\\./)?${escapeRegex(f.name)}["'][^>]*><\\/script>`, 'gi');
+            output = output.replace(scriptRe, `<script>${f.content}<\/script>`);
+          }
+        });
+        return output;
+      }
+      if (file.ext === 'css') {
+        return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>${code}</style></head><body>
+          <h1>CSS Live Showcase</h1>
+          <p>Ваши стили из <b>${escapeHtml(file.name)}</b> применяются к этой странице в реальном времени.</p>
+          <div class="demo-card">
+            <h2>Пример карточки (.demo-card)</h2>
+            <p style="margin:10px 0 16px; opacity:0.8;">Отредактируйте CSS, чтобы увидеть изменения.</p>
+            <button class="demo-btn">Кнопка (.demo-btn)</button>
+          </div>
+        </body></html>`;
+      }
+      if (file.ext === 'js') {
+        return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+          body { font-family: -apple-system, sans-serif; background: #0A0A0B; color: #F5F5F7; padding: 24px; margin: 0; }
+          .log-box { background: #161618; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; font-family: monospace; font-size: 13px; margin-bottom: 16px; }
+          .log-line { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+          .log-err { color: #D1D1D6; font-weight: 600; }
+        </style></head><body>
+          <div style="font-size:12px; color:#8E8E93; margin-bottom:8px;">Console Output (${escapeHtml(file.name)})</div>
+          <div class="log-box" id="consoleOut"></div>
+          <script>
+            const out = document.getElementById('consoleOut');
+            const addLog = (msg, isErr) => {
+              const d = document.createElement('div');
+              d.className = 'log-line' + (isErr ? ' log-err' : '');
+              d.textContent = msg;
+              out.appendChild(d);
+            };
+            const origLog = console.log;
+            console.log = (...args) => { origLog(...args); addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), false); };
+            console.error = (...args) => { addLog('ERROR: ' + args.join(' '), true); };
+            window.onerror = (m) => addLog('ERROR: ' + m, true);
+            try { ${code} } catch (e) { addLog('ERROR: ' + e.message, true); }
+          <\/script>
+        </body></html>`;
+      }
+      return '';
+    }
+
+    // ==================== DEDICATED FILE VIEWER & FULLSCREEN PREVIEW ====================
     window.openFileViewer = function(id) {
       const file = state.files.find(f => f.id === id);
       if (!file) return;
       state.viewerFileId = id;
       state.imgZoom = 1;
+      // Default to preview tab on mobile, split on desktop
+      state.codeViewMode = window.innerWidth < 1024 ? 'preview' : 'split';
       navigateTo('viewer');
 
       document.getElementById('viewerFileBadge').textContent = file.ext.toUpperCase();
-      document.getElementById('viewerFileBadge').className = `px-2 py-0.5 rounded-md font-mono text-[11px] font-bold uppercase ${getBadgeStyle(file.ext)}`;
       document.getElementById('viewerFileName').textContent = file.name;
 
       const actionsEl = document.getElementById('viewerTopActions');
       const ws = document.getElementById('viewerWorkspace');
       const src = state.mediaBlobUrls[file.id] || file.dataUrl;
 
-      // 1. HTML / CSS / JS -> Live Code Editor + GitHub Pages Browser Simulator
+      // 1. HTML / CSS / JS -> Spacious Code + Live Preview + Fullscreen
       if (['html', 'css', 'js'].includes(file.ext)) {
         actionsEl.innerHTML = `
-          <button onclick="runLiveCodePreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition">
-            <i data-lucide="play" class="w-3.5 h-3.5"></i>
-            <span>${i18n[state.lang].runRefresh}</span>
+          <div class="flex items-center p-1 rounded-xl surface-card text-xs">
+            <button onclick="setCodeViewMode('code')" id="modeBtnCode" class="px-2.5 py-1 rounded-lg font-medium transition">${i18n[state.lang].tabCode}</button>
+            <button onclick="setCodeViewMode('split')" id="modeBtnSplit" class="hidden lg:inline-block px-2.5 py-1 rounded-lg font-medium transition">${i18n[state.lang].tabSplit}</button>
+            <button onclick="setCodeViewMode('preview')" id="modeBtnPreview" class="px-2.5 py-1 rounded-lg font-medium transition">${i18n[state.lang].tabPreview}</button>
+          </div>
+          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span>${i18n[state.lang].fullscreen}</span>
           </button>
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition">
-            <i data-lucide="pin" class="w-3.5 h-3.5"></i>
-            <span>${i18n[state.lang].pinToBoard}</span>
+          <button onclick="openPreviewInNewTab()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary" title="${i18n[state.lang].openInNewTab}">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </button>
         `;
 
         ws.innerHTML = `
-          <!-- Left: Code Editor -->
-          <div class="flex-1 surface-card flex flex-col overflow-hidden min-h-[260px]">
+          <!-- Code Panel -->
+          <div id="codePane" class="flex-1 surface-card flex flex-col overflow-hidden min-h-0">
             <div class="px-4 py-2 border-b flex items-center justify-between text-xs" style="border-color: var(--border-subtle);">
               <span class="font-mono opacity-75">${escapeHtml(file.name)}</span>
               <span id="codeSaveLabel" style="color: var(--text-secondary);">${i18n[state.lang].saved}</span>
@@ -1545,44 +1694,37 @@ document.body.appendChild(box);`
             <textarea id="liveCodeEditor" spellcheck="false" class="code-textarea flex-1 w-full p-4 bg-transparent text-xs md:text-sm"></textarea>
           </div>
 
-          <!-- Right: GitHub Pages Browser Simulator -->
-          <div class="flex-1 surface-card flex flex-col overflow-hidden min-h-[300px]">
+          <!-- Preview Panel -->
+          <div id="previewPane" class="flex-1 surface-card flex flex-col overflow-hidden min-h-0">
             <div class="px-3 py-2 border-b flex items-center gap-2" style="border-color: var(--border-subtle);">
-              <div class="hidden sm:flex items-center gap-1.5 mr-1">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
               <button onclick="runLiveCodePreview()" class="p-1.5 rounded-lg surface-hover transition" title="Reload">
                 <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
               </button>
               <div class="flex-1 flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-mono truncate border" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-secondary);">
-                <i data-lucide="lock" class="w-3 h-3 text-emerald-500 shrink-0"></i>
+                <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
                 <span class="truncate">https://user.github.io/flowspace/${escapeHtml(file.name)}</span>
               </div>
-              <div class="flex items-center gap-1">
-                <button onclick="setPreviewViewport('desktop')" id="vpDesktop" class="p-1.5 rounded-lg surface-hover text-indigo-400" title="Desktop (100%)"><i data-lucide="monitor" class="w-3.5 h-3.5"></i></button>
-                <button onclick="setPreviewViewport('tablet')" id="vpTablet" class="p-1.5 rounded-lg surface-hover" title="Tablet (768px)"><i data-lucide="tablet" class="w-3.5 h-3.5"></i></button>
-                <button onclick="setPreviewViewport('mobile')" id="vpMobile" class="p-1.5 rounded-lg surface-hover" title="Mobile (375px)"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i></button>
-              </div>
+              <button onclick="openFullscreenPreview()" class="p-1.5 rounded-lg surface-hover transition" title="${i18n[state.lang].fullscreen}">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
-            <div class="flex-1 bg-zinc-900/60 flex justify-center overflow-auto">
-              <iframe id="livePreviewIframe" sandbox="allow-scripts allow-modals allow-forms" class="w-full h-full bg-white border-0 transition-all duration-200"></iframe>
+            <div class="flex-1 flex justify-center overflow-auto" style="background: #0A0A0B;">
+              <iframe id="livePreviewIframe" sandbox="allow-scripts allow-modals allow-forms" class="w-full h-full bg-white border-0"></iframe>
             </div>
           </div>
         `;
 
         const editor = document.getElementById('liveCodeEditor');
         editor.value = file.content || '';
-        const debouncedUpdate = debounce(() => {
+        editor.addEventListener('input', debounce(() => {
           file.content = editor.value;
           file.size = editor.value.length;
           file.updatedAt = Date.now();
           runLiveCodePreview();
           saveRecord('files', file.id, { content: file.content, size: file.size, updatedAt: file.updatedAt });
-        }, 250);
-        editor.addEventListener('input', debouncedUpdate);
+        }, 250));
 
+        setCodeViewMode(state.codeViewMode);
         runLiveCodePreview();
       }
       // 2. IMAGES
@@ -1593,57 +1735,46 @@ document.body.appendChild(box);`
             <span id="imgZoomLabel" class="px-2 text-xs font-mono">100%</span>
             <button onclick="adjustImgZoom(0.2)" class="p-1.5 rounded-lg surface-hover"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
           </div>
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition">
+          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span>${i18n[state.lang].fullscreen}</span>
+          </button>
+          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary">
             <i data-lucide="pin" class="w-3.5 h-3.5"></i>
-            <span>${i18n[state.lang].pinToBoard}</span>
           </button>
         `;
         ws.innerHTML = `
           <div class="flex-1 surface-card flex flex-col items-center justify-center overflow-auto p-6 relative">
-            ${src
-              ? `<img id="viewerImgEl" src="${src}" class="max-w-full max-h-full rounded-xl shadow-2xl transition-transform duration-150" alt="${escapeHtml(file.name)}" />`
-              : `<p class="text-sm" style="color: var(--text-secondary);">Изображение недоступно</p>`
-            }
-            <div class="absolute bottom-3 left-4 text-[11px] px-2.5 py-1 rounded-lg surface-elevated" style="color: var(--text-secondary);">
-              ${escapeHtml(file.name)} • ${formatBytes(file.size)}
-            </div>
+            ${src ? `<img id="viewerImgEl" src="${src}" class="max-w-full max-h-full rounded-xl shadow-2xl transition-transform duration-150" alt="${escapeHtml(file.name)}" />` : `<p class="text-sm" style="color: var(--text-secondary);">Изображение недоступно</p>`}
           </div>
         `;
       }
       // 3. VIDEO
       else if (['mp4', 'webm', 'mov'].includes(file.ext)) {
         actionsEl.innerHTML = `
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition">
-            <i data-lucide="pin" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].pinToBoard}</span>
+          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
           </button>
         `;
         ws.innerHTML = `
-          <div class="flex-1 surface-card flex items-center justify-center p-4 bg-black/40">
-            ${src
-              ? `<video controls playsinline src="${src}" class="max-w-full max-h-full rounded-xl shadow-2xl"></video>`
-              : `<p class="text-sm" style="color: var(--text-secondary);">Видеофайл недоступен</p>`
-            }
+          <div class="flex-1 surface-card flex items-center justify-center p-4 bg-black/50">
+            ${src ? `<video controls playsinline src="${src}" class="max-w-full max-h-full rounded-xl"></video>` : `<p class="text-sm" style="color: var(--text-secondary);">Видеофайл недоступен</p>`}
           </div>
         `;
       }
       // 4. AUDIO
       else if (['mp3', 'wav', 'ogg', 'm4a'].includes(file.ext)) {
         actionsEl.innerHTML = `
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition">
-            <i data-lucide="pin" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].pinToBoard}</span>
+          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
           </button>
         `;
         ws.innerHTML = `
           <div class="flex-1 surface-card flex items-center justify-center p-6">
             <div class="w-full max-w-md surface-elevated rounded-2xl p-6 text-center space-y-4">
-              <div class="w-16 h-16 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center mx-auto">
-                <i data-lucide="music" class="w-8 h-8"></i>
-              </div>
+              <div class="w-16 h-16 rounded-2xl surface-card flex items-center justify-center mx-auto"><i data-lucide="music" class="w-7 h-7"></i></div>
               <div class="font-semibold text-sm truncate">${escapeHtml(file.name)}</div>
-              ${src
-                ? `<audio controls src="${src}" class="w-full"></audio>`
-                : `<p class="text-xs text-rose-400">Аудиофайл недоступен</p>`
-              }
+              ${src ? `<audio controls src="${src}" class="w-full"></audio>` : `<p class="text-xs" style="color: var(--text-secondary);">Аудиофайл недоступен</p>`}
             </div>
           </div>
         `;
@@ -1651,21 +1782,20 @@ document.body.appendChild(box);`
       // 5. PDF
       else if (file.ext === 'pdf') {
         actionsEl.innerHTML = `
-          ${src ? `<a href="${src}" target="_blank" download="${escapeHtml(file.name)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].openNewTab}</span></a>` : ''}
+          <button onclick="openFullscreenPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].fullscreen}</span>
+          </button>
         `;
         ws.innerHTML = `
           <div class="flex-1 surface-card overflow-hidden flex flex-col">
-            ${src
-              ? `<iframe src="${src}" class="w-full h-full bg-white border-0"></iframe>`
-              : `<div class="p-8 text-center text-sm" style="color: var(--text-secondary);">PDF недоступен</div>`
-            }
+            ${src ? `<iframe src="${src}" class="w-full h-full bg-white border-0"></iframe>` : `<div class="p-8 text-center text-sm" style="color: var(--text-secondary);">PDF недоступен</div>`}
           </div>
         `;
       }
-      // 6. MARKDOWN (.md) -> Split raw + rendered preview
+      // 6. MARKDOWN (.md)
       else if (file.ext === 'md') {
         actionsEl.innerHTML = `
-          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium surface-card surface-hover transition">
+          <button onclick="pinActiveFileToBoard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-secondary">
             <i data-lucide="pin" class="w-3.5 h-3.5"></i><span>${i18n[state.lang].pinToBoard}</span>
           </button>
         `;
@@ -1682,18 +1812,17 @@ document.body.appendChild(box);`
         const ta = document.getElementById('mdRawEditor');
         const prev = document.getElementById('mdRenderedPreview');
         ta.value = file.content || '';
-        const updateMd = () => {
+        prev.innerHTML = renderSimpleMarkdown(ta.value);
+        ta.addEventListener('input', debounce(() => {
           prev.innerHTML = renderSimpleMarkdown(ta.value);
           file.content = ta.value;
           saveRecord('files', file.id, { content: ta.value, size: ta.value.length, updatedAt: Date.now() });
-        };
-        prev.innerHTML = renderSimpleMarkdown(ta.value);
-        ta.addEventListener('input', debounce(updateMd, 200));
+        }, 200));
       }
       // 7. TXT / JSON
       else {
         actionsEl.innerHTML = file.ext === 'json'
-          ? `<button onclick="prettyPrintJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition">${i18n[state.lang].formatJson}</button>`
+          ? `<button onclick="prettyPrintJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium btn-primary">${i18n[state.lang].formatJson}</button>`
           : '';
         ws.innerHTML = `
           <div class="flex-1 surface-card flex flex-col overflow-hidden">
@@ -1711,69 +1840,114 @@ document.body.appendChild(box);`
       lucide.createIcons();
     };
 
+    window.setCodeViewMode = function(mode) {
+      state.codeViewMode = mode;
+      const codePane = document.getElementById('codePane');
+      const previewPane = document.getElementById('previewPane');
+      if (!codePane || !previewPane) return;
+
+      codePane.classList.toggle('hidden', mode === 'preview');
+      previewPane.classList.toggle('hidden', mode === 'code');
+
+      ['code', 'split', 'preview'].forEach(m => {
+        const btn = document.getElementById(`modeBtn${m[0].toUpperCase() + m.slice(1)}`);
+        if (!btn) return;
+        const active = mode === m;
+        btn.style.background = active ? 'var(--btn-primary-bg)' : 'transparent';
+        btn.style.color = active ? 'var(--btn-primary-text)' : 'var(--text-secondary)';
+      });
+    };
+
     window.runLiveCodePreview = function() {
       const file = state.files.find(f => f.id === state.viewerFileId);
       const iframe = document.getElementById('livePreviewIframe');
       const editor = document.getElementById('liveCodeEditor');
       if (!file || !iframe) return;
-
-      const code = editor ? editor.value : (file.content || '');
-      let srcdoc = '';
-
-      if (file.ext === 'html') {
-        srcdoc = code;
-      } else if (file.ext === 'css') {
-        srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${code}</style></head><body>
-          <h1>CSS Live Showcase</h1>
-          <p>Ваши стили из <b>${escapeHtml(file.name)}</b> применяются к этой странице в реальном времени.</p>
-          <div class="demo-card">
-            <h2>Пример карточки (.demo-card)</h2>
-            <p style="margin:10px 0 16px; opacity:0.8;">Отредактируйте CSS слева, чтобы увидеть изменения.</p>
-            <button class="demo-btn">Кнопка (.demo-btn)</button>
-          </div>
-        </body></html>`;
-      } else if (file.ext === 'js') {
-        srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
-          body { font-family: -apple-system, sans-serif; background: #0f0f13; color: #f4f4f5; padding: 20px; margin: 0; }
-          .log-box { background: #18181f; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; font-family: monospace; font-size: 13px; margin-bottom: 16px; }
-          .log-line { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-          .log-err { color: #fb7185; }
-        </style></head><body>
-          <div style="font-size:12px; color:#8e8e93; margin-bottom:8px;">Console Output (${escapeHtml(file.name)})</div>
-          <div class="log-box" id="consoleOut"></div>
-          <script>
-            const out = document.getElementById('consoleOut');
-            const addLog = (msg, isErr) => {
-              const d = document.createElement('div');
-              d.className = 'log-line' + (isErr ? ' log-err' : '');
-              d.textContent = msg;
-              out.appendChild(d);
-            };
-            const origLog = console.log;
-            console.log = (...args) => { origLog(...args); addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), false); };
-            console.error = (...args) => { addLog('ERROR: ' + args.join(' '), true); };
-            window.onerror = (m) => addLog('ERROR: ' + m, true);
-            try {
-              ${code}
-            } catch (e) {
-              addLog('ERROR: ' + e.message, true);
-            }
-          <\/script>
-        </body></html>`;
-      }
-
-      iframe.srcdoc = srcdoc;
+      iframe.srcdoc = buildLiveHtmlForFile(file, editor ? editor.value : file.content);
     };
 
-    window.setPreviewViewport = function(vp) {
-      state.previewViewport = vp;
-      const iframe = document.getElementById('livePreviewIframe');
+    // ==================== TRUE FULLSCREEN OVERLAY ====================
+    window.openFullscreenPreview = function() {
+      const file = state.files.find(f => f.id === state.viewerFileId);
+      if (!file) return;
+
+      const overlay = document.getElementById('fullscreenOverlay');
+      const body = document.getElementById('fullscreenBody');
+      const vpControls = document.getElementById('fsViewportControls');
+      const reloadBtn = document.getElementById('fsReloadBtn');
+      const newTabBtn = document.getElementById('fsNewTabBtn');
+
+      document.getElementById('fsFileName').textContent = file.name;
+      const isCode = ['html', 'css', 'js'].includes(file.ext);
+      const src = state.mediaBlobUrls[file.id] || file.dataUrl;
+
+      vpControls.classList.toggle('hidden', !isCode);
+      vpControls.classList.toggle('sm:flex', isCode);
+      reloadBtn.classList.toggle('hidden', !isCode);
+      newTabBtn.classList.toggle('hidden', !isCode && !src);
+
+      if (isCode) {
+        const editor = document.getElementById('liveCodeEditor');
+        const html = buildLiveHtmlForFile(file, editor ? editor.value : file.content);
+        body.innerHTML = `<iframe id="fsIframe" sandbox="allow-scripts allow-modals allow-forms" class="w-full h-full bg-white border-0 transition-all duration-200"></iframe>`;
+        document.getElementById('fsIframe').srcdoc = html;
+        setFullscreenViewport('full');
+      } else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(file.ext)) {
+        body.innerHTML = `<img src="${src}" class="max-w-[96vw] max-h-[88vh] object-contain rounded-xl shadow-2xl" alt="${escapeHtml(file.name)}" />`;
+      } else if (['mp4', 'webm', 'mov'].includes(file.ext)) {
+        body.innerHTML = `<video controls autoplay playsinline src="${src}" class="max-w-[96vw] max-h-[88vh] rounded-xl"></video>`;
+      } else if (['mp3', 'wav', 'ogg', 'm4a'].includes(file.ext)) {
+        body.innerHTML = `<div class="p-8 rounded-2xl text-center space-y-4 w-full max-w-md" style="background:#161618; border:1px solid rgba(255,255,255,0.1);"><div class="text-sm font-semibold text-white">${escapeHtml(file.name)}</div><audio controls autoplay src="${src}" class="w-full"></audio></div>`;
+      } else if (file.ext === 'pdf') {
+        body.innerHTML = `<iframe src="${src}" class="w-full h-full bg-white border-0"></iframe>`;
+      }
+
+      overlay.classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeFullscreenPreview = function() {
+      document.getElementById('fullscreenOverlay').classList.add('hidden');
+      document.getElementById('fullscreenBody').innerHTML = '';
+    };
+
+    window.setFullscreenViewport = function(vp) {
+      state.fsViewport = vp;
+      const iframe = document.getElementById('fsIframe');
       if (!iframe) return;
-      iframe.style.width = vp === 'mobile' ? '375px' : (vp === 'tablet' ? '768px' : '100%');
-      ['Desktop', 'Tablet', 'Mobile'].forEach(name => {
-        const el = document.getElementById(`vp${name}`);
-        if (el) el.classList.toggle('text-indigo-400', vp === name.toLowerCase());
+      const widths = { full: '100%', desktop: '1280px', tablet: '768px', mobile: '375px' };
+      iframe.style.width = widths[vp] || '100%';
+
+      ['Full', 'Desktop', 'Tablet', 'Mobile'].forEach(name => {
+        const el = document.getElementById(`fsVp${name}`);
+        if (!el) return;
+        const active = vp === name.toLowerCase();
+        el.style.background = active ? '#E5E5EA' : 'transparent';
+        el.style.color = active ? '#0A0A0B' : '#8E8E93';
       });
+    };
+
+    window.reloadFullscreenPreview = function() {
+      const file = state.files.find(f => f.id === state.viewerFileId);
+      const iframe = document.getElementById('fsIframe');
+      if (!file || !iframe) return;
+      const editor = document.getElementById('liveCodeEditor');
+      iframe.srcdoc = buildLiveHtmlForFile(file, editor ? editor.value : file.content);
+    };
+
+    window.openPreviewInNewTab = function() {
+      const file = state.files.find(f => f.id === state.viewerFileId);
+      if (!file) return;
+      if (['html', 'css', 'js'].includes(file.ext)) {
+        const editor = document.getElementById('liveCodeEditor');
+        const html = buildLiveHtmlForFile(file, editor ? editor.value : file.content);
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      } else {
+        const src = state.mediaBlobUrls[file.id] || file.dataUrl;
+        if (src) window.open(src, '_blank');
+      }
     };
 
     window.adjustImgZoom = function(delta) {
@@ -1790,9 +1964,7 @@ document.body.appendChild(box);`
       try {
         ta.value = JSON.stringify(JSON.parse(ta.value), null, 2);
         showToast('JSON отформатирован');
-      } catch {
-        showToast('Ошибка синтаксиса JSON');
-      }
+      } catch { showToast('Ошибка синтаксиса JSON'); }
     };
 
     window.pinActiveFileToBoard = async function() {
@@ -1824,13 +1996,10 @@ document.body.appendChild(box);`
         document.getElementById('noteBodyTextarea').value = '';
         return;
       }
-
-      if (!state.notes.find(n => n.id === state.activeNoteId)) {
-        state.activeNoteId = state.notes[0].id;
-      }
+      if (!state.notes.find(n => n.id === state.activeNoteId)) state.activeNoteId = state.notes[0].id;
 
       listEl.innerHTML = state.notes.map(n => `
-        <button onclick="openNoteById('${n.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition ${n.id === state.activeNoteId ? 'bg-indigo-500/15 text-indigo-400' : 'surface-hover'}">
+        <button onclick="openNoteById('${n.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition ${n.id === state.activeNoteId ? 'nav-item-active' : 'surface-hover'}">
           <div class="text-xs font-medium truncate">${escapeHtml(n.title || 'Без названия')}</div>
         </button>
       `).join('');
@@ -1842,16 +2011,11 @@ document.body.appendChild(box);`
       if (document.activeElement !== bInput) bInput.value = active.content || '';
     }
 
-    window.openNoteById = function(id) {
-      state.activeNoteId = id;
-      navigateTo('notes');
-    };
+    window.openNoteById = function(id) { state.activeNoteId = id; navigateTo('notes'); };
 
     window.createQuickNote = async function() {
       const id = 'note-' + Date.now();
-      await saveRecord('notes', id, {
-        id, title: state.lang === 'ru' ? 'Новая заметка' : 'New Note', content: '', updatedAt: Date.now()
-      });
+      await saveRecord('notes', id, { id, title: state.lang === 'ru' ? 'Новая заметка' : 'New Note', content: '', updatedAt: Date.now() });
       state.activeNoteId = id;
       navigateTo('notes');
     };
@@ -1868,10 +2032,8 @@ document.body.appendChild(box);`
     // ==================== INTERACTIVE PROJECT BOARD ====================
     const boardTints = {
       default: 'var(--bg-card)',
-      indigo: 'rgba(99, 102, 241, 0.14)',
-      emerald: 'rgba(16, 185, 129, 0.14)',
-      amber: 'rgba(245, 158, 11, 0.14)',
-      rose: 'rgba(244, 63, 94, 0.14)'
+      elevated: 'var(--bg-elevated)',
+      active: 'var(--bg-active)'
     };
 
     function renderBoard() {
@@ -1896,8 +2058,8 @@ document.body.appendChild(box);`
             <span class="text-[11px] font-semibold truncate">${escapeHtml(card.title || 'Карточка')}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button class="tint-btn w-3 h-3 rounded-full bg-indigo-500/80 hover:scale-110 transition" title="Color"></button>
-            <button class="del-btn p-1 rounded hover:bg-rose-500/20 text-rose-400"><i data-lucide="x" class="w-3 h-3"></i></button>
+            <button class="tint-btn w-3 h-3 rounded-full border transition" style="background: var(--text-secondary); border-color: var(--border-strong);" title="Shade"></button>
+            <button class="del-btn p-1 rounded surface-hover" style="color: var(--text-secondary);"><i data-lucide="x" class="w-3 h-3"></i></button>
           </div>
         `;
 
@@ -1912,7 +2074,7 @@ document.body.appendChild(box);`
           } else if (f) {
             body.innerHTML = `
               <div onclick="openFileViewer('${f.id}')" class="p-3 rounded-xl border flex items-center gap-2 cursor-pointer surface-hover" style="border-color: var(--border-subtle);">
-                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${getBadgeStyle(f.ext)}">${f.ext}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold uppercase surface-elevated">${f.ext}</span>
                 <span class="truncate font-medium">${escapeHtml(f.name)}</span>
               </div>
             `;
@@ -1922,9 +2084,7 @@ document.body.appendChild(box);`
           ta.className = 'w-full bg-transparent resize-none focus:outline-none text-xs leading-relaxed min-h-[80px]';
           ta.value = card.content || '';
           ta.placeholder = state.lang === 'ru' ? 'Напишите текст...' : 'Write text...';
-          ta.oninput = debounce(() => {
-            saveRecord('boardCards', card.id, { content: ta.value });
-          }, 400);
+          ta.oninput = debounce(() => saveRecord('boardCards', card.id, { content: ta.value }), 400);
           body.appendChild(ta);
         }
 
@@ -1943,7 +2103,6 @@ document.body.appendChild(box);`
           updateHomeStats();
         };
 
-        // Dragging (Mouse + Touch)
         let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
         header.addEventListener('pointerdown', (e) => {
           if (e.target.closest('button')) return;
@@ -1975,14 +2134,9 @@ document.body.appendChild(box);`
       const id = 'card-' + Date.now();
       const offset = (state.boardCards.length % 6) * 36;
       await saveRecord('boardCards', id, {
-        id,
-        type,
-        title: f ? f.name : (state.lang === 'ru' ? 'Идея' : 'Idea'),
-        content: customText,
-        fileId: f ? f.id : null,
-        x: 50 + offset,
-        y: 50 + offset,
-        tint: 'default'
+        id, type, title: f ? f.name : (state.lang === 'ru' ? 'Идея' : 'Idea'),
+        content: customText, fileId: f ? f.id : null,
+        x: 50 + offset, y: 50 + offset, tint: 'default'
       });
       renderBoard();
       updateHomeStats();
@@ -1992,28 +2146,22 @@ document.body.appendChild(box);`
       const list = document.getElementById('boardAssetList');
       list.innerHTML = state.files.map(f => `
         <button onclick="selectFileForBoard('${f.id}')" class="surface-card p-3 text-left surface-hover transition flex items-center gap-2.5">
-          <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${getBadgeStyle(f.ext)}">${f.ext}</span>
+          <span class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold uppercase surface-elevated">${f.ext}</span>
           <span class="text-xs font-medium truncate">${escapeHtml(f.name)}</span>
         </button>
       `).join('');
       document.getElementById('boardAssetModal').classList.remove('hidden');
     };
 
-    window.selectFileForBoard = function(fileId) {
-      addBoardCard('file', fileId);
-      closeModal('boardAssetModal');
-    };
+    window.selectFileForBoard = function(fileId) { addBoardCard('file', fileId); closeModal('boardAssetModal'); };
 
-    // ==================== BUILT-IN AI AGENT (GEMINI + CUSTOM API) ====================
+    // ==================== MULTI-TIER FREE AI AGENT (FIXES HTTP 403 ON GITHUB PAGES) ====================
     window.toggleAiSidePanel = function(force) {
       state.aiSideOpen = typeof force === 'boolean' ? force : !state.aiSideOpen;
       const panel = document.getElementById('aiSidePanel');
       panel.classList.toggle('hidden', !state.aiSideOpen);
       panel.classList.toggle('flex', state.aiSideOpen);
-      if (state.aiSideOpen) {
-        renderAiQuickChips();
-        renderAiMessages();
-      }
+      if (state.aiSideOpen) { renderAiQuickChips(); renderAiMessages(); }
     };
 
     function renderAiQuickChips() {
@@ -2032,15 +2180,13 @@ document.body.appendChild(box);`
         ];
       } else {
         chips = [
-          { label: i18n[state.lang].chipCreateHtml, prompt: 'Создай красивую HTML-страницу с темной темой. Верни полный код в блоке ```html.' },
+          { label: i18n[state.lang].chipCreateHtml, prompt: 'Создай красивую HTML-страницу с темной монохромной темой. Верни полный код в блоке ```html.' },
           { label: i18n[state.lang].chipProjectIdeas, prompt: 'Предложи идеи для проекта на основе моих карточек.' }
         ];
       }
       window._sideChips = chips;
       container.innerHTML = chips.map((c, idx) => `
-        <button onclick="sendSideChip(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 transition">
-          ${c.label}
-        </button>
+        <button onclick="sendSideChip(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium chip-btn">${c.label}</button>
       `).join('');
     }
 
@@ -2084,22 +2230,36 @@ document.body.appendChild(box);`
       showTyping(true);
 
       const prompt = userText + (source === 'side' ? getActiveContext() : '');
+      const sysPrompt = `You are FlowSpace AI, a helpful coding and productivity assistant. Reply in ${state.lang === 'ru' ? 'Russian' : 'English'}. When generating HTML, CSS, or JS code, ALWAYS wrap the complete runnable code inside a single markdown code block like \`\`\`html ... \`\`\`.`;
+
+      let reply = null;
 
       try {
-        const reply = (state.aiProvider === 'custom' && state.customAi.url)
-          ? await callCustomAi(prompt)
-          : await callGeminiApi(prompt);
+        // TIER 1: Custom User API (OpenRouter / Groq / Ollama)
+        if (state.aiProvider === 'custom' && state.customAi.url) {
+          reply = await callCustomAi(prompt, sysPrompt);
+        } else {
+          // TIER 2: Built-in Gemini API (works seamlessly inside Canvas preview)
+          try {
+            reply = await callGeminiApi(prompt, sysPrompt);
+          } catch (geminiErr) {
+            // TIER 3: Free Zero-Key Public AI for GitHub Pages (Pollinations.ai — no Authorization header, no 403)
+            reply = await callPollinationsAi(prompt, sysPrompt);
+          }
+        }
 
         const aId = 'msg-' + (Date.now() + 1);
         await saveRecord('aiMessages', aId, { id: aId, role: 'assistant', text: reply, createdAt: Date.now() + 1 });
       } catch (err) {
-        console.error('AI request failed:', err);
+        // TIER 4: Graceful helpful error message (never raw dead-end 403)
         const eId = 'msg-' + (Date.now() + 1);
         await saveRecord('aiMessages', eId, {
-          id: eId, role: 'assistant',
+          id: eId,
+          role: 'assistant',
+          isError: true,
           text: state.lang === 'ru'
-            ? `Ошибка запроса к ИИ (${err.message}). Проверьте интернет или настройки API.`
-            : `AI request error (${err.message}). Check your connection or API settings.`,
+            ? 'Не удалось получить ответ от бесплатного ИИ-шлюза. Попробуйте отправить запрос ещё раз или укажите бесплатный ключ OpenRouter / Groq в Настройках.'
+            : 'Could not reach the free AI gateway right now. Please retry or add a free OpenRouter / Groq key in Settings.',
           createdAt: Date.now() + 1
         });
       } finally {
@@ -2109,38 +2269,57 @@ document.body.appendChild(box);`
       }
     };
 
-    async function callGeminiApi(prompt) {
+    async function callGeminiApi(prompt, sysPrompt) {
       const apiKey = "";
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const sys = `You are FlowSpace AI, a helpful coding and productivity assistant. Reply in ${state.lang === 'ru' ? 'Russian' : 'English'}. When generating HTML, CSS, or JS code, ALWAYS wrap the complete runnable code inside a single markdown code block like \`\`\`html ... \`\`\`.`;
-
-      let delay = 1000;
-      for (let i = 0; i < 3; i++) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            systemInstruction: { parts: [{ text: sys }] }
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) return text;
-          throw new Error('Empty AI response');
-        }
-        if (res.status === 429 || res.status >= 500) {
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        } else {
-          throw new Error(`HTTP ${res.status}`);
-        }
-      }
-      throw new Error('Timeout / Rate limit');
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          systemInstruction: { parts: [{ text: sysPrompt }] }
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty Gemini response');
+      return text;
     }
 
-    async function callCustomAi(prompt) {
+    async function callPollinationsAi(prompt, sysPrompt) {
+      const models = ['openai', 'mistral', 'qwen'];
+      // Attempt POST first (supports longer prompts & system messages, no Authorization header)
+      for (const model of models) {
+        try {
+          const res = await fetch('https://text.pollinations.ai/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: prompt }
+              ]
+            })
+          });
+          if (res.ok) {
+            const text = (await res.text()).trim();
+            if (text && !text.startsWith('<!DOCTYPE')) return text;
+          }
+        } catch {}
+      }
+      // Fallback to simple GET endpoint (maximum CORS compatibility)
+      const shortPrompt = encodeURIComponent(`${sysPrompt}\n\nUser: ${prompt.slice(0, 1400)}`);
+      const resGet = await fetch(`https://text.pollinations.ai/${shortPrompt}?model=openai`);
+      if (resGet.ok) {
+        const text = (await resGet.text()).trim();
+        if (text) return text;
+      }
+      throw new Error('Pollinations fallback failed');
+    }
+
+    async function callCustomAi(prompt, sysPrompt) {
       const headers = { 'Content-Type': 'application/json' };
       if (state.customAi.key) headers['Authorization'] = `Bearer ${state.customAi.key}`;
       const res = await fetch(state.customAi.url, {
@@ -2149,7 +2328,7 @@ document.body.appendChild(box);`
         body: JSON.stringify({
           model: state.customAi.model || 'qwen/qwen-2.5-72b-instruct:free',
           messages: [
-            { role: 'system', content: 'You are FlowSpace AI assistant.' },
+            { role: 'system', content: sysPrompt },
             { role: 'user', content: prompt }
           ]
         })
@@ -2163,7 +2342,7 @@ document.body.appendChild(box);`
       const containers = [document.getElementById('fullAiMessages'), document.getElementById('sideAiMessages')];
       const html = state.aiMessages.length === 0
         ? `<div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
-             <i data-lucide="sparkles" class="w-8 h-8 mb-2 text-indigo-400"></i>
+             <i data-lucide="sparkles" class="w-8 h-8 mb-2"></i>
              <p class="text-xs">${state.lang === 'ru' ? 'Напишите задачу ИИ-агенту — он поможет с кодом, заметками и идеями.' : 'Ask the AI agent anything about your code, notes, or project.'}</p>
            </div>`
         : state.aiMessages.map((m, idx) => {
@@ -2172,20 +2351,26 @@ document.body.appendChild(box);`
             let btns = '';
             if (!isUser) {
               btns = `<div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t" style="border-color: var(--border-subtle);">`;
-              if (codeMatch) {
-                if (state.viewerFileId) {
-                  btns += `<button onclick="applyAiCodeToCurrent(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500 text-white hover:bg-indigo-600 transition">${i18n[state.lang].applyToCurrent}</button>`;
+              if (m.isError) {
+                btns += `<button onclick="navigateTo('settings')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium btn-primary">${i18n[state.lang].openSettings}</button>`;
+              } else {
+                if (codeMatch) {
+                  if (state.viewerFileId) {
+                    btns += `<button onclick="applyAiCodeToCurrent(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium btn-primary">${i18n[state.lang].applyToCurrent}</button>`;
+                  }
+                  btns += `<button onclick="saveAiCodeAsNewHtml(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium btn-secondary">${i18n[state.lang].saveAsNewHtml}</button>`;
                 }
-                btns += `<button onclick="saveAiCodeAsNewHtml(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition">${i18n[state.lang].saveAsNewHtml}</button>`;
+                btns += `<button onclick="insertAiToNote(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium btn-secondary">${i18n[state.lang].insertIntoNote}</button>`;
+                btns += `<button onclick="addAiToBoard(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium btn-secondary">${i18n[state.lang].addToBoardBtn}</button>`;
               }
-              btns += `<button onclick="insertAiToNote(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium surface-hover border transition" style="border-color: var(--border-subtle);">${i18n[state.lang].insertIntoNote}</button>`;
-              btns += `<button onclick="addAiToBoard(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-medium surface-hover border transition" style="border-color: var(--border-subtle);">${i18n[state.lang].addToBoardBtn}</button>`;
               btns += `</div>`;
             }
 
             return `
               <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
-                <div class="max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs md:text-sm leading-relaxed ${isUser ? 'bg-indigo-500 text-white' : 'border'}" style="${isUser ? '' : 'background: var(--bg-main); border-color: var(--border-subtle);'}">
+                <div class="max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs md:text-sm leading-relaxed" style="${isUser
+                  ? 'background: var(--bubble-user-bg); color: var(--bubble-user-text);'
+                  : 'background: var(--bubble-ai-bg); color: var(--text-primary); border: 1px solid var(--border-subtle);'}">
                   <div class="whitespace-pre-wrap break-words">${formatAiText(m.text)}</div>
                   ${btns}
                 </div>
@@ -2203,7 +2388,7 @@ document.body.appendChild(box);`
 
     function formatAiText(text) {
       let safe = escapeHtml(text);
-      safe = safe.replace(/```(?:\w+)?\n([\s\S]*?)```/g, '<pre class="my-2 p-2.5 rounded-xl bg-black/40 font-mono text-[11px] overflow-x-auto"><code>$1</code></pre>');
+      safe = safe.replace(/```(?:\w+)?\n([\s\S]*?)```/g, '<pre class="my-2 p-2.5 rounded-xl font-mono text-[11px] overflow-x-auto" style="background: var(--bg-main); border: 1px solid var(--border-subtle);"><code>$1</code></pre>');
       safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
       return safe;
     }
@@ -2217,7 +2402,7 @@ document.body.appendChild(box);`
       const ed = document.getElementById('liveCodeEditor');
       if (ed) ed.value = code;
       runLiveCodePreview();
-      showToast(state.lang === 'ru' ? 'Код применен и превью обновлено!' : 'Code applied & preview updated!');
+      showToast(state.lang === 'ru' ? 'Код применён и превью обновлено!' : 'Code applied & preview updated!');
     };
 
     window.saveAiCodeAsNewHtml = async function(idx) {
@@ -2236,10 +2421,7 @@ document.body.appendChild(box);`
       const m = state.aiMessages[idx];
       if (!m) return;
       let note = state.notes.find(n => n.id === state.activeNoteId) || state.notes[0];
-      if (!note) {
-        await createQuickNote();
-        note = state.notes[0];
-      }
+      if (!note) { await createQuickNote(); note = state.notes[0]; }
       const updated = (note.content ? note.content + '\n\n' : '') + m.text;
       await saveRecord('notes', note.id, { content: updated, updatedAt: Date.now() });
       renderNotes();
@@ -2262,7 +2444,7 @@ document.body.appendChild(box);`
     function showTyping(show) {
       document.querySelectorAll('.ai-typing').forEach(el => el.remove());
       if (!show) return;
-      const el = `<div class="ai-typing flex justify-start"><div class="px-4 py-3 rounded-2xl border dot-pulse flex gap-1" style="background: var(--bg-main); border-color: var(--border-subtle);"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span></div></div>`;
+      const el = `<div class="ai-typing flex justify-start"><div class="px-4 py-3 rounded-2xl border dot-pulse flex gap-1.5" style="background: var(--bubble-ai-bg); border-color: var(--border-subtle);"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--text-secondary);"></span><span class="w-1.5 h-1.5 rounded-full" style="background: var(--text-secondary);"></span><span class="w-1.5 h-1.5 rounded-full" style="background: var(--text-secondary);"></span></div></div>`;
       ['fullAiMessages', 'sideAiMessages'].forEach(id => {
         const c = document.getElementById(id);
         if (c) { c.insertAdjacentHTML('beforeend', el); c.scrollTop = c.scrollHeight; }
@@ -2314,10 +2496,10 @@ document.body.appendChild(box);`
       const tog = document.getElementById('settingsThemeToggle');
       if (state.theme === 'dark') {
         knob.style.right = '2px'; knob.style.left = 'auto';
-        tog.classList.add('bg-indigo-500'); tog.classList.remove('bg-zinc-300');
+        tog.style.background = 'var(--switch-on)';
       } else {
         knob.style.left = '2px'; knob.style.right = 'auto';
-        tog.classList.remove('bg-indigo-500'); tog.classList.add('bg-zinc-300');
+        tog.style.background = 'var(--switch-off)';
       }
       document.getElementById('themeIcon').setAttribute('data-lucide', state.theme === 'dark' ? 'moon' : 'sun');
       lucide.createIcons();
@@ -2335,8 +2517,8 @@ document.body.appendChild(box);`
         const k = el.dataset.i18nPlaceholder;
         if (i18n[lang][k]) el.placeholder = i18n[lang][k];
       });
-      document.getElementById('langBtnRu').className = `px-3 py-1 rounded-lg font-medium transition ${lang === 'ru' ? 'bg-indigo-500 text-white' : ''}`;
-      document.getElementById('langBtnEn').className = `px-3 py-1 rounded-lg font-medium transition ${lang === 'en' ? 'bg-indigo-500 text-white' : ''}`;
+      document.getElementById('langBtnRu').className = `px-3 py-1 rounded-lg font-medium transition ${lang === 'ru' ? 'btn-primary' : ''}`;
+      document.getElementById('langBtnEn').className = `px-3 py-1 rounded-lg font-medium transition ${lang === 'en' ? 'btn-primary' : ''}`;
       document.getElementById('homeDateText').textContent = new Date().toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' });
       updateUserUI();
       renderAiQuickChips();
@@ -2346,10 +2528,10 @@ document.body.appendChild(box);`
     window.setAiProvider = function(prov) {
       state.aiProvider = prov;
       document.getElementById('customAiFields').classList.toggle('hidden', prov !== 'custom');
-      document.getElementById('aiProvBuiltin').className = `flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${prov === 'builtin' ? 'bg-indigo-500/15 border-indigo-500 text-indigo-400' : ''}`;
-      document.getElementById('aiProvCustom').className = `flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${prov === 'custom' ? 'bg-indigo-500/15 border-indigo-500 text-indigo-400' : ''}`;
+      document.getElementById('aiProvBuiltin').className = `flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${prov === 'builtin' ? 'btn-primary' : 'btn-secondary'}`;
+      document.getElementById('aiProvCustom').className = `flex-1 py-2.5 px-3 rounded-xl text-xs font-medium border transition ${prov === 'custom' ? 'btn-primary' : 'btn-secondary'}`;
       document.getElementById('aiModelIndicator').textContent = prov === 'builtin'
-        ? (state.lang === 'ru' ? 'Встроенный бесплатный ИИ (Gemini)' : 'Built-in Free AI (Gemini)')
+        ? (state.lang === 'ru' ? 'Бесплатный ИИ (Автовыбор)' : 'Free AI (Auto)')
         : (state.customAi.model || 'Custom API');
     };
 
@@ -2375,14 +2557,15 @@ document.body.appendChild(box);`
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
-
+    function escapeRegex(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
     function formatBytes(bytes) {
       if (!bytes) return '0 B';
       const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
       return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
     }
-
     function debounce(fn, ms) {
       let timer;
       return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
@@ -2409,11 +2592,18 @@ document.body.appendChild(box);`
       e.target.value = '';
     });
     const dz = document.getElementById('dropZone');
-    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-indigo-500'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('border-indigo-500'));
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.style.borderColor = 'var(--border-strong)'; });
+    dz.addEventListener('dragleave', () => { dz.style.borderColor = 'var(--border-subtle)'; });
     dz.addEventListener('drop', (e) => {
-      e.preventDefault(); dz.classList.remove('border-indigo-500');
+      e.preventDefault(); dz.style.borderColor = 'var(--border-subtle)';
       if (e.dataTransfer.files.length) handleFileUploadList(e.dataTransfer.files);
+    });
+
+    // ESC key exits Fullscreen
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('fullscreenOverlay').classList.contains('hidden')) {
+        closeFullscreenPreview();
+      }
     });
 
     // Note auto-save
