@@ -5,36 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>index</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Non-blocking Puter.js v2 for keyless AI & CORS-free fetch -->
+  <script src="https://js.puter.com/v2/" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0A0A0B;
-      --surface: #121214;
-      --surface-2: #1A1A1D;
-      --border: #232327;
-      --text: #F4F4F6;
+      --bg: #0A0A0C;
+      --surface: #141417;
+      --surface-2: #1C1C21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #FFFFFF;
       --muted: #8E8E93;
-      --accent: #F4F4F6;
-      --accent-fg: #0A0A0B;
-      --pill-active: #252529;
-      --dot: rgba(255, 255, 255, 0.08);
+      --accent: #FFFFFF;
+      --accent-fg: #0A0A0C;
+      --pill-active: #26262C;
+      --dot: rgba(255, 255, 255, 0.07);
       --danger: #FF453A;
       --ok: #30D158;
       --warn: #FF9F0A;
     }
 
     html.light {
-      --bg: #FAF9F6;
+      --bg: #F8F8FA;
       --surface: #FFFFFF;
-      --surface-2: #F2F1ED;
-      --border: #E5E4DF;
-      --text: #141416;
+      --surface-2: #F0F0F4;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --text: #111114;
       --muted: #6E6E73;
-      --accent: #141416;
+      --accent: #111114;
       --accent-fg: #FFFFFF;
-      --pill-active: #E5E4DF;
+      --pill-active: #E5E5EA;
       --dot: rgba(0, 0, 0, 0.08);
       --danger: #D70015;
       --ok: #248A3D;
@@ -64,7 +68,7 @@
     .surface {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
     }
 
     .surface-2 {
@@ -80,10 +84,10 @@
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: opacity 0.18s ease, transform 0.14s ease;
     }
     .btn-primary:hover { opacity: 0.9; }
-    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-secondary {
       background-color: var(--surface-2);
@@ -92,20 +96,20 @@
       border-radius: 999px;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.18s ease, transform 0.14s ease;
     }
     .btn-secondary:hover { background-color: var(--pill-active); }
-    .btn-secondary:active { transform: scale(0.98); }
+    .btn-secondary:active { transform: scale(0.97); }
 
     .input-field {
       background-color: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.18s ease;
     }
-    .input-field:focus { border-color: var(--muted); }
+    .input-field:focus { border-color: var(--border-strong); }
 
     /* Navigation */
     .desktop-sidebar { display: none; }
@@ -117,14 +121,15 @@
       transform: translateX(-50%);
       z-index: 60;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 5px;
       display: flex;
       align-items: center;
       gap: 2px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       max-width: calc(100vw - 16px);
+      backdrop-filter: blur(16px);
     }
 
     .mobile-dock-btn {
@@ -142,7 +147,7 @@
       min-width: 50px;
       background: transparent;
       border: none;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .mobile-dock-btn.active {
       background-color: var(--pill-active);
@@ -150,7 +155,7 @@
     }
 
     .main-shell {
-      padding: 16px 16px 96px 16px;
+      padding: 16px 16px 98px 16px;
       max-width: 1180px;
       margin: 0 auto;
     }
@@ -163,7 +168,7 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: 236px;
+        width: 238px;
         background-color: var(--surface);
         border-right: 1px solid var(--border);
         padding: 20px 14px;
@@ -171,9 +176,9 @@
       }
       .mobile-dock { display: none; }
       .main-shell {
-        margin-left: 236px;
+        margin-left: 238px;
         padding: 28px 32px 48px 32px;
-        max-width: calc(100% - 236px);
+        max-width: calc(100% - 238px);
       }
     }
 
@@ -191,7 +196,7 @@
       text-align: left;
       background: transparent;
       border: none;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
     .nav-item:hover { color: var(--text); background-color: var(--surface-2); }
     .nav-item.active { color: var(--text); background-color: var(--pill-active); }
@@ -213,14 +218,14 @@
       flex-direction: column;
     }
 
-    /* Interactive Board */
+    /* Interactive HTML5 Canvas Board */
     .board-stage {
       position: relative;
       overflow: hidden;
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
       background-size: 22px 22px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       touch-action: none;
       user-select: none;
@@ -237,12 +242,12 @@
 
     .board-card {
       position: absolute;
-      width: 228px;
+      width: 220px;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      padding: 11px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       cursor: grab;
     }
     .board-card:active { cursor: grabbing; }
@@ -256,16 +261,16 @@
       z-index: 300;
       background-color: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 10px 18px;
       font-size: 13px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      max-width: 90vw;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      max-width: 92vw;
       text-align: center;
     }
     .toast-box.show {
@@ -275,7 +280,7 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
   </style>
 </head>
 <body>
@@ -368,86 +373,24 @@
         <span class="font-mono text-xs px-2 py-0.5 rounded-md" style="background:var(--surface);border:1px solid var(--border);">⌘K</span>
       </button>
 
-      <!-- Quick Tiles Row -->
-      <div class="grid grid-cols-5 gap-2">
-        <button onclick="switchTab('notes')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navNotes">Заметки</span>
-        </button>
-        <button onclick="scrollToEl('homeTasksBlock')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
-          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="qaTasks">Задачи</span>
-        </button>
-        <button onclick="scrollToEl('homeCalendarBlock')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="qaCalendar">Календарь</span>
-        </button>
-        <button onclick="switchTab('files')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navFiles">Файлы</span>
-        </button>
-        <button onclick="switchTab('board')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navBoard">Доска</span>
-        </button>
-      </div>
-
-      <!-- Anything AI Promo Card -->
+      <!-- Anything AI Hero Card -->
       <div class="surface p-5 md:p-6">
         <div class="flex items-start justify-between gap-4">
-          <div class="max-w-lg">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI</div>
-            <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Организуйте работу с ИИ</h2>
-            <p class="text-sm mt-1.5" style="color:var(--muted);" data-i18n="aiHeroSub">Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter и Groq. Пишите код в изолированных чатах файлов с мгновенным обновлением.</p>
+          <div class="max-w-xl">
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • CORS-FREE</div>
+            <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Работайте с ИИ без ограничений</h2>
+            <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Puter AI работает сразу без API-ключа. Также поддерживаются Z.ai (GLM через обход CORS), GitHub Models, Kilo Gateway, Cerebras, Mistral и Cohere.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
               <button onclick="switchTab('ai')" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <span data-i18n="aiHeroBtn">Открыть ИИ</span>
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
-              <button onclick="openAiSettingsInProfile()" class="btn-secondary px-4 py-2 text-xs" data-i18n="aiSetupKeyBtn">Настроить ключ</button>
+              <button onclick="openAiSettingsInProfile()" class="btn-secondary px-4 py-2 text-xs" data-i18n="aiSetupKeyBtn">Настройки ИИ</button>
             </div>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:var(--surface-2);border:1px solid var(--border);">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
           </div>
-        </div>
-      </div>
-
-      <!-- Quick Access 2x2 -->
-      <div>
-        <div class="flex items-center justify-between mb-2.5">
-          <h3 class="text-base font-semibold" data-i18n="quickAccess">Быстрый доступ</h3>
-          <button onclick="switchTab('files')" class="text-xs hover:underline" style="color:var(--muted);" data-i18n="seeAll">Все →</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="switchTab('files')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
-            <div>
-              <div class="text-sm font-medium" data-i18n="qaProjects">Проекты</div>
-              <div id="qaProjectsCount" class="text-xs mt-0.5" style="color:var(--muted);">3 файла</div>
-            </div>
-            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-          </button>
-          <button onclick="switchTab('notes')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
-            <div>
-              <div class="text-sm font-medium" data-i18n="qaPersonal">Личное</div>
-              <div id="qaNotesCount" class="text-xs mt-0.5" style="color:var(--muted);">1 заметка</div>
-            </div>
-            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </button>
-          <button onclick="switchTab('board')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
-            <div>
-              <div class="text-sm font-medium" data-i18n="qaStudy">Учёба</div>
-              <div id="qaBoardCount" class="text-xs mt-0.5" style="color:var(--muted);">Доска идей</div>
-            </div>
-            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-          </button>
-          <button onclick="switchTab('ai')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
-            <div>
-              <div class="text-sm font-medium" data-i18n="qaFav">Избранное</div>
-              <div class="text-xs mt-0.5" style="color:var(--muted);">Anything AI</div>
-            </div>
-            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </button>
         </div>
       </div>
 
@@ -460,9 +403,8 @@
         <div id="homeRecentFiles" class="space-y-2"></div>
       </div>
 
-      <!-- Embedded Tasks & Calendar on Home -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
-        <!-- Tasks -->
+      <!-- Tasks & Calendar -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div id="homeTasksBlock" class="surface p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold" data-i18n="qaTasks">Задачи</h3>
@@ -475,7 +417,6 @@
           <div id="homeTasksList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
         </div>
 
-        <!-- Calendar -->
         <div id="homeCalendarBlock" class="surface p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold" data-i18n="qaCalendar">Календарь</h3>
@@ -495,7 +436,6 @@
 
     <!-- ==================== 2. FILES ==================== -->
     <section id="tab-files" class="tab-section hidden space-y-4">
-      <!-- Files List -->
       <div id="filesListView" class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -514,21 +454,12 @@
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="filesSearchInput" type="text" oninput="renderFilesList()" class="input-field px-3.5 py-2 text-sm flex-1" placeholder="Поиск файлов..." />
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <button class="filter-pill btn-primary px-3 py-1.5 text-xs shrink-0" data-filter="all" onclick="setFileFilter('all')" data-i18n="fAll">Все</button>
-            <button class="filter-pill btn-secondary px-3 py-1.5 text-xs shrink-0" data-filter="code" onclick="setFileFilter('code')" data-i18n="fCode">Код</button>
-            <button class="filter-pill btn-secondary px-3 py-1.5 text-xs shrink-0" data-filter="doc" onclick="setFileFilter('doc')" data-i18n="fDoc">Документы</button>
-          </div>
-        </div>
-
+        <input id="filesSearchInput" type="text" oninput="renderFilesList()" class="input-field w-full px-3.5 py-2 text-sm" placeholder="Поиск файлов..." />
         <div id="filesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- File Workspace -->
       <div id="fileWorkspaceView" class="hidden space-y-3">
-        <!-- Header -->
         <div class="surface p-3 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <button onclick="closeFileWorkspace()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="backBtn">← Назад</button>
@@ -544,7 +475,6 @@
           </div>
         </div>
 
-        <!-- Sub-tabs & Viewport Widths -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button id="wsModePreview" onclick="setWsMode('preview')" class="btn-primary px-3.5 py-1.5 text-xs" data-i18n="modePreview">Просмотр</button>
@@ -559,18 +489,18 @@
           </div>
         </div>
 
-        <!-- Preview Pane (Clean standard iframe srcdoc) -->
+        <!-- Clean Standard iframe Preview -->
         <div id="wsPreviewPane" class="surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3 py-2 border-b flex items-center justify-between gap-2 text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
             <span id="wsBrowserUrl" class="truncate">https://oxystudio.github.io/index.html</span>
             <button onclick="updatePreview(true)" class="btn-secondary px-2.5 py-1 text-[11px] shrink-0" data-i18n="refreshBtn">Обновить просмотр</button>
           </div>
-          <div class="flex-1 overflow-auto flex justify-center p-2" style="background:#0A0A0B;">
+          <div class="flex-1 overflow-auto flex justify-center p-2" style="background:#0A0A0C;">
             <iframe id="wsIframe" class="rounded-lg border h-full" style="width:100%;min-height:420px;background:#FFFFFF;border-color:var(--border);"></iframe>
           </div>
         </div>
 
-        <!-- Code Editor Pane -->
+        <!-- Code Editor -->
         <div id="wsCodePane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3 py-2 border-b flex items-center justify-between text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
             <span id="wsCodeLangLabel">HTML</span>
@@ -579,7 +509,7 @@
           <textarea id="wsCodeTextarea" oninput="onCodeEditorInput()" spellcheck="false" class="flex-1 w-full p-3.5 bg-transparent font-mono text-xs leading-relaxed outline-none resize-none" style="color:var(--text);"></textarea>
         </div>
 
-        <!-- Isolated File AI Chat Pane -->
+        <!-- Isolated File AI Chat -->
         <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
@@ -587,7 +517,7 @@
               <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Изолированный чат файла — код обновляется автоматически</div>
             </div>
             <div class="flex items-center gap-1.5">
-              <select id="wsAiModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2 py-1 text-[11px] font-mono max-w-[165px]"></select>
+              <select id="wsAiModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2 py-1 text-[11px] font-mono max-w-[170px]"></select>
               <button onclick="clearFileAiChat()" class="btn-secondary px-2.5 py-1 text-[11px] shrink-0" data-i18n="clearBtn">Очистить</button>
             </div>
           </div>
@@ -614,24 +544,17 @@
             <input id="noteTitleInput" type="text" oninput="saveActiveNote()" class="bg-transparent text-lg font-semibold outline-none flex-1" placeholder="Название заметки..." />
             <button onclick="deleteActiveNote()" class="btn-secondary px-2.5 py-1.5 text-xs" style="color:var(--danger);">✕</button>
           </div>
-          <textarea id="noteBodyInput" oninput="saveActiveNote()" rows="10" class="w-full bg-transparent text-sm leading-relaxed outline-none resize-y" style="max-width:65ch;color:var(--text);" placeholder="Просто пишите текст..."></textarea>
-          <div class="pt-3 border-t space-y-2" style="border-color:var(--border);">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium" style="color:var(--muted);" data-i18n="checklistTitle">Чек-лист</span>
-              <button onclick="addNoteChecklistItem()" class="btn-secondary px-2.5 py-1 text-[11px]">+ Пункт</button>
-            </div>
-            <div id="noteChecklist" class="space-y-1.5"></div>
-          </div>
+          <textarea id="noteBodyInput" oninput="saveActiveNote()" rows="12" class="w-full bg-transparent text-sm leading-relaxed outline-none resize-y" style="color:var(--text);" placeholder="Просто пишите текст..."></textarea>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. BOARD ==================== -->
+    <!-- ==================== 4. BOARD (HTML5 CANVAS) ==================== -->
     <section id="tab-board" class="tab-section hidden space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h1 class="text-2xl font-bold tracking-tight" data-i18n="navBoard">Доска</h1>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="addBoardTextCard()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="addCardBtn">+ Карточка</button>
+          <button onclick="addBoardCard()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="addCardBtn">+ Карточка</button>
           <button onclick="toggleBoardFullscreen()" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
         </div>
       </div>
@@ -647,18 +570,14 @@
 
           <div class="flex items-center gap-2 flex-wrap">
             <div class="flex items-center gap-1">
-              <button onclick="setBoardColor('#F4F4F6')" class="w-5 h-5 rounded-full border" style="background:#F4F4F6;border-color:var(--border);"></button>
-              <button onclick="setBoardColor('#8E8E93')" class="w-5 h-5 rounded-full border" style="background:#8E8E93;border-color:var(--border);"></button>
-              <button onclick="setBoardColor('#FF453A')" class="w-5 h-5 rounded-full border" style="background:#FF453A;border-color:var(--border);"></button>
-              <button onclick="setBoardColor('#30D158')" class="w-5 h-5 rounded-full border" style="background:#30D158;border-color:var(--border);"></button>
-              <button onclick="setBoardColor('#FF9F0A')" class="w-5 h-5 rounded-full border" style="background:#FF9F0A;border-color:var(--border);"></button>
-              <button onclick="setBoardColor('#0A84FF')" class="w-5 h-5 rounded-full border" style="background:#0A84FF;border-color:var(--border);"></button>
+              <button onclick="setBoardColor('#FFFFFF')" class="w-5 h-5 rounded-full border" style="background:#FFFFFF;border-color:var(--border-strong);"></button>
+              <button onclick="setBoardColor('#8E8E93')" class="w-5 h-5 rounded-full border" style="background:#8E8E93;border-color:var(--border-strong);"></button>
+              <button onclick="setBoardColor('#FF453A')" class="w-5 h-5 rounded-full border" style="background:#FF453A;border-color:var(--border-strong);"></button>
+              <button onclick="setBoardColor('#30D158')" class="w-5 h-5 rounded-full border" style="background:#30D158;border-color:var(--border-strong);"></button>
+              <button onclick="setBoardColor('#FF9F0A')" class="w-5 h-5 rounded-full border" style="background:#FF9F0A;border-color:var(--border-strong);"></button>
+              <button onclick="setBoardColor('#0A84FF')" class="w-5 h-5 rounded-full border" style="background:#0A84FF;border-color:var(--border-strong);"></button>
             </div>
-            <select id="boardStrokeWidth" onchange="boardStrokeWidth=Number(this.value)" class="input-field px-2 py-1 text-xs">
-              <option value="2">2px</option>
-              <option value="4" selected>4px</option>
-              <option value="7">7px</option>
-            </select>
+            <button onclick="undoBoardStroke()" class="btn-secondary px-2.5 py-1 text-xs">Undo</button>
             <button onclick="clearBoardDrawings()" class="btn-secondary px-2.5 py-1 text-xs" data-i18n="clearDrawBtn">Очистить</button>
             <div class="flex items-center gap-1">
               <button onclick="zoomBoard(-0.15)" class="btn-secondary px-2 py-1 text-xs">−</button>
@@ -671,29 +590,21 @@
 
         <div id="boardStage" class="board-stage" style="height:62vh;min-height:420px;">
           <div id="boardWorld" class="board-world">
-            <svg id="boardSvg" width="2400" height="1600" style="position:absolute;inset:0;pointer-events:none;">
-              <defs>
-                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
-                  <polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-                </marker>
-              </defs>
-              <g id="boardStrokesLayer"></g>
-              <g id="boardTempLayer"></g>
-            </svg>
-            <div id="boardCardsLayer" style="position:absolute;inset:0;"></div>
+            <canvas id="boardCanvas" width="2400" height="1600" style="position:absolute;inset:0;"></canvas>
+            <div id="boardCardsLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. AI WORKSPACE ==================== -->
+    <!-- ==================== 5. AI HUB ==================== -->
     <section id="tab-ai" class="tab-section hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 class="text-2xl font-bold tracking-tight">Anything AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
             <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
-            <span id="aiStatusText">ZAI • glm-4.5-flash</span>
+            <span id="aiStatusText">PUTER • gpt-4o-mini</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -768,24 +679,30 @@
         </div>
       </div>
 
-      <!-- AI Settings Card (Z.ai GLM Default) -->
+      <!-- AI Settings Card -->
       <div id="profileAiSettingsCard" class="surface p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="text-sm font-semibold">Настройки ИИ (Z.ai GLM / Gemini / Qwen)</div>
-            <div class="text-xs mt-0.5" style="color:var(--muted);">Бесплатные ключи синхронизируются с вашим аккаунтом Firebase</div>
+            <div class="text-sm font-semibold">Настройки ИИ (Puter / Z.ai GLM / GitHub / Kilo)</div>
+            <div class="text-xs mt-0.5" style="color:var(--muted);">Работает без ключа через Puter AI или с твоим ключом Z.ai в обход CORS</div>
           </div>
           <button onclick="testAiConnection()" class="btn-secondary px-3 py-1.5 text-xs shrink-0" data-i18n="testAiBtn">Проверить ИИ</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] mb-1" style="color:var(--muted);">Провайдер (0 ₽)</label>
+            <label class="block text-[11px] mb-1" style="color:var(--muted);">Провайдер</label>
             <select id="aiProviderSelect" onchange="onProviderChange()" class="input-field w-full px-3 py-2 text-xs">
-              <option value="zai">Z.ai (GLM — Бесплатные Flash модели)</option>
-              <option value="google">Google AI Studio (Gemini)</option>
-              <option value="openrouter">OpenRouter (Qwen, DeepSeek, GLM, Llama)</option>
-              <option value="groq">Groq (Быстрые открытые модели)</option>
+              <option value="puter">Puter AI (Без ключа / Бесплатно)</option>
+              <option value="zai">Z.ai (GLM — твой ключ, обход CORS через Puter.js)</option>
+              <option value="github">GitHub Models (через твой аккаунт GitHub)</option>
+              <option value="kilo">Kilo Gateway (Без ключа / Free)</option>
+              <option value="cerebras">Cerebras (Быстрые Qwen / Llama)</option>
+              <option value="mistral">Mistral AI (Free Experiment)</option>
+              <option value="cohere">Cohere (Trial Free)</option>
+              <option value="gemini">Google AI Studio (Gemini)</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="groq">Groq</option>
               <option value="custom">Свой API / Ollama</option>
             </select>
           </div>
@@ -800,20 +717,24 @@
           <input id="aiCustomModelInput" type="text" class="input-field px-3 py-2 text-xs font-mono" placeholder="qwen2.5-coder:7b" />
         </div>
 
-        <div>
-          <label class="block text-[11px] mb-1" style="color:var(--muted);">API Key (Z.ai / Google AI / OpenRouter / Groq)</label>
+        <div id="aiKeylessNote" class="surface-2 p-3 text-xs leading-relaxed" style="color:var(--ok);">
+          Работает прямо в браузере без API-ключа и без отдельной регистрации. Просто нажмите «Проверить ИИ».
+        </div>
+
+        <div id="aiKeyWrap">
+          <label id="aiKeyLabel" class="block text-[11px] mb-1" style="color:var(--muted);">API Key</label>
           <div class="flex gap-2">
             <input id="aiKeyInput" type="password" class="input-field flex-1 px-3 py-2 text-xs font-mono" placeholder="Вставьте API-ключ выбранного провайдера..." />
             <button onclick="toggleKeyVisibility()" id="toggleKeyBtn" class="btn-secondary px-3 py-2 text-xs shrink-0">Показать</button>
           </div>
         </div>
 
-        <div class="surface-2 p-3 text-xs leading-relaxed" style="color:var(--muted);">
-          1. Получите бесплатный ключ (0 ₽): <a href="https://z.ai/manage-apikey/apikey-list" target="_blank" class="underline" style="color:var(--text);">z.ai/manage-apikey/apikey-list</a> (GLM-4.5-Flash) или <a href="https://aistudio.google.com/" target="_blank" class="underline" style="color:var(--text);">aistudio.google.com</a> (Gemini).<br />
-          2. Вставьте ключ выше и нажмите «Сохранить» или сразу «Проверить ИИ» — ключ сохранится и синхронизируется автоматически.
-        </div>
+        <div id="aiProviderHint" class="surface-2 p-3 text-xs leading-relaxed" style="color:var(--muted);"></div>
 
-        <button onclick="saveAiSettings(false)" class="btn-primary px-4 py-2 text-xs" data-i18n="saveBtn">Сохранить</button>
+        <div class="flex items-center gap-2">
+          <button onclick="saveAiSettings(false)" class="btn-primary px-4 py-2 text-xs" data-i18n="saveBtn">Сохранить</button>
+          <span id="aiTestStatusText" class="text-xs truncate" style="color:var(--muted);"></span>
+        </div>
       </div>
 
       <!-- Appearance & Language -->
@@ -876,7 +797,7 @@
         <button onclick="closeFsPreview()" class="btn-primary px-3 py-1 text-xs">ESC</button>
       </div>
     </div>
-    <div id="fsPreviewBody" class="flex-1 overflow-auto flex justify-center p-3" style="background:#0A0A0B;"></div>
+    <div id="fsPreviewBody" class="flex-1 overflow-auto flex justify-center p-3" style="background:#0A0A0C;"></div>
   </div>
 
   <!-- Global Search Modal -->
@@ -897,22 +818,22 @@
         <h3 class="font-semibold text-base" data-i18n="newFileBtn">Новый файл</h3>
         <button onclick="closeNewFileModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
       </div>
-      <input id="newFileNameInput" type="text" onkeydown="if(event.key==='Enter')confirmCreateFile()" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="page.html, styles.css, notes.md..." />
+      <input id="newFileNameInput" type="text" onkeydown="if(event.key==='Enter')confirmCreateFile()" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="page.html, styles.css, app.js..." />
       <button onclick="confirmCreateFile()" class="btn-primary w-full py-2.5 text-xs" data-i18n="createBtn">Создать</button>
     </div>
   </div>
 
-  <!-- Firebase Compat SDK v10.14.1 -->
+  <!-- Firebase Compat SDK v10.14.1 (classic scripts, zero module) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <script>
-    // Safe tag closers — never put literal closing tags inside JS strings
+    // Safe tag closers to prevent HTML parser breakage
     const END_SCRIPT = '<' + '/script>';
     const END_STYLE = '<' + '/style>';
 
-    const STORAGE_KEY = 'anything_workspace_v7';
+    const STORAGE_KEY = 'anything_workspace_v8';
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAT9QA1GdgwYPgC3helfxLIjTCUqpswVKA",
       authDomain: "anything-959d1.firebaseapp.com",
@@ -924,25 +845,99 @@
     };
 
     const AI_PROVIDERS = {
+      puter: {
+        name: 'Puter AI',
+        keyless: true,
+        models: [
+          { id: 'gpt-4o-mini', label: 'GPT-4o Mini (Free)' },
+          { id: 'deepseek-chat', label: 'DeepSeek Chat (Free)' },
+          { id: 'deepseek-reasoner', label: 'DeepSeek Reasoner (Free)' },
+          { id: 'claude-3-5-sonnet', label: 'Claude 3.5 Sonnet (Free)' },
+          { id: 'meta-llama/llama-3.3-70b-instruct', label: 'Llama 3.3 70B (Free)' },
+          { id: 'qwen/qwen-2.5-coder-32b-instruct', label: 'Qwen 2.5 Coder 32B (Free)' }
+        ],
+        hint: 'Бесплатный ИИ через Puter.js. Не требует API-ключа и регистрации на сторонних сервисах.'
+      },
       zai: {
+        name: 'Z.ai (GLM)',
         endpoint: 'https://api.z.ai/api/paas/v4/chat/completions',
+        preferPuterFetch: true,
         models: [
           { id: 'glm-4.5-flash', label: 'GLM-4.5-Flash (Free)' },
           { id: 'glm-4-flash', label: 'GLM-4-Flash (Free)' },
           { id: 'glm-4.5-air', label: 'GLM-4.5-Air' },
           { id: 'glm-4.5', label: 'GLM-4.5' },
           { id: 'glm-4-plus', label: 'GLM-4-Plus' }
-        ]
+        ],
+        hint: 'Вставьте свой ключ Z.ai (формат ID.Secret). Запросы автоматически идут через Puter.js в обход CORS-блокировки Safari.'
       },
-      google: {
+      github: {
+        name: 'GitHub Models',
+        endpoint: 'https://models.inference.ai.azure.com/chat/completions',
+        preferPuterFetch: true,
+        models: [
+          { id: 'gpt-4o-mini', label: 'GPT-4o Mini' },
+          { id: 'gpt-4o', label: 'GPT-4o' },
+          { id: 'DeepSeek-R1', label: 'DeepSeek-R1' },
+          { id: 'Meta-Llama-3.3-70B-Instruct', label: 'Llama 3.3 70B' },
+          { id: 'Mistral-large-2411', label: 'Mistral Large' },
+          { id: 'Phi-4', label: 'Phi-4' }
+        ],
+        hint: 'Используйте обычный GitHub Personal Access Token (github_pat_... или ghp_...) с вашего аккаунта GitHub.'
+      },
+      kilo: {
+        name: 'Kilo Gateway',
+        endpoint: 'https://api.kilo.ai/api/gateway/chat/completions',
+        keyOptional: true,
+        preferPuterFetch: true,
+        models: [
+          { id: 'kilo-auto/free', label: 'Kilo Auto (Free)' },
+          { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', label: 'Nemotron 3 Ultra (Free)' },
+          { id: 'liquid/lfm-3-1.7b:free', label: 'Liquid LFM 3 (Free)' }
+        ],
+        hint: 'API-ключ необязателен для бесплатных моделей Kilo Gateway.'
+      },
+      cerebras: {
+        name: 'Cerebras',
+        endpoint: 'https://api.cerebras.ai/v1/chat/completions',
+        models: [
+          { id: 'llama-3.3-70b', label: 'Llama 3.3 70B' },
+          { id: 'qwen-3-32b', label: 'Qwen 3 32B' },
+          { id: 'llama3.1-8b', label: 'Llama 3.1 8B' }
+        ],
+        hint: 'Бесплатный ключ на cloud.cerebras.ai (до 1M токенов/день).'
+      },
+      mistral: {
+        name: 'Mistral AI',
+        endpoint: 'https://api.mistral.ai/v1/chat/completions',
+        models: [
+          { id: 'mistral-small-latest', label: 'Mistral Small' },
+          { id: 'codestral-latest', label: 'Codestral' },
+          { id: 'mistral-large-latest', label: 'Mistral Large' }
+        ],
+        hint: 'Бесплатный тариф Experiment на console.mistral.ai.'
+      },
+      cohere: {
+        name: 'Cohere',
+        endpoint: 'https://api.cohere.ai/compatibility/v1/chat/completions',
+        models: [
+          { id: 'command-r-plus', label: 'Command R+' },
+          { id: 'command-r', label: 'Command R' }
+        ],
+        hint: 'Бесплатный Trial API-ключ на dashboard.cohere.com.'
+      },
+      gemini: {
+        name: 'Google AI Studio',
         endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
         models: [
           { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
           { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash' },
           { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash-Lite' }
-        ]
+        ],
+        hint: 'Ключ AIza... с aistudio.google.com.'
       },
       openrouter: {
+        name: 'OpenRouter',
         endpoint: 'https://openrouter.ai/api/v1/chat/completions',
         models: [
           { id: 'openrouter/free', label: 'Auto Free Router' },
@@ -950,21 +945,27 @@
           { id: 'deepseek/deepseek-r1:free', label: 'DeepSeek R1 (Free)' },
           { id: 'z-ai/glm-4.5-air:free', label: 'GLM 4.5 Air (Free)' },
           { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B (Free)' }
-        ]
+        ],
+        hint: 'Ключ sk-or-v1-... с openrouter.ai/keys.'
       },
       groq: {
+        name: 'Groq',
         endpoint: 'https://api.groq.com/openai/v1/chat/completions',
         models: [
           { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B' },
           { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B' },
           { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B' }
-        ]
+        ],
+        hint: 'Ключ gsk_... с console.groq.com/keys.'
       },
       custom: {
+        name: 'Custom / Ollama',
         endpoint: 'http://localhost:11434/v1/chat/completions',
+        keyOptional: true,
         models: [
           { id: 'qwen2.5-coder:7b', label: 'Custom / Ollama' }
-        ]
+        ],
+        hint: 'Любой OpenAI-совместимый URL (например, локальный Ollama или ваш прокси).'
       }
     };
 
@@ -973,18 +974,15 @@
         navHome: 'Главная', navFiles: 'Файлы', navNotes: 'Заметки', navBoard: 'Доска', navAi: 'ИИ', navProfile: 'Профиль',
         homeSubtitle: 'Ваше рабочее пространство готово.', searchPlaceholder: 'Поиск по файлам, заметкам, задачам...',
         qaTasks: 'Задачи', qaCalendar: 'Календарь', newFileBtn: 'Новый файл', newNoteBtn: 'Новая заметка',
-        aiHeroTitle: 'Организуйте работу с ИИ',
-        aiHeroSub: 'Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter и Groq. Пишите код в изолированных чатах файлов с мгновенным обновлением.',
-        aiHeroBtn: 'Открыть ИИ', aiSetupKeyBtn: 'Настроить ключ', quickAccess: 'Быстрый доступ',
-        qaProjects: 'Проекты', qaPersonal: 'Личное', qaStudy: 'Учёба', qaFav: 'Избранное',
+        aiHeroTitle: 'Работайте с ИИ без ограничений',
+        aiHeroSub: 'Puter AI работает сразу без API-ключа. Также поддерживаются Z.ai (GLM через обход CORS), GitHub Models, Kilo Gateway, Cerebras, Mistral и Cohere.',
+        aiHeroBtn: 'Открыть ИИ', aiSetupKeyBtn: 'Настройки ИИ',
         recentFiles: 'Недавние файлы', seeAll: 'Все →',
         filesSub: 'HTML/CSS/JS с живым предпросмотром и изолированным ИИ-чатом', uploadBtn: 'Загрузить',
-        fAll: 'Все', fCode: 'Код', fDoc: 'Документы',
         backBtn: '← Назад', fsBtn: 'На весь экран', modePreview: 'Просмотр', modeCode: 'Код', modeAi: 'ИИ-чат',
         refreshBtn: 'Обновить просмотр', copyBtn: 'Копировать',
         fileAiSub: 'Изолированный чат файла — код обновляется автоматически', clearBtn: 'Очистить',
-        checklistTitle: 'Чек-лист', addCardBtn: '+ Карточка',
-        toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
+        addCardBtn: '+ Карточка', toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
         newChatBtn: 'Новый чат', projectChats: 'Чаты проектов / файлов', generalChats: 'Отдельные чаты',
         loginBtn: 'Войти', registerBtn: 'Регистрация', forgotPass: 'Забыли пароль?', syncNowBtn: 'Синхронизировать сейчас', logoutBtn: 'Выйти',
         darkTheme: 'Тёмная тема', themeSub: 'Монохромный стиль Apple / iOS', langTitle: 'Язык интерфейса',
@@ -992,20 +990,17 @@
       },
       en: {
         navHome: 'Home', navFiles: 'Files', navNotes: 'Notes', navBoard: 'Board', navAi: 'AI', navProfile: 'Profile',
-        homeSubtitle: 'Your workspace awaits.', searchPlaceholder: 'Search files, notes, tasks...',
+        homeSubtitle: 'Your workspace is ready.', searchPlaceholder: 'Search files, notes, tasks...',
         qaTasks: 'Tasks', qaCalendar: 'Calendar', newFileBtn: 'New file', newNoteBtn: 'New note',
-        aiHeroTitle: 'Organize your work with AI',
-        aiHeroSub: 'Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter & Groq. Edit file code in isolated chats with live preview.',
-        aiHeroBtn: 'Open AI', aiSetupKeyBtn: 'Setup API Key', quickAccess: 'Quick access',
-        qaProjects: 'Projects', qaPersonal: 'Personal', qaStudy: 'Study', qaFav: 'Favorites',
+        aiHeroTitle: 'Work with AI without limits',
+        aiHeroSub: 'Puter AI works immediately with no API key. Also supports Z.ai (GLM with CORS bypass), GitHub Models, Kilo Gateway, Cerebras, Mistral & Cohere.',
+        aiHeroBtn: 'Open AI', aiSetupKeyBtn: 'AI Settings',
         recentFiles: 'Recent files', seeAll: 'See all →',
         filesSub: 'HTML/CSS/JS live preview & isolated AI chat', uploadBtn: 'Upload',
-        fAll: 'All', fCode: 'Code', fDoc: 'Docs',
         backBtn: '← Back', fsBtn: 'Fullscreen', modePreview: 'Preview', modeCode: 'Code', modeAi: 'AI Chat',
         refreshBtn: 'Refresh preview', copyBtn: 'Copy',
         fileAiSub: 'Isolated file chat — code updates automatically', clearBtn: 'Clear',
-        checklistTitle: 'Checklist', addCardBtn: '+ Card',
-        toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
+        addCardBtn: '+ Card', toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
         newChatBtn: 'New chat', projectChats: 'Project / File Chats', generalChats: 'Standalone Chats',
         loginBtn: 'Sign In', registerBtn: 'Sign Up', forgotPass: 'Forgot password?', syncNowBtn: 'Sync now', logoutBtn: 'Sign Out',
         darkTheme: 'Dark Theme', themeSub: 'Apple / iOS monochrome style', langTitle: 'Language',
@@ -1023,19 +1018,19 @@
         '  <title>Anything Preview</title>',
         '  <style>',
         '    *{box-sizing:border-box;margin:0;padding:0}',
-        '    body{min-height:100vh;background:#0A0A0B;color:#F4F4F6;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}',
-        '    .card{max-width:520px;width:100%;background:#121214;border:1px solid #232327;border-radius:16px;padding:32px}',
+        '    body{min-height:100vh;background:#0A0A0C;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}',
+        '    .card{max-width:520px;width:100%;background:#141417;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:32px}',
         '    .tag{font-size:11px;letter-spacing:0.08em;color:#8E8E93;margin-bottom:12px}',
         '    h1{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}',
         '    p{font-size:14px;line-height:1.6;color:#8E8E93;margin-bottom:20px}',
-        '    button{background:#F4F4F6;color:#0A0A0B;border:none;padding:10px 20px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer}',
+        '    button{background:#FFFFFF;color:#0A0A0C;border:none;padding:10px 20px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer}',
         '  ' + END_STYLE,
         '</head>',
         '<body>',
         '  <div class="card">',
         '    <div class="tag">ANYTHING • LIVE PREVIEW</div>',
         '    <h1>Готово к работе</h1>',
-        '    <p>Перейдите на вкладку «ИИ-чат» и попросите GLM, Gemini или Qwen создать или изменить этот сайт — код сразу запишется в файл и обновится здесь.</p>',
+        '    <p>Перейдите на вкладку «ИИ-чат» и попросите ИИ создать или изменить этот сайт — код сразу запишется в файл и обновится здесь.</p>',
         '    <button onclick="this.textContent=\'Работает!\'">Проверить кнопку</button>',
         '  </div>',
         '</body>',
@@ -1047,21 +1042,20 @@
         lang: 'ru',
         files: [
           { id: 'f-1', name: 'index.html', ext: 'html', content: starterHtml, updatedAt: Date.now() },
-          { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0B; color: #F4F4F6; }\n.demo-btn { background: #F4F4F6; color: #0A0A0B; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', updatedAt: Date.now() - 10000 },
-          { id: 'f-3', name: 'notes.md', ext: 'md', content: '# Anything Workspace\n\n- Подключите ключ Z.ai (GLM) в Профиле\n- Создавайте и редактируйте HTML-страницы с ИИ', updatedAt: Date.now() - 20000 }
+          { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0C; color: #FFFFFF; }\n.demo-btn { background: #FFFFFF; color: #0A0A0C; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', updatedAt: Date.now() - 10000 }
         ],
         notes: [
-          { id: 'n-1', title: 'Идеи проекта', body: 'Список задач и заметок по сайту.', checklist: [{ text: 'Проверить ключ Z.ai (GLM-4.5-Flash)', done: false }], updatedAt: Date.now() }
+          { id: 'n-1', title: 'Идеи проекта', body: 'Puter AI работает сразу без ключа, а Z.ai теперь обходит CORS через Puter.js.', updatedAt: Date.now() }
         ],
         tasks: [
-          { id: 't-1', text: 'Настроить ключ Z.ai в Профиле', done: false }
+          { id: 't-1', text: 'Проверить Puter AI или Z.ai в Профиле', done: false }
         ],
         events: [
-          { id: 'e-1', title: 'Запуск Anything', date: new Date().toISOString().slice(0, 10) }
+          { id: 'e-1', title: 'Обновление Anything', date: new Date().toISOString().slice(0, 10) }
         ],
         board: {
           cards: [
-            { id: 'bc-1', x: 60, y: 60, title: 'Идея', text: 'Перетаскивайте карточки, рисуйте стрелки и масштабируйте доску.' }
+            { id: 'bc-1', x: 60, y: 60, title: 'Идея', text: 'Перетаскивайте карточки, рисуйте карандашом и стрелками.' }
           ],
           strokes: []
         },
@@ -1070,8 +1064,8 @@
           { id: 'gc-1', title: 'Общий чат', messages: [] }
         ],
         aiSettings: {
-          provider: 'zai',
-          model: 'glm-4.5-flash',
+          provider: 'puter',
+          model: 'gpt-4o-mini',
           apiKey: '',
           customUrl: 'http://localhost:11434/v1/chat/completions',
           customModel: 'qwen2.5-coder:7b'
@@ -1081,7 +1075,6 @@
 
     let state = getDefaultState();
     let currentTab = 'home';
-    let currentFileFilter = 'all';
     let currentFileId = null;
     let currentWsMode = 'preview';
     let currentVpWidth = '100%';
@@ -1090,8 +1083,7 @@
 
     // Board state
     let boardTool = 'select';
-    let boardColor = '#F4F4F6';
-    let boardStrokeWidth = 4;
+    let boardColor = '#FFFFFF';
     let boardZoom = 1;
     let boardPanX = 0;
     let boardPanY = 0;
@@ -1125,7 +1117,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(function() { el.classList.remove('show'); }, 2800);
+      el._t = setTimeout(function() { el.classList.remove('show'); }, 3200);
     }
 
     function scrollToEl(id) {
@@ -1150,8 +1142,8 @@
           }
           state.aiSettings = Object.assign(getDefaultState().aiSettings, state.aiSettings || {});
           if (!AI_PROVIDERS[state.aiSettings.provider]) {
-            state.aiSettings.provider = 'zai';
-            state.aiSettings.model = 'glm-4.5-flash';
+            state.aiSettings.provider = 'puter';
+            state.aiSettings.model = 'gpt-4o-mini';
           }
         }
       } catch (e) {
@@ -1234,12 +1226,9 @@
       setTimeout(function() { scrollToEl('profileAiSettingsCard'); }, 80);
     }
 
-    // ==================== HOME (RECENT, TASKS, CALENDAR) ====================
+    // ==================== HOME ====================
     function renderHome() {
       updateGreeting();
-      if ($('qaProjectsCount')) $('qaProjectsCount').textContent = state.files.length + (state.lang === 'ru' ? ' файлов' : ' files');
-      if ($('qaNotesCount')) $('qaNotesCount').textContent = state.notes.length + (state.lang === 'ru' ? ' заметок' : ' notes');
-
       const box = $('homeRecentFiles');
       if (box) {
         const recent = state.files.slice().sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 5);
@@ -1251,7 +1240,6 @@
             '</div><span style="color:var(--muted);">›</span></button>';
         }).join('') : '<div class="surface p-4 text-xs" style="color:var(--muted);">Нет файлов</div>';
       }
-
       renderHomeTasks();
       renderHomeCalendar();
     }
@@ -1372,11 +1360,6 @@
           results.push({ type: 'Task', title: t.text, action: function() { closeSearchModal(); switchTab('home'); scrollToEl('homeTasksBlock'); } });
         }
       });
-      state.events.forEach(function(ev) {
-        if (!q || ev.title.toLowerCase().includes(q)) {
-          results.push({ type: 'Event', title: ev.title + ' (' + ev.date + ')', action: function() { closeSearchModal(); switchTab('home'); scrollToEl('homeCalendarBlock'); } });
-        }
-      });
       if (!results.length) {
         box.innerHTML = '<div class="text-xs p-3 text-center" style="color:var(--muted);">Ничего не найдено</div>';
         return;
@@ -1391,29 +1374,11 @@
       });
     }
 
-    // ==================== FILES & PREVIEW ====================
-    function isCodeExt(ext) {
-      return ['html', 'htm', 'css', 'js', 'json', 'md', 'txt', 'svg'].includes((ext || '').toLowerCase());
-    }
-
-    function setFileFilter(filter) {
-      currentFileFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(function(b) {
-        const active = b.getAttribute('data-filter') === filter;
-        b.className = (active ? 'filter-pill btn-primary' : 'filter-pill btn-secondary') + ' px-3 py-1.5 text-xs shrink-0';
-      });
-      renderFilesList();
-    }
-
+    // ==================== FILES & LIVE IFRAME PREVIEW ====================
     function renderFilesList() {
       const q = ($('filesSearchInput').value || '').trim().toLowerCase();
       const grid = $('filesGrid');
-      const list = state.files.filter(function(f) {
-        if (currentFileFilter === 'code' && !['html', 'htm', 'css', 'js', 'json', 'svg'].includes((f.ext || '').toLowerCase())) return false;
-        if (currentFileFilter === 'doc' && ['html', 'htm', 'css', 'js', 'json', 'svg'].includes((f.ext || '').toLowerCase())) return false;
-        if (q && !f.name.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const list = state.files.filter(function(f) { return !q || f.name.toLowerCase().includes(q); });
       if (!list.length) {
         grid.innerHTML = '<div class="surface p-6 text-xs text-center col-span-full" style="color:var(--muted);">Файлы не найдены</div>';
         return;
@@ -1443,7 +1408,7 @@
         id: 'f-' + Date.now(),
         name: name,
         ext: ext,
-        content: ext === 'html' ? '<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>' + escHtml(name) + '</title><style>body{background:#0A0A0B;color:#F4F4F6;font-family:-apple-system,sans-serif;padding:32px;}' + END_STYLE + '</head>\n<body><h1>' + escHtml(name) + '</h1></body>\n</html>' : '',
+        content: ext === 'html' ? '<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>' + escHtml(name) + '</title><style>body{background:#0A0A0C;color:#FFFFFF;font-family:-apple-system,sans-serif;padding:32px;}' + END_STYLE + '</head>\n<body><h1>' + escHtml(name) + '</h1></body>\n</html>' : '',
         updatedAt: Date.now()
       };
       state.files.unshift(f);
@@ -1559,9 +1524,9 @@
         return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>' + raw + END_STYLE + '</head><body style="padding:32px;font-family:-apple-system,sans-serif;"><h2>CSS Preview: ' + escHtml(file.name) + '</h2><p style="margin:12px 0;">Live style preview</p><button class="demo-btn">Demo Button</button></body></html>';
       }
       if (ext === 'js') {
-        return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0B;color:#F4F4F6;font-family:monospace;padding:20px;font-size:13px;}.log{padding:6px 0;border-bottom:1px solid #232327;}' + END_STYLE + '</head><body><div id="out"></div><script>const o=document.getElementById("out");const lg=console.log;console.log=(...a)=>{const d=document.createElement("div");d.className="log";d.textContent="> "+a.join(" ");o.appendChild(d);lg(...a);};try{' + raw + '}catch(e){console.log("ERROR:",e.message);}' + END_SCRIPT + '</body></html>';
+        return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0C;color:#FFFFFF;font-family:monospace;padding:20px;font-size:13px;}.log{padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);}' + END_STYLE + '</head><body><div id="out"></div><script>const o=document.getElementById("out");const lg=console.log;console.log=(...a)=>{const d=document.createElement("div");d.className="log";d.textContent="> "+a.join(" ");o.appendChild(d);lg(...a);};try{' + raw + '}catch(e){console.log("ERROR:",e.message);}' + END_SCRIPT + '</body></html>';
       }
-      return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0B;color:#F4F4F6;font-family:monospace;padding:24px;white-space:pre-wrap;line-height:1.6;}' + END_STYLE + '</head><body>' + escHtml(raw) + '</body></html>';
+      return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0C;color:#FFFFFF;font-family:monospace;padding:24px;white-space:pre-wrap;line-height:1.6;}' + END_STYLE + '</head><body>' + escHtml(raw) + '</body></html>';
     }
 
     function updatePreview(showNotice) {
@@ -1601,9 +1566,36 @@
       $('fsPreviewBody').innerHTML = '';
     }
 
-    // ==================== REAL AI ENGINE (Z.AI GLM / GOOGLE / OPENROUTER / GROQ) ====================
+    // ==================== SMART FETCH & MULTI-PROVIDER AI ENGINE ====================
+    function hasPuterNetFetch() {
+      return typeof puter !== 'undefined' && puter && puter.net && typeof puter.net.fetch === 'function';
+    }
+
+    function hasPuterAiChat() {
+      return typeof puter !== 'undefined' && puter && puter.ai && typeof puter.ai.chat === 'function';
+    }
+
+    async function smartFetch(url, options, preferPuter) {
+      if (preferPuter && hasPuterNetFetch()) {
+        try {
+          return await puter.net.fetch(url, options);
+        } catch (puterErr) {
+          // Fallback to standard fetch if puter.net.fetch fails
+          return await fetch(url, options);
+        }
+      }
+      try {
+        return await fetch(url, options);
+      } catch (fetchErr) {
+        if (hasPuterNetFetch()) {
+          return await puter.net.fetch(url, options);
+        }
+        throw fetchErr;
+      }
+    }
+
     function syncModelSelectors() {
-      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
       const models = AI_PROVIDERS[prov].models;
       const curModel = prov === 'custom'
         ? (state.aiSettings.customModel || 'qwen2.5-coder:7b')
@@ -1616,7 +1608,7 @@
       if ($('aiModelSelect')) $('aiModelSelect').innerHTML = optsHtml;
       if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
       if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
-      if ($('aiStatusText')) $('aiStatusText').textContent = prov.toUpperCase() + ' • ' + curModel.split('/').pop();
+      if ($('aiStatusText')) $('aiStatusText').textContent = AI_PROVIDERS[prov].name + ' • ' + curModel.split('/').pop();
     }
 
     function onQuickModelChange(modelId) {
@@ -1639,51 +1631,65 @@
       }
     }
 
-    async function fetchWithTimeout(url, options, timeoutMs) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(function() { ctrl.abort(); }, timeoutMs || 28000);
-      try {
-        const res = await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
-        clearTimeout(timer);
-        return res;
-      } catch (e) {
-        clearTimeout(timer);
-        throw e;
+    function extractPuterText(resp) {
+      if (typeof resp === 'string') return resp;
+      if (resp && resp.message && typeof resp.message.content === 'string') return resp.message.content;
+      if (resp && resp.message && Array.isArray(resp.message.content)) {
+        return resp.message.content.map(function(c) { return c.text || ''; }).join('');
       }
+      if (resp && typeof resp.text === 'string') return resp.text;
+      return String(resp || '');
     }
 
     async function callRealAI(messages) {
       const cfg = state.aiSettings || {};
-      const prov = AI_PROVIDERS[cfg.provider] ? cfg.provider : 'zai';
-      const apiKey = (cfg.apiKey || '').trim();
+      const provKey = AI_PROVIDERS[cfg.provider] ? cfg.provider : 'puter';
+      const prov = AI_PROVIDERS[provKey];
+      const model = provKey === 'custom'
+        ? (cfg.customModel || 'qwen2.5-coder:7b')
+        : (cfg.model || prov.models[0].id);
 
-      if (!apiKey && prov !== 'custom') {
+      // 1. Keyless Puter AI
+      if (provKey === 'puter') {
+        if (!hasPuterAiChat()) {
+          return { ok: false, error: 'Puter.js ещё загружается или нет интернета. Подождите 2 секунды и попробуйте снова.' };
+        }
+        try {
+          const resp = await puter.ai.chat(messages, { model: model });
+          const text = extractPuterText(resp);
+          if (text) return { ok: true, text: text };
+          return { ok: false, error: 'Пустой ответ от Puter AI (' + model + ')' };
+        } catch (err) {
+          return { ok: false, error: 'Ошибка Puter AI: ' + (err && err.message ? err.message : String(err)) };
+        }
+      }
+
+      // 2. OpenAI-compatible HTTP providers (Z.ai, GitHub Models, Kilo, Cerebras, Mistral, Cohere, Gemini, OpenRouter, Groq, Custom)
+      const apiKey = (cfg.apiKey || '').trim();
+      if (!apiKey && !prov.keyOptional) {
         return {
           ok: false,
-          error: 'Не указан API-ключ для ' + prov.toUpperCase() + '. Откройте Профиль → Настройки ИИ и вставьте бесплатный ключ.'
+          error: 'Не указан API-ключ для ' + prov.name + '. Откройте Профиль → Настройки ИИ и вставьте ключ (или выберите Puter AI без ключа).'
         };
       }
 
-      const endpoint = prov === 'custom'
+      const endpoint = provKey === 'custom'
         ? (cfg.customUrl || 'http://localhost:11434/v1/chat/completions')
-        : AI_PROVIDERS[prov].endpoint;
-      const model = prov === 'custom'
-        ? (cfg.customModel || 'qwen2.5-coder:7b')
-        : (cfg.model || AI_PROVIDERS[prov].models[0].id);
+        : prov.endpoint;
 
       const headers = { 'Content-Type': 'application/json' };
       if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
-      if (prov === 'openrouter') {
+      if (provKey === 'openrouter') {
         headers['HTTP-Referer'] = window.location.origin || 'https://oxystudio.github.io';
         headers['X-Title'] = 'Anything Workspace';
       }
 
       try {
-        const res = await fetchWithTimeout(endpoint, {
+        const res = await smartFetch(endpoint, {
           method: 'POST',
           headers: headers,
           body: JSON.stringify({ model: model, messages: messages })
-        }, 30000);
+        }, Boolean(prov.preferPuterFetch));
 
         if (!res.ok) {
           let errDetail = 'HTTP ' + res.status;
@@ -1692,7 +1698,7 @@
             if (errJson && errJson.error && errJson.error.message) errDetail += ' — ' + errJson.error.message;
             else if (errJson && errJson.msg) errDetail += ' — ' + errJson.msg;
           } catch (e) {}
-          return { ok: false, error: 'Ошибка API (' + prov.toUpperCase() + '): ' + errDetail };
+          return { ok: false, error: 'Ошибка API (' + prov.name + '): ' + errDetail };
         }
 
         const data = await res.json();
@@ -1700,7 +1706,7 @@
         if (content) return { ok: true, text: content };
         return { ok: false, error: 'Пустой ответ от модели ' + model };
       } catch (err) {
-        return { ok: false, error: 'Сетевая ошибка (' + prov.toUpperCase() + '): ' + (err.message || 'Нет соединения / CORS') };
+        return { ok: false, error: 'Сетевая ошибка (' + prov.name + '): ' + (err && err.message ? err.message : 'Нет соединения / CORS') };
       }
     }
 
@@ -1829,7 +1835,7 @@
       persist();
     }
 
-    // ==================== AI TAB WITH CHAT SWITCHER ====================
+    // ==================== AI HUB ====================
     function renderAiTab() {
       syncModelSelectors();
       const fileList = $('aiFileChatsList');
@@ -1891,7 +1897,7 @@
         $('activeAiChatSub').textContent = 'Anything AI';
         box.innerHTML = c.messages.length
           ? c.messages.map(function(m, idx) { return renderAiBubbleHtml(m, c.id, idx); }).join('')
-          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос Z.ai GLM, Gemini или Qwen</div>';
+          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос ИИ</div>';
       }
       box.scrollTop = box.scrollHeight;
     }
@@ -1943,7 +1949,7 @@
       const q = ($('notesSearchInput') ? $('notesSearchInput').value : '').trim().toLowerCase();
       const list = $('notesList');
       if (!state.notes.length) {
-        state.notes.push({ id: 'n-' + Date.now(), title: 'Новая заметка', body: '', checklist: [], updatedAt: Date.now() });
+        state.notes.push({ id: 'n-' + Date.now(), title: 'Новая заметка', body: '', updatedAt: Date.now() });
       }
       if (!state.notes.find(function(n) { return n.id === activeNoteId; })) activeNoteId = state.notes[0].id;
 
@@ -1958,13 +1964,12 @@
       if (active) {
         $('noteTitleInput').value = active.title || '';
         $('noteBodyInput').value = active.body || '';
-        renderNoteChecklist(active);
       }
     }
 
     function selectNote(id) { activeNoteId = id; renderNotes(); }
     function createNote() {
-      const n = { id: 'n-' + Date.now(), title: '', body: '', checklist: [], updatedAt: Date.now() };
+      const n = { id: 'n-' + Date.now(), title: '', body: '', updatedAt: Date.now() };
       state.notes.unshift(n);
       activeNoteId = n.id;
       persist();
@@ -1984,38 +1989,8 @@
       persist();
       renderNotes();
     }
-    function renderNoteChecklist(note) {
-      const box = $('noteChecklist');
-      const items = note.checklist || [];
-      box.innerHTML = items.map(function(it, idx) {
-        return '<div class="flex items-center gap-2">' +
-          '<input type="checkbox" ' + (it.done ? 'checked' : '') + ' onchange="toggleNoteCheck(' + idx + ')" />' +
-          '<input type="text" value="' + escHtml(it.text) + '" oninput="editNoteCheck(' + idx + ', this.value)" class="bg-transparent text-xs outline-none flex-1 ' + (it.done ? 'line-through opacity-50' : '') + '" />' +
-          '<button onclick="delNoteCheck(' + idx + ')" class="text-xs px-1" style="color:var(--muted);">✕</button></div>';
-      }).join('');
-    }
-    function addNoteChecklistItem() {
-      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
-      if (!n) return;
-      if (!n.checklist) n.checklist = [];
-      n.checklist.push({ text: 'Новый пункт', done: false });
-      renderNoteChecklist(n);
-      persist();
-    }
-    function toggleNoteCheck(idx) {
-      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
-      if (n && n.checklist[idx]) { n.checklist[idx].done = !n.checklist[idx].done; renderNoteChecklist(n); persist(); }
-    }
-    function editNoteCheck(idx, val) {
-      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
-      if (n && n.checklist[idx]) { n.checklist[idx].text = val; persist(); }
-    }
-    function delNoteCheck(idx) {
-      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
-      if (n) { n.checklist.splice(idx, 1); renderNoteChecklist(n); persist(); }
-    }
 
-    // ==================== INTERACTIVE BOARD ====================
+    // ==================== INTERACTIVE HTML5 CANVAS BOARD ====================
     function setBoardTool(tool) {
       boardTool = tool;
       document.querySelectorAll('.board-tool-btn').forEach(function(b) {
@@ -2029,7 +2004,7 @@
       $('boardZoomLabel').textContent = Math.round(boardZoom * 100) + '%';
     }
     function zoomBoard(delta) {
-      boardZoom = Math.min(2.5, Math.max(0.3, +(boardZoom + delta).toFixed(2)));
+      boardZoom = Math.min(2.5, Math.max(0.35, +(boardZoom + delta).toFixed(2)));
       applyBoardTransform();
     }
     function resetBoardZoom() { boardZoom = 1; boardPanX = 0; boardPanY = 0; applyBoardTransform(); }
@@ -2049,6 +2024,56 @@
       }
     }
 
+    function drawArrowOnCtx(ctx, fromX, fromY, toX, toY, color, width) {
+      const headLen = 14;
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function redrawBoardCanvas(tempStroke) {
+      const canvas = $('boardCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const all = (state.board.strokes || []).slice();
+      if (tempStroke) all.push(tempStroke);
+
+      all.forEach(function(st) {
+        if (!st.points || st.points.length < 2) return;
+        if (st.type === 'arrow') {
+          const p1 = st.points[0];
+          const p2 = st.points[st.points.length - 1];
+          drawArrowOnCtx(ctx, p1.x, p1.y, p2.x, p2.y, st.color || '#FFFFFF', st.width || 3);
+        } else {
+          ctx.strokeStyle = st.color || '#FFFFFF';
+          ctx.lineWidth = st.width || 3;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let i = 1; i < st.points.length; i++) {
+            ctx.lineTo(st.points[i].x, st.points[i].y);
+          }
+          ctx.stroke();
+        }
+      });
+    }
+
     function renderBoard() {
       applyBoardTransform();
       const cardsLayer = $('boardCardsLayer');
@@ -2058,6 +2083,7 @@
         el.className = 'board-card';
         el.style.left = card.x + 'px';
         el.style.top = card.y + 'px';
+        el.style.pointerEvents = 'auto';
         el.innerHTML = '<div class="flex items-center justify-between mb-1.5">' +
           '<input type="text" value="' + escHtml(card.title) + '" oninput="updateBoardCard(\'' + card.id + '\',\'title\',this.value)" class="bg-transparent text-xs font-semibold outline-none w-full" />' +
           '<button onclick="deleteBoardCard(\'' + card.id + '\')" class="text-xs ml-1" style="color:var(--muted);">✕</button></div>' +
@@ -2072,19 +2098,7 @@
         });
         cardsLayer.appendChild(el);
       });
-      renderBoardStrokes();
-    }
-
-    function renderBoardStrokes() {
-      const layer = $('boardStrokesLayer');
-      layer.innerHTML = (state.board.strokes || []).map(function(st) {
-        if (st.type === 'arrow' && st.points.length >= 2) {
-          const p1 = st.points[0], p2 = st.points[st.points.length - 1];
-          return '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + st.color + '" stroke-width="' + st.width + '" stroke-linecap="round" marker-end="url(#arrowhead)" />';
-        }
-        const d = st.points.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y; }).join(' ');
-        return '<path d="' + d + '" fill="none" stroke="' + st.color + '" stroke-width="' + st.width + '" stroke-linecap="round" stroke-linejoin="round" />';
-      }).join('');
+      redrawBoardCanvas(null);
     }
 
     function getBoardPoint(ev) {
@@ -2128,14 +2142,7 @@
         const pt = getBoardPoint(ev);
         if (boardTool === 'eraser') { eraseStrokeAt(pt); return; }
         currentDrawPoints.push(pt);
-        const temp = $('boardTempLayer');
-        if (boardTool === 'arrow') {
-          const p1 = currentDrawPoints[0];
-          temp.innerHTML = '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + pt.x + '" y2="' + pt.y + '" stroke="' + boardColor + '" stroke-width="' + boardStrokeWidth + '" stroke-linecap="round" marker-end="url(#arrowhead)" />';
-        } else {
-          const d = currentDrawPoints.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y; }).join(' ');
-          temp.innerHTML = '<path d="' + d + '" fill="none" stroke="' + boardColor + '" stroke-width="' + boardStrokeWidth + '" stroke-linecap="round" stroke-linejoin="round" />';
-        }
+        redrawBoardCanvas({ type: boardTool, color: boardColor, width: 3, points: currentDrawPoints });
       });
 
       window.addEventListener('pointerup', function() {
@@ -2143,12 +2150,11 @@
         if (isDrawing) {
           isDrawing = false;
           if ((boardTool === 'pen' || boardTool === 'arrow') && currentDrawPoints.length >= 2) {
-            state.board.strokes.push({ type: boardTool, color: boardColor, width: boardStrokeWidth, points: currentDrawPoints });
+            state.board.strokes.push({ type: boardTool, color: boardColor, width: 3, points: currentDrawPoints });
             persist();
           }
-          $('boardTempLayer').innerHTML = '';
           currentDrawPoints = [];
-          renderBoardStrokes();
+          redrawBoardCanvas(null);
         }
       });
     }
@@ -2158,10 +2164,18 @@
       state.board.strokes = state.board.strokes.filter(function(st) {
         return !st.points.some(function(p) { return Math.hypot(p.x - pt.x, p.y - pt.y) < 18; });
       });
-      if (state.board.strokes.length !== before) { renderBoardStrokes(); persist(); }
+      if (state.board.strokes.length !== before) { redrawBoardCanvas(null); persist(); }
     }
 
-    function addBoardTextCard() {
+    function undoBoardStroke() {
+      if (state.board.strokes && state.board.strokes.length) {
+        state.board.strokes.pop();
+        redrawBoardCanvas(null);
+        persist();
+      }
+    }
+
+    function addBoardCard() {
       state.board.cards.push({ id: 'bc-' + Date.now(), x: 80 + Math.random() * 140, y: 80 + Math.random() * 120, title: 'Новая карточка', text: '' });
       renderBoard();
       persist();
@@ -2177,26 +2191,38 @@
     }
     function clearBoardDrawings() {
       state.board.strokes = [];
-      renderBoardStrokes();
+      redrawBoardCanvas(null);
       persist();
     }
 
     // ==================== PROFILE, AI SETTINGS & FIREBASE SYNC ====================
+    function updateAiSettingsVisibility() {
+      const provKey = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
+      const prov = AI_PROVIDERS[provKey];
+      $('aiCustomFields').classList.toggle('hidden', provKey !== 'custom');
+      $('aiKeylessNote').classList.toggle('hidden', !prov.keyless);
+      $('aiKeyWrap').classList.toggle('hidden', Boolean(prov.keyless));
+      if ($('aiKeyLabel')) {
+        $('aiKeyLabel').textContent = prov.keyOptional ? 'API Key (необязательно)' : 'API Key (' + prov.name + ')';
+      }
+      if ($('aiProviderHint')) $('aiProviderHint').textContent = prov.hint || '';
+    }
+
     function onProviderChange() {
       const prov = $('aiProviderSelect').value;
-      state.aiSettings.provider = AI_PROVIDERS[prov] ? prov : 'zai';
+      state.aiSettings.provider = AI_PROVIDERS[prov] ? prov : 'puter';
       state.aiSettings.model = AI_PROVIDERS[state.aiSettings.provider].models[0].id;
-      $('aiCustomFields').classList.toggle('hidden', state.aiSettings.provider !== 'custom');
+      updateAiSettingsVisibility();
       syncModelSelectors();
     }
 
     function renderProfile() {
-      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
       $('aiProviderSelect').value = prov;
-      $('aiCustomFields').classList.toggle('hidden', prov !== 'custom');
       $('aiCustomUrlInput').value = state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions';
       $('aiCustomModelInput').value = state.aiSettings.customModel || 'qwen2.5-coder:7b';
       $('aiKeyInput').value = state.aiSettings.apiKey || '';
+      updateAiSettingsVisibility();
       syncModelSelectors();
 
       if (currentUser) {
@@ -2224,7 +2250,7 @@
       const urlEl = $('aiCustomUrlInput');
       const cModelEl = $('aiCustomModelInput');
 
-      const prov = (provEl && AI_PROVIDERS[provEl.value]) ? provEl.value : (state.aiSettings.provider || 'zai');
+      const prov = (provEl && AI_PROVIDERS[provEl.value]) ? provEl.value : (state.aiSettings.provider || 'puter');
       state.aiSettings = {
         provider: prov,
         model: (modelEl && modelEl.value) ? modelEl.value : AI_PROVIDERS[prov].models[0].id,
@@ -2239,10 +2265,27 @@
 
     async function testAiConnection() {
       saveAiSettings(true);
-      toast('Проверка ' + state.aiSettings.provider.toUpperCase() + '...');
-      const res = await callRealAI([{ role: 'user', content: 'Reply with OK and your model name in 4 words.' }]);
-      if (res.ok) toast('Работает: ' + res.text.slice(0, 52));
-      else toast(res.error.slice(0, 96));
+      const provName = AI_PROVIDERS[state.aiSettings.provider].name;
+      if ($('aiTestStatusText')) {
+        $('aiTestStatusText').style.color = 'var(--muted)';
+        $('aiTestStatusText').textContent = 'Проверка ' + provName + '...';
+      }
+      toast('Проверка ' + provName + '...');
+      const res = await callRealAI([{ role: 'user', content: 'Reply with OK' }]);
+      if (res.ok) {
+        const msg = 'Работает (' + provName + '): ' + res.text.slice(0, 48);
+        if ($('aiTestStatusText')) {
+          $('aiTestStatusText').style.color = 'var(--ok)';
+          $('aiTestStatusText').textContent = msg;
+        }
+        toast(msg);
+      } else {
+        if ($('aiTestStatusText')) {
+          $('aiTestStatusText').style.color = 'var(--danger)';
+          $('aiTestStatusText').textContent = res.error;
+        }
+        toast(res.error.slice(0, 100));
+      }
     }
 
     function setSyncUI(label, color) {
