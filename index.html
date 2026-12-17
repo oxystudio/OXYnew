@@ -406,8 +406,8 @@
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-lg">
             <div class="text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color:var(--muted);">OPEN-SOURCE AI</div>
-            <h2 class="text-lg md:text-xl font-semibold tracking-tight">Anything AI — Qwen / DeepSeek / GLM</h2>
-            <p class="text-sm mt-1.5" style="color:var(--muted);" data-i18n="aiHeroSub">Реальные открытые модели через бесплатные API OpenRouter и Groq. Правьте код файлов с мгновенным обновлением.</p>
+            <h2 class="text-lg md:text-xl font-semibold tracking-tight">Anything AI — Z.ai (GLM) / Gemini / Qwen</h2>
+            <p class="text-sm mt-1.5" style="color:var(--muted);" data-i18n="aiHeroSub">Реальные открытые модели через бесплатные API Z.ai (GLM), Google AI, OpenRouter и Groq. Правьте код файлов с мгновенным обновлением.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
               <button onclick="switchTab('ai')" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <span data-i18n="aiHeroBtn">Открыть ИИ</span>
@@ -769,7 +769,7 @@
       <div id="profileAiSettingsCard" class="surface p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="text-sm font-semibold">Настройки ИИ (Qwen / DeepSeek / GLM)</div>
+            <div class="text-sm font-semibold">Настройки ИИ (Z.ai GLM / Gemini / Qwen)</div>
             <div class="text-xs mt-0.5" style="color:var(--muted);">Бесплатные ключи синхронизируются с вашим аккаунтом Firebase</div>
           </div>
           <button onclick="testAiConnection()" class="btn-secondary px-3 py-1.5 text-xs shrink-0" data-i18n="testAiBtn">Проверить ИИ</button>
@@ -779,9 +779,11 @@
           <div>
             <label class="block text-[11px] mb-1" style="color:var(--muted);">Провайдер (0 ₽)</label>
             <select id="aiProviderSelect" onchange="onProviderChange()" class="input-field w-full px-3 py-2 text-xs">
-              <option value="openrouter">OpenRouter (Qwen, DeepSeek, GLM, Llama)</option>
-              <option value="groq">Groq (Qwen QwQ 32B, Llama 3.3)</option>
-              <option value="ollama">Custom / Ollama (Локальный сервер)</option>
+              <option value="zai">Z.ai (GLM — Бесплатные Flash модели)</option>
+              <option value="google">Google AI Studio (Gemini — Free)</option>
+              <option value="openrouter">OpenRouter (Qwen, DeepSeek, GLM)</option>
+              <option value="groq">Groq (Fast Open Models)</option>
+              <option value="custom">Свой OpenAI-совместимый API / Ollama</option>
             </select>
           </div>
           <div>
@@ -796,13 +798,13 @@
         </div>
 
         <div>
-          <label class="block text-[11px] mb-1" style="color:var(--muted);">API Key (OpenRouter / Groq)</label>
-          <input id="aiKeyInput" type="password" class="input-field w-full px-3 py-2 text-xs font-mono" placeholder="sk-or-v1-... или gsk_..." />
+          <label class="block text-[11px] mb-1" style="color:var(--muted);">API Key (Z.ai / Google AI / OpenRouter / Groq)</label>
+          <input id="aiKeyInput" type="password" class="input-field w-full px-3 py-2 text-xs font-mono" placeholder="Вставьте API-ключ выбранного провайдера..." />
         </div>
 
         <div class="card p-3 text-xs leading-relaxed" style="color:var(--muted);">
-          1. Получите бесплатный ключ (0 ₽): <a href="https://openrouter.ai/keys" target="_blank" class="underline" style="color:var(--text);">openrouter.ai/keys</a> или <a href="https://console.groq.com/keys" target="_blank" class="underline" style="color:var(--text);">console.groq.com/keys</a>.<br />
-          2. Вставьте ключ выше и нажмите «Сохранить» — он автоматически синхронизируется между всеми вашими устройствами.
+          1. Получите бесплатный ключ (0 ₽): <a href="https://z.ai/manage-apikey/apikey-list" target="_blank" class="underline" style="color:var(--text);">z.ai/manage-apikey/apikey-list</a> (GLM-4.5-Flash) или <a href="https://aistudio.google.com/" target="_blank" class="underline" style="color:var(--text);">aistudio.google.com</a> (Gemini).<br />
+          2. Вставьте ключ выше и нажмите «Сохранить» или сразу «Проверить ИИ» — настройки автоматически синхронизируются между устройствами.
         </div>
 
         <button onclick="saveAiSettings()" class="btn-primary px-4 py-2 text-xs" data-i18n="saveBtn">Сохранить</button>
@@ -941,24 +943,40 @@
     };
 
     const AI_PROVIDERS = {
+      zai: {
+        endpoint: 'https://api.z.ai/api/paas/v4/chat/completions',
+        models: [
+          { id: 'glm-4.5-flash', label: 'GLM-4.5-Flash (Free)' },
+          { id: 'glm-4-flash', label: 'GLM-4-Flash (Free)' },
+          { id: 'glm-4.5-air', label: 'GLM-4.5-Air' },
+          { id: 'glm-4.5', label: 'GLM-4.5' },
+          { id: 'glm-4-plus', label: 'GLM-4-Plus' }
+        ]
+      },
+      google: {
+        endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+        models: [
+          { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Free)' },
+          { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash (Free)' }
+        ]
+      },
       openrouter: {
         endpoint: 'https://openrouter.ai/api/v1/chat/completions',
         models: [
+          { id: 'openrouter/free', label: 'Auto Free Router' },
           { id: 'qwen/qwen3-coder:free', label: 'Qwen 3 Coder (Free)' },
           { id: 'deepseek/deepseek-r1:free', label: 'DeepSeek R1 (Free)' },
-          { id: 'deepseek/deepseek-chat-v3-0324:free', label: 'DeepSeek V3 (Free)' },
-          { id: 'z-ai/glm-4.5-air:free', label: 'GLM 4.5 Air (Free)' },
-          { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B (Free)' }
+          { id: 'z-ai/glm-4.5-air:free', label: 'GLM 4.5 Air (Free)' }
         ]
       },
       groq: {
         endpoint: 'https://api.groq.com/openai/v1/chat/completions',
         models: [
-          { id: 'qwen-qwq-32b', label: 'Qwen QwQ 32B (Free)' },
-          { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Free)' }
+          { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B (Free)' },
+          { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B (Free)' }
         ]
       },
-      ollama: {
+      custom: {
         endpoint: 'http://localhost:11434/v1/chat/completions',
         models: [
           { id: 'qwen2.5-coder:7b', label: 'Custom / Ollama' }
@@ -1062,8 +1080,8 @@
           { id: 'gc-1', title: 'Общий чат', messages: [] }
         ],
         aiSettings: {
-          provider: 'openrouter',
-          model: 'qwen/qwen3-coder:free',
+          provider: 'zai',
+          model: 'glm-4.5-flash',
           apiKey: '',
           customUrl: 'http://localhost:11434/v1/chat/completions',
           customModel: 'qwen2.5-coder:7b'
@@ -1141,6 +1159,11 @@
             state.generalChats = [{ id: 'gc-1', title: 'Общий чат', messages: [] }];
           }
           state.aiSettings = Object.assign(getDefaultState().aiSettings, state.aiSettings || {});
+          if (state.aiSettings.provider === 'ollama') state.aiSettings.provider = 'custom';
+          if (!AI_PROVIDERS[state.aiSettings.provider]) {
+            state.aiSettings.provider = 'zai';
+            state.aiSettings.model = 'glm-4.5-flash';
+          }
         }
       } catch (e) {
         state = getDefaultState();
@@ -1646,6 +1669,19 @@
       if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
       if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
 
+    // ==================== REAL OPEN-SOURCE AI (Z.AI GLM / GOOGLE / OPENROUTER / GROQ) ====================
+    function syncModelSelectors() {
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      const models = AI_PROVIDERS[prov].models;
+      const curModel = prov === 'custom'
+        ? (state.aiSettings.customModel || 'qwen2.5-coder:7b')
+        : (models.some(m => m.id === state.aiSettings.model) ? state.aiSettings.model : models[0].id);
+
+      const optsHtml = models.map(m => '<option value="' + escHtml(m.id) + '" ' + (m.id === curModel ? 'selected' : '') + '>' + escHtml(m.label) + '</option>').join('');
+      if ($('aiModelSelect')) $('aiModelSelect').innerHTML = optsHtml;
+      if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
+      if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
+
       const statusLabel = prov.toUpperCase() + ' • ' + curModel.split('/').pop();
       if ($('aiStatusText')) $('aiStatusText').textContent = statusLabel;
     }
@@ -1672,68 +1708,55 @@
 
     async function callRealAI(messages) {
       const cfg = state.aiSettings || {};
-      const prov = cfg.provider || 'openrouter';
+      const prov = AI_PROVIDERS[cfg.provider] ? cfg.provider : 'zai';
       const apiKey = (cfg.apiKey || '').trim();
 
-      // 1. Direct call to OpenRouter / Groq (if API key provided) or Ollama
-      if (apiKey || prov === 'ollama') {
-        const endpoint = prov === 'ollama'
-          ? (cfg.customUrl || 'http://localhost:11434/v1/chat/completions')
-          : (AI_PROVIDERS[prov] ? AI_PROVIDERS[prov].endpoint : AI_PROVIDERS.openrouter.endpoint);
-        const model = prov === 'ollama' ? (cfg.customModel || 'qwen2.5-coder:7b') : (cfg.model || 'qwen/qwen3-coder:free');
-
-        const headers = { 'Content-Type': 'application/json' };
-        if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
-        if (prov === 'openrouter') {
-          headers['HTTP-Referer'] = window.location.origin || 'https://anything.github.io';
-          headers['X-Title'] = 'Anything Workspace';
-        }
-
-        try {
-          const res = await fetchWithTimeout(endpoint, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ model, messages })
-          }, 30000);
-
-          if (!res.ok) {
-            let errDetail = 'HTTP ' + res.status;
-            try {
-              const errJson = await res.json();
-              if (errJson && errJson.error && errJson.error.message) errDetail += ' — ' + errJson.error.message;
-            } catch (e) {}
-            return { ok: false, error: 'Ошибка API (' + prov + '): ' + errDetail };
-          }
-
-          const data = await res.json();
-          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-          if (content) return { ok: true, text: content };
-          return { ok: false, error: 'Пустой ответ от модели ' + model };
-        } catch (err) {
-          return { ok: false, error: 'Сетевая ошибка (' + prov + '): ' + (err.message || 'Нет соединения / CORS / QuickLook') };
-        }
+      if (!apiKey && prov !== 'custom') {
+        const msg = state.lang === 'ru'
+          ? 'Не указан API-ключ для ' + prov.toUpperCase() + '. Откройте Профиль → Настройки ИИ и вставьте бесплатный ключ (Z.ai GLM или Google AI).'
+          : 'API key is missing for ' + prov.toUpperCase() + '. Open Profile → AI Settings and add your free key.';
+        return { ok: false, error: msg };
       }
 
-      // 2. No API key entered yet — attempt ONE real free no-key open endpoint (Pollinations OpenAI-compatible)
+      const endpoint = prov === 'custom'
+        ? (cfg.customUrl || 'http://localhost:11434/v1/chat/completions')
+        : AI_PROVIDERS[prov].endpoint;
+      const model = prov === 'custom'
+        ? (cfg.customModel || 'qwen2.5-coder:7b')
+        : (cfg.model || AI_PROVIDERS[prov].models[0].id);
+
+      const headers = { 'Content-Type': 'application/json' };
+      if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
+      if (prov === 'openrouter') {
+        headers['HTTP-Referer'] = window.location.origin || 'https://anything.github.io';
+        headers['X-Title'] = 'Anything Workspace';
+      }
+
       try {
-        const res = await fetchWithTimeout('https://text.pollinations.ai/openai', {
+        const res = await fetchWithTimeout(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'qwen-coder', messages })
-        }, 20000);
+          headers,
+          body: JSON.stringify({ model, messages })
+        }, 30000);
 
         if (!res.ok) {
-          return { ok: false, error: 'Бесплатный шлюз без ключа вернул HTTP ' + res.status + '. Подключите бесплатный ключ OpenRouter или Groq (0 ₽).' };
+          let errDetail = 'HTTP ' + res.status;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) errDetail += ' — ' + errJson.error.message;
+            else if (errJson && errJson.msg) errDetail += ' — ' + errJson.msg;
+          } catch (e) {}
+          return { ok: false, error: 'Ошибка API (' + prov.toUpperCase() + '): ' + errDetail };
         }
 
         const data = await res.json();
         const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
         if (content) return { ok: true, text: content };
-        return { ok: false, error: 'Пустой ответ от бесплатного шлюза. Подключите бесплатный ключ OpenRouter или Groq.' };
+        return { ok: false, error: 'Пустой ответ от модели ' + model };
       } catch (err) {
         const hint = isLocalQuickLook()
-          ? 'Вы открыли файл локально в iOS QuickLook (он блокирует интернет). Откройте через Safari на GitHub Pages.'
-          : 'Сетевой запрос заблокирован (' + (err.message || 'Network/CORS') + '). Подключите бесплатный ключ OpenRouter или Groq (0 ₽).';
+          ? 'Файл открыт локально в iOS QuickLook (он блокирует интернет). Откройте через Safari на GitHub Pages.'
+          : 'Сетевая ошибка (' + prov.toUpperCase() + '): ' + (err.message || 'Нет соединения / CORS');
         return { ok: false, error: hint };
       }
     }
@@ -2226,35 +2249,46 @@
     function onProviderChange() {
       const prov = $('aiProviderSelect').value;
       state.aiSettings.provider = prov;
-      const models = (AI_PROVIDERS[prov] || AI_PROVIDERS.openrouter).models;
+      const models = (AI_PROVIDERS[prov] || AI_PROVIDERS.zai).models;
       state.aiSettings.model = models[0].id;
-      $('aiCustomFields').classList.toggle('hidden', prov !== 'ollama');
+      $('aiCustomFields').classList.toggle('hidden', prov !== 'custom');
       syncModelSelectors();
     }
 
     function renderProfile() {
-      $('aiProviderSelect').value = state.aiSettings.provider || 'openrouter';
-      $('aiCustomFields').classList.toggle('hidden', state.aiSettings.provider !== 'ollama');
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      $('aiProviderSelect').value = prov;
+      $('aiCustomFields').classList.toggle('hidden', prov !== 'custom');
       $('aiCustomUrlInput').value = state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions';
       $('aiCustomModelInput').value = state.aiSettings.customModel || 'qwen2.5-coder:7b';
       $('aiKeyInput').value = state.aiSettings.apiKey || '';
       syncModelSelectors();
+    function saveAiSettings(silent) {
+      const prov = $('aiProviderSelect') ? $('aiProviderSelect').value : (state.aiSettings.provider || 'zai');
+      const modelEl = $('aiModelSelect');
+      const keyEl = $('aiKeyInput');
+      const customUrlEl = $('aiCustomUrlInput');
+      const customModelEl = $('aiCustomModelInput');
 
-      if (currentUser) {
-        $('profileAvatar').textContent = (currentUser.displayName || currentUser.email || 'U')[0].toUpperCase();
-        $('profileName').textContent = currentUser.displayName || currentUser.email.split('@')[0];
-        $('profileEmail').textContent = currentUser.email;
-        $('authLoggedOutBox').classList.add('hidden');
-        $('authLoggedInBox').classList.remove('hidden');
-        setSyncUI('Cloud Sync', 'var(--ok)');
-      } else {
-        $('profileAvatar').textContent = 'G';
-        $('profileName').textContent = state.lang === 'ru' ? 'Гостевой режим' : 'Guest Mode';
-        $('profileEmail').textContent = state.lang === 'ru' ? 'Локальное хранилище' : 'Local storage';
-        $('authLoggedOutBox').classList.remove('hidden');
-        $('authLoggedInBox').classList.add('hidden');
-        setSyncUI('Local', 'var(--warn)');
-      }
+      state.aiSettings = {
+        provider: AI_PROVIDERS[prov] ? prov : 'zai',
+        model: modelEl && modelEl.value ? modelEl.value : (AI_PROVIDERS[prov] ? AI_PROVIDERS[prov].models[0].id : 'glm-4.5-flash'),
+        apiKey: keyEl ? keyEl.value.trim() : (state.aiSettings.apiKey || ''),
+        customUrl: customUrlEl ? customUrlEl.value.trim() : (state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions'),
+        customModel: customModelEl ? customModelEl.value.trim() : (state.aiSettings.customModel || 'qwen2.5-coder:7b')
+      };
+      syncModelSelectors();
+      persist();
+      if (!silent) toast('Настройки ИИ сохранены');
+    }
+
+    async function testAiConnection() {
+      saveAiSettings(true);
+      toast('Проверка соединения с ' + (state.aiSettings.provider || 'zai').toUpperCase() + '...');
+      const res = await callRealAI([{ role: 'user', content: 'Reply with OK and your model name in 5 words.' }]);
+      if (res.ok) toast('Работает: ' + res.text.slice(0, 48));
+      else toast(res.error.slice(0, 88));
+    }
     }
 
     function saveAiSettings() {
