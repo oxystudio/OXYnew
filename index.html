@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Anything</title>
+  <title>index</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -13,13 +12,13 @@
     :root {
       --bg: #0A0A0B;
       --surface: #121214;
-      --card: #1A1A1D;
-      --border: #26262A;
+      --surface-2: #1A1A1D;
+      --border: #232327;
       --text: #F4F4F6;
       --muted: #8E8E93;
       --accent: #F4F4F6;
       --accent-fg: #0A0A0B;
-      --pill-active: #27272B;
+      --pill-active: #252529;
       --dot: rgba(255, 255, 255, 0.08);
       --danger: #FF453A;
       --ok: #30D158;
@@ -29,14 +28,14 @@
     html.light {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --card: #F2F1ED;
+      --surface-2: #F2F1ED;
       --border: #E5E4DF;
       --text: #141416;
       --muted: #6E6E73;
       --accent: #141416;
       --accent-fg: #FFFFFF;
       --pill-active: #E5E4DF;
-      --dot: rgba(0, 0, 0, 0.09);
+      --dot: rgba(0, 0, 0, 0.08);
       --danger: #D70015;
       --ok: #248A3D;
       --warn: #B25000;
@@ -65,13 +64,13 @@
     .surface {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
     }
 
-    .card {
-      background-color: var(--card);
+    .surface-2 {
+      background-color: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
     }
 
     .btn-primary {
@@ -81,14 +80,13 @@
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+      transition: opacity 0.2s ease, transform 0.15s ease;
     }
-
     .btn-primary:hover { opacity: 0.9; }
     .btn-primary:active { transform: scale(0.98); }
 
     .btn-secondary {
-      background-color: var(--card);
+      background-color: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -96,29 +94,20 @@
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
-
     .btn-secondary:hover { background-color: var(--pill-active); }
     .btn-secondary:active { transform: scale(0.98); }
 
     .input-field {
-      background-color: var(--card);
+      background-color: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       outline: none;
       transition: border-color 0.2s ease;
     }
-
     .input-field:focus { border-color: var(--muted); }
 
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus {
-      -webkit-text-fill-color: var(--text);
-      -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
-    }
-
-    /* Navigation: Desktop Sidebar (240px) vs Mobile Floating Pill */
+    /* Navigation */
     .desktop-sidebar { display: none; }
 
     .mobile-dock {
@@ -144,18 +133,17 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
       color: var(--muted);
       font-size: 10px;
       font-weight: 500;
       cursor: pointer;
-      min-width: 52px;
+      min-width: 50px;
       background: transparent;
       border: none;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-
     .mobile-dock-btn.active {
       background-color: var(--pill-active);
       color: var(--text);
@@ -163,7 +151,7 @@
 
     .main-shell {
       padding: 16px 16px 96px 16px;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
@@ -175,19 +163,17 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: 240px;
+        width: 236px;
         background-color: var(--surface);
         border-right: 1px solid var(--border);
         padding: 20px 14px;
         z-index: 50;
       }
-
       .mobile-dock { display: none; }
-
       .main-shell {
-        margin-left: 240px;
+        margin-left: 236px;
         padding: 28px 32px 48px 32px;
-        max-width: calc(100% - 240px);
+        max-width: calc(100% - 236px);
       }
     }
 
@@ -195,8 +181,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
       color: var(--muted);
       font-size: 14px;
       font-weight: 500;
@@ -207,8 +193,7 @@
       border: none;
       transition: background-color 0.18s ease, color 0.18s ease;
     }
-
-    .nav-item:hover { color: var(--text); background-color: var(--card); }
+    .nav-item:hover { color: var(--text); background-color: var(--surface-2); }
     .nav-item.active { color: var(--text); background-color: var(--pill-active); }
 
     /* Preview & Fullscreen */
@@ -235,7 +220,7 @@
       background-color: var(--bg);
       background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
       background-size: 22px 22px;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       touch-action: none;
       user-select: none;
@@ -252,15 +237,14 @@
 
     .board-card {
       position: absolute;
-      width: 230px;
+      width: 228px;
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       cursor: grab;
     }
-
     .board-card:active { cursor: grabbing; }
 
     /* Toast */
@@ -270,19 +254,20 @@
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
       z-index: 300;
-      background-color: var(--card);
+      background-color: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 18px;
       font-size: 13px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      max-width: 90vw;
+      text-align: center;
     }
-
     .toast-box.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -309,36 +294,42 @@
           </div>
         </div>
       </div>
-      <button onclick="openSearchModal()" class="p-1.5 rounded-lg hover:opacity-80" style="color:var(--muted);" title="Search (⌘K)">
-        <i data-lucide="search" class="w-4 h-4"></i>
+      <button onclick="openSearchModal()" class="p-1.5 rounded-lg hover:opacity-80" style="color:var(--muted);" title="Поиск (⌘K)">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
     </div>
 
     <nav class="flex flex-col gap-1 flex-1">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <i data-lucide="home" class="w-4 h-4"></i><span data-i18n="navHome">Главная</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="navHome">Главная</span>
       </button>
       <button class="nav-item" data-tab="files" onclick="switchTab('files')">
-        <i data-lucide="folder" class="w-4 h-4"></i><span data-i18n="navFiles">Файлы</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span data-i18n="navFiles">Файлы</span>
       </button>
       <button class="nav-item" data-tab="notes" onclick="switchTab('notes')">
-        <i data-lucide="file-text" class="w-4 h-4"></i><span data-i18n="navNotes">Заметки</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+        <span data-i18n="navNotes">Заметки</span>
       </button>
       <button class="nav-item" data-tab="board" onclick="switchTab('board')">
-        <i data-lucide="pen-tool" class="w-4 h-4"></i><span data-i18n="navBoard">Доска</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/></svg>
+        <span data-i18n="navBoard">Доска</span>
       </button>
       <button class="nav-item" data-tab="ai" onclick="switchTab('ai')">
-        <i data-lucide="sparkles" class="w-4 h-4"></i><span data-i18n="navAi">ИИ</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span data-i18n="navAi">ИИ</span>
       </button>
       <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
-        <i data-lucide="user" class="w-4 h-4"></i><span data-i18n="navProfile">Профиль</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="navProfile">Профиль</span>
       </button>
     </nav>
 
     <div class="pt-4 border-t flex items-center justify-between px-2" style="border-color:var(--border);">
       <button onclick="toggleLang()" id="sideLangBtn" class="btn-secondary px-2.5 py-1 text-xs">RU</button>
       <button onclick="toggleTheme()" class="btn-secondary p-1.5" title="Theme">
-        <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
     </div>
   </aside>
@@ -352,7 +343,7 @@
           <h1 id="homeGreeting" class="text-2xl md:text-3xl font-bold tracking-tight">Добрый вечер!</h1>
           <p class="text-sm mt-1 flex items-center gap-2 flex-wrap" style="color:var(--muted);">
             <span data-i18n="homeSubtitle">Ваше рабочее пространство готово.</span>
-            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full" style="background:var(--card);border:1px solid var(--border);">
+            <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full" style="background:var(--surface-2);border:1px solid var(--border);">
               <span id="homeSyncDot" class="w-1.5 h-1.5 rounded-full" style="background:var(--warn);"></span>
               <span id="homeSyncLabel">Local</span>
             </span>
@@ -360,10 +351,10 @@
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openSearchModal()" class="btn-secondary p-2.5" aria-label="Search">
-            <i data-lucide="search" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
           <button onclick="switchTab('profile')" class="btn-secondary p-2.5" aria-label="Settings">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="11" cy="21" r="2"/></svg>
           </button>
         </div>
       </header>
@@ -371,64 +362,134 @@
       <!-- Global Search Trigger -->
       <button onclick="openSearchModal()" class="w-full input-field px-4 py-3 flex items-center justify-between text-left text-sm" style="color:var(--muted);">
         <span class="flex items-center gap-2.5">
-          <i data-lucide="search" class="w-4 h-4"></i>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span data-i18n="searchPlaceholder">Поиск по файлам, заметкам, задачам...</span>
         </span>
         <span class="font-mono text-xs px-2 py-0.5 rounded-md" style="background:var(--surface);border:1px solid var(--border);">⌘K</span>
       </button>
 
-      <!-- Quick Action Tiles -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <button onclick="openTasksModal()" class="surface p-3.5 flex flex-col items-center gap-2 hover:opacity-90 transition">
-          <i data-lucide="check-square" class="w-5 h-5"></i>
-          <span class="text-xs font-medium" data-i18n="qaTasks">Задачи</span>
+      <!-- Quick Tiles Row -->
+      <div class="grid grid-cols-5 gap-2">
+        <button onclick="switchTab('notes')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navNotes">Заметки</span>
         </button>
-        <button onclick="openCalendarModal()" class="surface p-3.5 flex flex-col items-center gap-2 hover:opacity-90 transition">
-          <i data-lucide="calendar" class="w-5 h-5"></i>
-          <span class="text-xs font-medium" data-i18n="qaCalendar">Календарь</span>
+        <button onclick="scrollToEl('homeTasksBlock')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="qaTasks">Задачи</span>
         </button>
-        <button onclick="switchTab('files');openNewFileModal()" class="surface p-3.5 flex flex-col items-center gap-2 hover:opacity-90 transition">
-          <i data-lucide="file-plus" class="w-5 h-5"></i>
-          <span class="text-xs font-medium" data-i18n="newFileBtn">Новый файл</span>
+        <button onclick="scrollToEl('homeCalendarBlock')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="qaCalendar">Календарь</span>
         </button>
-        <button onclick="switchTab('notes');createNote()" class="surface p-3.5 flex flex-col items-center gap-2 hover:opacity-90 transition">
-          <i data-lucide="file-text" class="w-5 h-5"></i>
-          <span class="text-xs font-medium" data-i18n="newNoteBtn">Новая заметка</span>
+        <button onclick="switchTab('files')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navFiles">Файлы</span>
         </button>
-        <button onclick="switchTab('board')" class="surface p-3.5 flex flex-col items-center gap-2 hover:opacity-90 transition col-span-2 sm:col-span-1">
-          <i data-lucide="pen-tool" class="w-5 h-5"></i>
-          <span class="text-xs font-medium" data-i18n="navBoard">Доска</span>
+        <button onclick="switchTab('board')" class="surface p-3 flex flex-col items-center gap-1.5 hover:opacity-90 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          <span class="text-[11px] font-medium truncate max-w-full" data-i18n="navBoard">Доска</span>
         </button>
       </div>
 
-      <!-- AI Assistant Promo Card -->
-      <div class="surface p-5 md:p-6 relative overflow-hidden">
+      <!-- Anything AI Promo Card -->
+      <div class="surface p-5 md:p-6">
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-lg">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1.5" style="color:var(--muted);">OPEN-SOURCE AI</div>
-            <h2 class="text-lg md:text-xl font-semibold tracking-tight">Anything AI — Z.ai (GLM) / Gemini / Qwen</h2>
-            <p class="text-sm mt-1.5" style="color:var(--muted);" data-i18n="aiHeroSub">Реальные открытые модели через бесплатные API Z.ai (GLM), Google AI, OpenRouter и Groq. Правьте код файлов с мгновенным обновлением.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI</div>
+            <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Организуйте работу с ИИ</h2>
+            <p class="text-sm mt-1.5" style="color:var(--muted);" data-i18n="aiHeroSub">Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter и Groq. Пишите код в изолированных чатах файлов с мгновенным обновлением.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
               <button onclick="switchTab('ai')" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <span data-i18n="aiHeroBtn">Открыть ИИ</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
               <button onclick="openAiSettingsInProfile()" class="btn-secondary px-4 py-2 text-xs" data-i18n="aiSetupKeyBtn">Настроить ключ</button>
             </div>
           </div>
-          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:var(--card);border:1px solid var(--border);">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:var(--surface-2);border:1px solid var(--border);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
           </div>
+        </div>
+      </div>
+
+      <!-- Quick Access 2x2 -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-base font-semibold" data-i18n="quickAccess">Быстрый доступ</h3>
+          <button onclick="switchTab('files')" class="text-xs hover:underline" style="color:var(--muted);" data-i18n="seeAll">Все →</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="switchTab('files')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
+            <div>
+              <div class="text-sm font-medium" data-i18n="qaProjects">Проекты</div>
+              <div id="qaProjectsCount" class="text-xs mt-0.5" style="color:var(--muted);">3 файла</div>
+            </div>
+            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          </button>
+          <button onclick="switchTab('notes')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
+            <div>
+              <div class="text-sm font-medium" data-i18n="qaPersonal">Личное</div>
+              <div id="qaNotesCount" class="text-xs mt-0.5" style="color:var(--muted);">1 заметка</div>
+            </div>
+            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </button>
+          <button onclick="switchTab('board')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
+            <div>
+              <div class="text-sm font-medium" data-i18n="qaStudy">Учёба</div>
+              <div id="qaBoardCount" class="text-xs mt-0.5" style="color:var(--muted);">Доска идей</div>
+            </div>
+            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </button>
+          <button onclick="switchTab('ai')" class="surface p-3.5 flex items-center justify-between text-left hover:opacity-90">
+            <div>
+              <div class="text-sm font-medium" data-i18n="qaFav">Избранное</div>
+              <div class="text-xs mt-0.5" style="color:var(--muted);">Anything AI</div>
+            </div>
+            <svg class="w-4 h-4" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
         </div>
       </div>
 
       <!-- Recent Files -->
       <div>
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-2.5">
           <h3 class="text-base font-semibold" data-i18n="recentFiles">Недавние файлы</h3>
           <button onclick="switchTab('files')" class="text-xs hover:underline" style="color:var(--muted);" data-i18n="seeAll">Все →</button>
         </div>
         <div id="homeRecentFiles" class="space-y-2"></div>
+      </div>
+
+      <!-- Embedded Tasks & Calendar on Home -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+        <!-- Tasks -->
+        <div id="homeTasksBlock" class="surface p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold" data-i18n="qaTasks">Задачи</h3>
+            <span id="homeTasksCount" class="text-xs font-mono" style="color:var(--muted);">0</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="homeTaskInput" type="text" onkeydown="if(event.key==='Enter')addTask()" class="input-field px-3 py-2 text-xs flex-1" placeholder="Новая задача..." />
+            <button onclick="addTask()" class="btn-primary px-3.5 py-2 text-xs">+</button>
+          </div>
+          <div id="homeTasksList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <!-- Calendar -->
+        <div id="homeCalendarBlock" class="surface p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold" data-i18n="qaCalendar">Календарь</h3>
+            <span id="homeCalMonthLabel" class="text-xs font-mono" style="color:var(--muted);"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="homeEventTitle" type="text" onkeydown="if(event.key==='Enter')addCalendarEvent()" class="input-field px-3 py-2 text-xs" placeholder="Событие..." />
+            <div class="flex gap-2">
+              <input id="homeEventDate" type="date" class="input-field px-2.5 py-2 text-xs flex-1" />
+              <button onclick="addCalendarEvent()" class="btn-primary px-3.5 py-2 text-xs">+</button>
+            </div>
+          </div>
+          <div id="homeEventsList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
       </div>
     </section>
 
@@ -439,16 +500,15 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 class="text-2xl font-bold tracking-tight" data-i18n="navFiles">Файлы</h1>
-            <p class="text-xs mt-0.5" style="color:var(--muted);" data-i18n="filesSub">HTML/CSS/JS с живым предпросмотром, медиа и документы</p>
+            <p class="text-xs mt-0.5" style="color:var(--muted);" data-i18n="filesSub">HTML/CSS/JS с живым предпросмотром и изолированным ИИ-чатом</p>
           </div>
           <div class="flex items-center gap-2">
             <label class="btn-secondary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
               <span data-i18n="uploadBtn">Загрузить</span>
               <input id="fileUploadInput" type="file" multiple class="hidden" onchange="handleFileUpload(event)" />
             </label>
             <button onclick="openNewFileModal()" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>+</span>
               <span data-i18n="newFileBtn">Новый файл</span>
             </button>
           </div>
@@ -459,7 +519,6 @@
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
             <button class="filter-pill btn-primary px-3 py-1.5 text-xs shrink-0" data-filter="all" onclick="setFileFilter('all')" data-i18n="fAll">Все</button>
             <button class="filter-pill btn-secondary px-3 py-1.5 text-xs shrink-0" data-filter="code" onclick="setFileFilter('code')" data-i18n="fCode">Код</button>
-            <button class="filter-pill btn-secondary px-3 py-1.5 text-xs shrink-0" data-filter="media" onclick="setFileFilter('media')" data-i18n="fMedia">Медиа</button>
             <button class="filter-pill btn-secondary px-3 py-1.5 text-xs shrink-0" data-filter="doc" onclick="setFileFilter('doc')" data-i18n="fDoc">Документы</button>
           </div>
         </div>
@@ -469,40 +528,24 @@
 
       <!-- File Workspace -->
       <div id="fileWorkspaceView" class="hidden space-y-3">
-        <!-- QuickLook Notice Banner (only visible when opened via file:// or iOS QuickLook) -->
-        <div id="quickLookBanner" class="hidden card px-4 py-3 text-xs flex items-center gap-2.5" style="border-color:var(--warn);color:var(--text);">
-          <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0" style="color:var(--warn);"></i>
-          <span>Открыто локально в Файлах iOS — QuickLook блокирует интернет и iframe. Откройте через Safari на GitHub Pages.</span>
-        </div>
-
-        <!-- Top Workspace Header -->
+        <!-- Header -->
         <div class="surface p-3 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
-            <button onclick="closeFileWorkspace()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-              <span data-i18n="backBtn">Назад</span>
-            </button>
+            <button onclick="closeFileWorkspace()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="backBtn">← Назад</button>
             <div class="min-w-0">
               <div id="wsFileName" class="font-semibold text-sm truncate">index.html</div>
               <div id="wsFileExt" class="text-[11px] font-mono uppercase" style="color:var(--muted);">HTML</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button onclick="openPreviewNewTab()" class="btn-secondary p-2 text-xs" title="Открыть в новой вкладке">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </button>
-            <button onclick="openFsPreview()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-              <span data-i18n="fsBtn">На весь экран</span>
-            </button>
-            <button onclick="deleteCurrentFile()" class="btn-secondary p-2 text-xs" style="color:var(--danger);" title="Удалить">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
+            <button onclick="openPreviewNewTab()" class="btn-secondary px-2.5 py-1.5 text-xs" title="Открыть в новой вкладке">↗</button>
+            <button onclick="openFsPreview()" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
+            <button onclick="deleteCurrentFile()" class="btn-secondary px-2.5 py-1.5 text-xs" style="color:var(--danger);" title="Удалить">✕</button>
           </div>
         </div>
 
-        <!-- Mode & Viewport Controls -->
-        <div id="wsCodeControls" class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Sub-tabs & Viewport Widths -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button id="wsModePreview" onclick="setWsMode('preview')" class="btn-primary px-3.5 py-1.5 text-xs" data-i18n="modePreview">Просмотр</button>
             <button id="wsModeCode" onclick="setWsMode('code')" class="btn-secondary px-3.5 py-1.5 text-xs" data-i18n="modeCode">Код</button>
@@ -516,55 +559,44 @@
           </div>
         </div>
 
-        <!-- Code / Preview / AI Panes -->
-        <div id="wsCodeArea" class="space-y-3">
-          <!-- Preview Pane (Pure standard iframe) -->
-          <div id="wsPreviewPane" class="surface flex flex-col overflow-hidden preview-pane-box">
-            <div class="px-3 py-2 border-b flex items-center justify-between gap-2 text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
-              <span id="wsBrowserUrl" class="truncate">https://anything.github.io/index.html</span>
-              <button onclick="updatePreview(true)" class="btn-secondary px-2.5 py-1 text-[11px] inline-flex items-center gap-1 shrink-0">
-                <i data-lucide="rotate-cw" class="w-3 h-3"></i>
-                <span data-i18n="refreshBtn">Обновить просмотр</span>
-              </button>
-            </div>
-            <div class="flex-1 overflow-auto flex justify-center p-2" style="background:#0A0A0B;">
-              <iframe id="wsIframe" class="rounded-lg border h-full" style="width:100%;min-height:420px;background:#FFFFFF;border-color:var(--border);"></iframe>
-            </div>
+        <!-- Preview Pane (Clean standard iframe srcdoc) -->
+        <div id="wsPreviewPane" class="surface flex flex-col overflow-hidden preview-pane-box">
+          <div class="px-3 py-2 border-b flex items-center justify-between gap-2 text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
+            <span id="wsBrowserUrl" class="truncate">https://oxystudio.github.io/index.html</span>
+            <button onclick="updatePreview(true)" class="btn-secondary px-2.5 py-1 text-[11px] shrink-0" data-i18n="refreshBtn">Обновить просмотр</button>
           </div>
-
-          <!-- Code Editor Pane -->
-          <div id="wsCodePane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
-            <div class="px-3 py-2 border-b flex items-center justify-between text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
-              <span id="wsCodeLangLabel">HTML</span>
-              <button onclick="copyCurrentCode()" class="btn-secondary px-2.5 py-1 text-[11px]" data-i18n="copyBtn">Копировать</button>
-            </div>
-            <textarea id="wsCodeTextarea" oninput="onCodeEditorInput()" spellcheck="false" class="flex-1 w-full p-3.5 bg-transparent font-mono text-xs leading-relaxed outline-none resize-none" style="color:var(--text);"></textarea>
-          </div>
-
-          <!-- Isolated File AI Chat Pane -->
-          <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
-            <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
-              <div class="min-w-0">
-                <div id="wsAiTitle" class="text-xs font-semibold truncate">Anything AI • index.html</div>
-                <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Изолированный чат файла — код обновляется автоматически</div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <select id="wsAiModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2 py-1 text-[11px] font-mono max-w-[170px]"></select>
-                <button onclick="clearFileAiChat()" class="btn-secondary px-2.5 py-1 text-[11px] shrink-0" data-i18n="clearBtn">Очистить</button>
-              </div>
-            </div>
-            <div id="wsAiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3"></div>
-            <div class="p-2.5 border-t flex items-center gap-2" style="border-color:var(--border);">
-              <input id="wsAiInput" type="text" onkeydown="if(event.key==='Enter')sendFileAiPrompt()" class="input-field px-3.5 py-2 text-xs flex-1" placeholder="Опишите, какой сайт или правку нужно сделать..." />
-              <button onclick="sendFileAiPrompt()" class="btn-primary p-2 shrink-0" aria-label="Send">
-                <i data-lucide="arrow-up" class="w-4 h-4"></i>
-              </button>
-            </div>
+          <div class="flex-1 overflow-auto flex justify-center p-2" style="background:#0A0A0B;">
+            <iframe id="wsIframe" class="rounded-lg border h-full" style="width:100%;min-height:420px;background:#FFFFFF;border-color:var(--border);"></iframe>
           </div>
         </div>
 
-        <!-- Media Viewer -->
-        <div id="wsMediaArea" class="hidden surface p-4 flex flex-col items-center justify-center min-h-[420px]"></div>
+        <!-- Code Editor Pane -->
+        <div id="wsCodePane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
+          <div class="px-3 py-2 border-b flex items-center justify-between text-xs font-mono" style="border-color:var(--border);color:var(--muted);">
+            <span id="wsCodeLangLabel">HTML</span>
+            <button onclick="copyCurrentCode()" class="btn-secondary px-2.5 py-1 text-[11px]" data-i18n="copyBtn">Копировать</button>
+          </div>
+          <textarea id="wsCodeTextarea" oninput="onCodeEditorInput()" spellcheck="false" class="flex-1 w-full p-3.5 bg-transparent font-mono text-xs leading-relaxed outline-none resize-none" style="color:var(--text);"></textarea>
+        </div>
+
+        <!-- Isolated File AI Chat Pane -->
+        <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
+          <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
+            <div class="min-w-0">
+              <div id="wsAiTitle" class="text-xs font-semibold truncate">Anything AI • index.html</div>
+              <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Изолированный чат файла — код обновляется автоматически</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="wsAiModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2 py-1 text-[11px] font-mono max-w-[165px]"></select>
+              <button onclick="clearFileAiChat()" class="btn-secondary px-2.5 py-1 text-[11px] shrink-0" data-i18n="clearBtn">Очистить</button>
+            </div>
+          </div>
+          <div id="wsAiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3"></div>
+          <div class="p-2.5 border-t flex items-center gap-2" style="border-color:var(--border);">
+            <input id="wsAiInput" type="text" onkeydown="if(event.key==='Enter')sendFileAiPrompt()" class="input-field px-3.5 py-2 text-xs flex-1" placeholder="Опишите, какой сайт или правку сделать..." />
+            <button onclick="sendFileAiPrompt()" class="btn-primary px-3.5 py-2 text-xs shrink-0">↑</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -572,10 +604,7 @@
     <section id="tab-notes" class="tab-section hidden space-y-4">
       <div class="flex items-center justify-between gap-3">
         <h1 class="text-2xl font-bold tracking-tight" data-i18n="navNotes">Заметки</h1>
-        <button onclick="createNote()" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span data-i18n="newNoteBtn">Новая заметка</span>
-        </button>
+        <button onclick="createNote()" class="btn-primary px-3.5 py-2 text-xs">+ <span data-i18n="newNoteBtn">Новая заметка</span></button>
       </div>
       <input id="notesSearchInput" type="text" oninput="renderNotes()" class="input-field w-full px-3.5 py-2 text-sm" placeholder="Поиск заметок..." />
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -583,9 +612,7 @@
         <div class="md:col-span-8 surface p-4 md:p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <input id="noteTitleInput" type="text" oninput="saveActiveNote()" class="bg-transparent text-lg font-semibold outline-none flex-1" placeholder="Название заметки..." />
-            <button onclick="deleteActiveNote()" class="btn-secondary p-2" style="color:var(--danger);" title="Удалить">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <button onclick="deleteActiveNote()" class="btn-secondary px-2.5 py-1.5 text-xs" style="color:var(--danger);">✕</button>
           </div>
           <textarea id="noteBodyInput" oninput="saveActiveNote()" rows="10" class="w-full bg-transparent text-sm leading-relaxed outline-none resize-y" style="max-width:65ch;color:var(--text);" placeholder="Просто пишите текст..."></textarea>
           <div class="pt-3 border-t space-y-2" style="border-color:var(--border);">
@@ -604,33 +631,18 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h1 class="text-2xl font-bold tracking-tight" data-i18n="navBoard">Доска</h1>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="addBoardTextCard()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1">
-            <i data-lucide="sticky-note" class="w-3.5 h-3.5"></i><span data-i18n="addCardBtn">+ Карточка</span>
-          </button>
-          <button onclick="attachFileToBoard()" class="btn-secondary px-3 py-1.5 text-xs inline-flex items-center gap-1">
-            <i data-lucide="paperclip" class="w-3.5 h-3.5"></i><span data-i18n="attachFileBtn">Файл</span>
-          </button>
-          <button onclick="toggleBoardFullscreen()" class="btn-primary px-3 py-1.5 text-xs inline-flex items-center gap-1">
-            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span data-i18n="fsBtn">На весь экран</span>
-          </button>
+          <button onclick="addBoardTextCard()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="addCardBtn">+ Карточка</button>
+          <button onclick="toggleBoardFullscreen()" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
         </div>
       </div>
 
       <div id="boardContainer" class="space-y-2.5">
         <div class="surface p-2.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1 flex-wrap">
-            <button class="board-tool-btn btn-primary px-2.5 py-1.5 text-xs inline-flex items-center gap-1" data-tool="select" onclick="setBoardTool('select')">
-              <i data-lucide="mouse-pointer" class="w-3.5 h-3.5"></i><span data-i18n="toolSelect">Выбор</span>
-            </button>
-            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1" data-tool="pen" onclick="setBoardTool('pen')">
-              <i data-lucide="pencil" class="w-3.5 h-3.5"></i><span data-i18n="toolPen">Карандаш</span>
-            </button>
-            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1" data-tool="arrow" onclick="setBoardTool('arrow')">
-              <i data-lucide="move-up-right" class="w-3.5 h-3.5"></i><span data-i18n="toolArrow">Стрелка</span>
-            </button>
-            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs inline-flex items-center gap-1" data-tool="eraser" onclick="setBoardTool('eraser')">
-              <i data-lucide="eraser" class="w-3.5 h-3.5"></i><span data-i18n="toolEraser">Ластик</span>
-            </button>
+            <button class="board-tool-btn btn-primary px-2.5 py-1.5 text-xs" data-tool="select" onclick="setBoardTool('select')" data-i18n="toolSelect">Выбор</button>
+            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs" data-tool="pen" onclick="setBoardTool('pen')" data-i18n="toolPen">Карандаш</button>
+            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs" data-tool="arrow" onclick="setBoardTool('arrow')" data-i18n="toolArrow">Стрелка</button>
+            <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs" data-tool="eraser" onclick="setBoardTool('eraser')" data-i18n="toolEraser">Ластик</button>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
@@ -640,6 +652,7 @@
               <button onclick="setBoardColor('#FF453A')" class="w-5 h-5 rounded-full border" style="background:#FF453A;border-color:var(--border);"></button>
               <button onclick="setBoardColor('#30D158')" class="w-5 h-5 rounded-full border" style="background:#30D158;border-color:var(--border);"></button>
               <button onclick="setBoardColor('#FF9F0A')" class="w-5 h-5 rounded-full border" style="background:#FF9F0A;border-color:var(--border);"></button>
+              <button onclick="setBoardColor('#0A84FF')" class="w-5 h-5 rounded-full border" style="background:#0A84FF;border-color:var(--border);"></button>
             </div>
             <select id="boardStrokeWidth" onchange="boardStrokeWidth=Number(this.value)" class="input-field px-2 py-1 text-xs">
               <option value="2">2px</option>
@@ -673,27 +686,23 @@
       </div>
     </section>
 
-    <!-- ==================== 5. REAL OPEN-SOURCE AI TAB ==================== -->
+    <!-- ==================== 5. AI WORKSPACE ==================== -->
     <section id="tab-ai" class="tab-section hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 class="text-2xl font-bold tracking-tight">Anything AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
-            <span id="aiStatusDot" class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
-            <span id="aiStatusText">OpenRouter / Groq • Qwen, DeepSeek, GLM</span>
+            <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
+            <span id="aiStatusText">ZAI • glm-4.5-flash</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <select id="aiMainModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2.5 py-1.5 text-xs font-mono max-w-[200px]"></select>
-          <button onclick="createGeneralChat()" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span data-i18n="newChatBtn">Новый чат</span>
-          </button>
+          <select id="aiMainModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2.5 py-1.5 text-xs font-mono max-w-[190px]"></select>
+          <button onclick="createGeneralChat()" class="btn-primary px-3.5 py-2 text-xs">+ <span data-i18n="newChatBtn">Новый чат</span></button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Chat Switcher -->
         <div class="md:col-span-4 surface p-3 space-y-3 max-h-[65vh] overflow-y-auto">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider px-2 mb-1.5" style="color:var(--muted);" data-i18n="projectChats">Чаты проектов / файлов</div>
@@ -705,7 +714,6 @@
           </div>
         </div>
 
-        <!-- Active Chat Area -->
         <div class="md:col-span-8 surface flex flex-col overflow-hidden" style="height:65vh;min-height:460px;">
           <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
@@ -717,9 +725,7 @@
           <div id="aiMainMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
           <div class="p-3 border-t flex items-center gap-2" style="border-color:var(--border);">
             <input id="aiMainInput" type="text" onkeydown="if(event.key==='Enter')sendMainAiPrompt()" class="input-field px-3.5 py-2.5 text-sm flex-1" placeholder="Спросите что угодно или попросите написать код..." />
-            <button onclick="sendMainAiPrompt()" class="btn-primary p-2.5 shrink-0" aria-label="Send">
-              <i data-lucide="arrow-up" class="w-4 h-4"></i>
-            </button>
+            <button onclick="sendMainAiPrompt()" class="btn-primary px-4 py-2.5 text-xs shrink-0">↑</button>
           </div>
         </div>
       </div>
@@ -729,17 +735,17 @@
     <section id="tab-profile" class="tab-section hidden space-y-4 max-w-2xl">
       <h1 class="text-2xl font-bold tracking-tight" data-i18n="navProfile">Профиль</h1>
 
-      <!-- Account & Firebase Sync -->
+      <!-- Firebase Auth & Cloud Sync -->
       <div class="surface p-5 space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="profileAvatar" class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-sm" style="background:var(--card);border:1px solid var(--border);">G</div>
+            <div id="profileAvatar" class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-sm" style="background:var(--surface-2);border:1px solid var(--border);">G</div>
             <div>
               <div id="profileName" class="font-semibold text-sm">Гостевой режим</div>
               <div id="profileEmail" class="text-xs" style="color:var(--muted);">Локальное хранилище</div>
             </div>
           </div>
-          <span id="profileSyncBadge" class="text-xs px-2.5 py-1 rounded-full" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">Local</span>
+          <span id="profileSyncBadge" class="text-xs px-2.5 py-1 rounded-full" style="background:var(--surface-2);border:1px solid var(--border);color:var(--muted);">Local</span>
         </div>
 
         <div id="authLoggedOutBox" class="space-y-3 pt-2 border-t" style="border-color:var(--border);">
@@ -757,15 +763,12 @@
         </div>
 
         <div id="authLoggedInBox" class="hidden pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
-          <button onclick="syncNow(true)" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span data-i18n="syncNowBtn">Синхронизировать сейчас</span>
-          </button>
+          <button onclick="syncNow(true)" class="btn-primary px-4 py-2 text-xs" data-i18n="syncNowBtn">Синхронизировать сейчас</button>
           <button onclick="handleLogout()" class="btn-secondary px-4 py-2 text-xs" style="color:var(--danger);" data-i18n="logoutBtn">Выйти</button>
         </div>
       </div>
 
-      <!-- Open-Source AI Settings (Synced across devices) -->
+      <!-- AI Settings Card (Z.ai GLM Default) -->
       <div id="profileAiSettingsCard" class="surface p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -780,10 +783,10 @@
             <label class="block text-[11px] mb-1" style="color:var(--muted);">Провайдер (0 ₽)</label>
             <select id="aiProviderSelect" onchange="onProviderChange()" class="input-field w-full px-3 py-2 text-xs">
               <option value="zai">Z.ai (GLM — Бесплатные Flash модели)</option>
-              <option value="google">Google AI Studio (Gemini — Free)</option>
-              <option value="openrouter">OpenRouter (Qwen, DeepSeek, GLM)</option>
-              <option value="groq">Groq (Fast Open Models)</option>
-              <option value="custom">Свой OpenAI-совместимый API / Ollama</option>
+              <option value="google">Google AI Studio (Gemini)</option>
+              <option value="openrouter">OpenRouter (Qwen, DeepSeek, GLM, Llama)</option>
+              <option value="groq">Groq (Быстрые открытые модели)</option>
+              <option value="custom">Свой API / Ollama</option>
             </select>
           </div>
           <div>
@@ -799,15 +802,18 @@
 
         <div>
           <label class="block text-[11px] mb-1" style="color:var(--muted);">API Key (Z.ai / Google AI / OpenRouter / Groq)</label>
-          <input id="aiKeyInput" type="password" class="input-field w-full px-3 py-2 text-xs font-mono" placeholder="Вставьте API-ключ выбранного провайдера..." />
+          <div class="flex gap-2">
+            <input id="aiKeyInput" type="password" class="input-field flex-1 px-3 py-2 text-xs font-mono" placeholder="Вставьте API-ключ выбранного провайдера..." />
+            <button onclick="toggleKeyVisibility()" id="toggleKeyBtn" class="btn-secondary px-3 py-2 text-xs shrink-0">Показать</button>
+          </div>
         </div>
 
-        <div class="card p-3 text-xs leading-relaxed" style="color:var(--muted);">
+        <div class="surface-2 p-3 text-xs leading-relaxed" style="color:var(--muted);">
           1. Получите бесплатный ключ (0 ₽): <a href="https://z.ai/manage-apikey/apikey-list" target="_blank" class="underline" style="color:var(--text);">z.ai/manage-apikey/apikey-list</a> (GLM-4.5-Flash) или <a href="https://aistudio.google.com/" target="_blank" class="underline" style="color:var(--text);">aistudio.google.com</a> (Gemini).<br />
-          2. Вставьте ключ выше и нажмите «Сохранить» или сразу «Проверить ИИ» — настройки автоматически синхронизируются между устройствами.
+          2. Вставьте ключ выше и нажмите «Сохранить» или сразу «Проверить ИИ» — ключ сохранится и синхронизируется автоматически.
         </div>
 
-        <button onclick="saveAiSettings()" class="btn-primary px-4 py-2 text-xs" data-i18n="saveBtn">Сохранить</button>
+        <button onclick="saveAiSettings(false)" class="btn-primary px-4 py-2 text-xs" data-i18n="saveBtn">Сохранить</button>
       </div>
 
       <!-- Appearance & Language -->
@@ -830,25 +836,31 @@
     </section>
   </main>
 
-  <!-- Mobile Floating Pill Bottom Bar (6 Tabs) -->
+  <!-- Mobile Floating Capsule Bottom Bar (6 Tabs) -->
   <nav class="mobile-dock" aria-label="Bottom Navigation">
     <button class="mobile-dock-btn active" data-tab="home" onclick="switchTab('home')">
-      <i data-lucide="home" class="w-4 h-4"></i><span data-i18n="navHome">Главная</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="navHome">Главная</span>
     </button>
     <button class="mobile-dock-btn" data-tab="files" onclick="switchTab('files')">
-      <i data-lucide="folder" class="w-4 h-4"></i><span data-i18n="navFiles">Файлы</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+      <span data-i18n="navFiles">Файлы</span>
     </button>
     <button class="mobile-dock-btn" data-tab="notes" onclick="switchTab('notes')">
-      <i data-lucide="file-text" class="w-4 h-4"></i><span data-i18n="navNotes">Заметки</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>
+      <span data-i18n="navNotes">Заметки</span>
     </button>
     <button class="mobile-dock-btn" data-tab="board" onclick="switchTab('board')">
-      <i data-lucide="pen-tool" class="w-4 h-4"></i><span data-i18n="navBoard">Доска</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      <span data-i18n="navBoard">Доска</span>
     </button>
     <button class="mobile-dock-btn" data-tab="ai" onclick="switchTab('ai')">
-      <i data-lucide="sparkles" class="w-4 h-4"></i><span data-i18n="navAi">ИИ</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      <span data-i18n="navAi">ИИ</span>
     </button>
     <button class="mobile-dock-btn" data-tab="profile" onclick="switchTab('profile')">
-      <i data-lucide="user" class="w-4 h-4"></i><span data-i18n="navProfile">Профиль</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="navProfile">Профиль</span>
     </button>
   </nav>
 
@@ -871,42 +883,10 @@
   <div id="searchModal" class="hidden fixed inset-0 z-[150] flex items-start justify-center p-4 pt-16" style="background:rgba(0,0,0,0.65);">
     <div class="surface w-full max-w-lg overflow-hidden">
       <div class="p-3 border-b flex items-center gap-2" style="border-color:var(--border);">
-        <i data-lucide="search" class="w-4 h-4" style="color:var(--muted);"></i>
         <input id="globalSearchInput" type="text" oninput="renderGlobalSearch()" class="bg-transparent text-sm outline-none flex-1" placeholder="Поиск по файлам, заметкам, задачам..." />
         <button onclick="closeSearchModal()" class="btn-secondary px-2.5 py-1 text-xs">ESC</button>
       </div>
       <div id="globalSearchResults" class="max-h-80 overflow-y-auto p-3 space-y-1.5"></div>
-    </div>
-  </div>
-
-  <!-- Tasks Modal -->
-  <div id="tasksModal" class="hidden fixed inset-0 z-[150] flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);">
-    <div class="surface w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-semibold text-base" data-i18n="qaTasks">Задачи</h3>
-        <button onclick="closeTasksModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
-      </div>
-      <div class="flex gap-2">
-        <input id="newTaskInput" type="text" onkeydown="if(event.key==='Enter')addTask()" class="input-field px-3 py-2 text-sm flex-1" placeholder="Новая задача..." />
-        <button onclick="addTask()" class="btn-primary px-3.5 py-2 text-xs">+</button>
-      </div>
-      <div id="tasksList" class="max-h-72 overflow-y-auto space-y-2"></div>
-    </div>
-  </div>
-
-  <!-- Calendar Modal -->
-  <div id="calendarModal" class="hidden fixed inset-0 z-[150] flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);">
-    <div class="surface w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-semibold text-base" data-i18n="qaCalendar">Календарь</h3>
-        <button onclick="closeCalendarModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <input id="newEventTitle" type="text" class="input-field px-3 py-2 text-sm" placeholder="Событие..." />
-        <input id="newEventDate" type="date" class="input-field px-3 py-2 text-sm" />
-      </div>
-      <button onclick="addCalendarEvent()" class="btn-primary w-full py-2 text-xs" data-i18n="addEventBtn">Добавить событие</button>
-      <div id="calendarEventsList" class="max-h-64 overflow-y-auto space-y-2"></div>
     </div>
   </div>
 
@@ -917,7 +897,7 @@
         <h3 class="font-semibold text-base" data-i18n="newFileBtn">Новый файл</h3>
         <button onclick="closeNewFileModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
       </div>
-      <input id="newFileNameInput" type="text" onkeydown="if(event.key==='Enter')confirmCreateFile()" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="page.html, styles.css, app.js..." />
+      <input id="newFileNameInput" type="text" onkeydown="if(event.key==='Enter')confirmCreateFile()" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="page.html, styles.css, notes.md..." />
       <button onclick="confirmCreateFile()" class="btn-primary w-full py-2.5 text-xs" data-i18n="createBtn">Создать</button>
     </div>
   </div>
@@ -932,14 +912,15 @@
     const END_SCRIPT = '<' + '/script>';
     const END_STYLE = '<' + '/style>';
 
-    const STORAGE_KEY = 'anything_workspace_v6';
+    const STORAGE_KEY = 'anything_workspace_v7';
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAT9QA1GdgwYPgC3helfxLIjTCUqpswVKA",
       authDomain: "anything-959d1.firebaseapp.com",
       projectId: "anything-959d1",
       storageBucket: "anything-959d1.firebasestorage.app",
       messagingSenderId: "373754355656",
-      appId: "1:373754355656:web:9a075fb26f5cafd1e06afd"
+      appId: "1:373754355656:web:9a075fb26f5cafd1e06afd",
+      measurementId: "G-PR58W541ZH"
     };
 
     const AI_PROVIDERS = {
@@ -956,8 +937,9 @@
       google: {
         endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
         models: [
-          { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Free)' },
-          { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash (Free)' }
+          { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
+          { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash' },
+          { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash-Lite' }
         ]
       },
       openrouter: {
@@ -966,14 +948,16 @@
           { id: 'openrouter/free', label: 'Auto Free Router' },
           { id: 'qwen/qwen3-coder:free', label: 'Qwen 3 Coder (Free)' },
           { id: 'deepseek/deepseek-r1:free', label: 'DeepSeek R1 (Free)' },
-          { id: 'z-ai/glm-4.5-air:free', label: 'GLM 4.5 Air (Free)' }
+          { id: 'z-ai/glm-4.5-air:free', label: 'GLM 4.5 Air (Free)' },
+          { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B (Free)' }
         ]
       },
       groq: {
         endpoint: 'https://api.groq.com/openai/v1/chat/completions',
         models: [
-          { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B (Free)' },
-          { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B (Free)' }
+          { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B' },
+          { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B' },
+          { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B' }
         ]
       },
       custom: {
@@ -989,37 +973,43 @@
         navHome: 'Главная', navFiles: 'Файлы', navNotes: 'Заметки', navBoard: 'Доска', navAi: 'ИИ', navProfile: 'Профиль',
         homeSubtitle: 'Ваше рабочее пространство готово.', searchPlaceholder: 'Поиск по файлам, заметкам, задачам...',
         qaTasks: 'Задачи', qaCalendar: 'Календарь', newFileBtn: 'Новый файл', newNoteBtn: 'Новая заметка',
-        aiHeroSub: 'Реальные открытые модели через бесплатные API OpenRouter и Groq. Правьте код файлов с мгновенным обновлением.',
-        aiHeroBtn: 'Открыть ИИ', aiSetupKeyBtn: 'Настроить ключ', recentFiles: 'Недавние файлы', seeAll: 'Все →',
-        filesSub: 'HTML/CSS/JS с живым предпросмотром, медиа и документы', uploadBtn: 'Загрузить',
-        fAll: 'Все', fCode: 'Код', fMedia: 'Медиа', fDoc: 'Документы',
-        backBtn: 'Назад', fsBtn: 'На весь экран', modePreview: 'Просмотр', modeCode: 'Код', modeAi: 'ИИ-чат',
+        aiHeroTitle: 'Организуйте работу с ИИ',
+        aiHeroSub: 'Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter и Groq. Пишите код в изолированных чатах файлов с мгновенным обновлением.',
+        aiHeroBtn: 'Открыть ИИ', aiSetupKeyBtn: 'Настроить ключ', quickAccess: 'Быстрый доступ',
+        qaProjects: 'Проекты', qaPersonal: 'Личное', qaStudy: 'Учёба', qaFav: 'Избранное',
+        recentFiles: 'Недавние файлы', seeAll: 'Все →',
+        filesSub: 'HTML/CSS/JS с живым предпросмотром и изолированным ИИ-чатом', uploadBtn: 'Загрузить',
+        fAll: 'Все', fCode: 'Код', fDoc: 'Документы',
+        backBtn: '← Назад', fsBtn: 'На весь экран', modePreview: 'Просмотр', modeCode: 'Код', modeAi: 'ИИ-чат',
         refreshBtn: 'Обновить просмотр', copyBtn: 'Копировать',
         fileAiSub: 'Изолированный чат файла — код обновляется автоматически', clearBtn: 'Очистить',
-        checklistTitle: 'Чек-лист', addCardBtn: '+ Карточка', attachFileBtn: 'Файл',
+        checklistTitle: 'Чек-лист', addCardBtn: '+ Карточка',
         toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
         newChatBtn: 'Новый чат', projectChats: 'Чаты проектов / файлов', generalChats: 'Отдельные чаты',
         loginBtn: 'Войти', registerBtn: 'Регистрация', forgotPass: 'Забыли пароль?', syncNowBtn: 'Синхронизировать сейчас', logoutBtn: 'Выйти',
         darkTheme: 'Тёмная тема', themeSub: 'Монохромный стиль Apple / iOS', langTitle: 'Язык интерфейса',
-        testAiBtn: 'Проверить ИИ', saveBtn: 'Сохранить', addEventBtn: 'Добавить событие', createBtn: 'Создать'
+        testAiBtn: 'Проверить ИИ', saveBtn: 'Сохранить', createBtn: 'Создать'
       },
       en: {
         navHome: 'Home', navFiles: 'Files', navNotes: 'Notes', navBoard: 'Board', navAi: 'AI', navProfile: 'Profile',
         homeSubtitle: 'Your workspace awaits.', searchPlaceholder: 'Search files, notes, tasks...',
         qaTasks: 'Tasks', qaCalendar: 'Calendar', newFileBtn: 'New file', newNoteBtn: 'New note',
-        aiHeroSub: 'Real open-source models via free OpenRouter & Groq APIs. Edit file code with instant live preview.',
-        aiHeroBtn: 'Open AI', aiSetupKeyBtn: 'Setup API Key', recentFiles: 'Recent files', seeAll: 'See all →',
-        filesSub: 'HTML/CSS/JS live preview, media & documents', uploadBtn: 'Upload',
-        fAll: 'All', fCode: 'Code', fMedia: 'Media', fDoc: 'Docs',
-        backBtn: 'Back', fsBtn: 'Fullscreen', modePreview: 'Preview', modeCode: 'Code', modeAi: 'AI Chat',
+        aiHeroTitle: 'Organize your work with AI',
+        aiHeroSub: 'Z.ai (GLM-4.5-Flash), Google Gemini, OpenRouter & Groq. Edit file code in isolated chats with live preview.',
+        aiHeroBtn: 'Open AI', aiSetupKeyBtn: 'Setup API Key', quickAccess: 'Quick access',
+        qaProjects: 'Projects', qaPersonal: 'Personal', qaStudy: 'Study', qaFav: 'Favorites',
+        recentFiles: 'Recent files', seeAll: 'See all →',
+        filesSub: 'HTML/CSS/JS live preview & isolated AI chat', uploadBtn: 'Upload',
+        fAll: 'All', fCode: 'Code', fDoc: 'Docs',
+        backBtn: '← Back', fsBtn: 'Fullscreen', modePreview: 'Preview', modeCode: 'Code', modeAi: 'AI Chat',
         refreshBtn: 'Refresh preview', copyBtn: 'Copy',
         fileAiSub: 'Isolated file chat — code updates automatically', clearBtn: 'Clear',
-        checklistTitle: 'Checklist', addCardBtn: '+ Card', attachFileBtn: 'File',
+        checklistTitle: 'Checklist', addCardBtn: '+ Card',
         toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
         newChatBtn: 'New chat', projectChats: 'Project / File Chats', generalChats: 'Standalone Chats',
         loginBtn: 'Sign In', registerBtn: 'Sign Up', forgotPass: 'Forgot password?', syncNowBtn: 'Sync now', logoutBtn: 'Sign Out',
         darkTheme: 'Dark Theme', themeSub: 'Apple / iOS monochrome style', langTitle: 'Language',
-        testAiBtn: 'Test AI', saveBtn: 'Save', addEventBtn: 'Add event', createBtn: 'Create'
+        testAiBtn: 'Test AI', saveBtn: 'Save', createBtn: 'Create'
       }
     };
 
@@ -1034,7 +1024,7 @@
         '  <style>',
         '    *{box-sizing:border-box;margin:0;padding:0}',
         '    body{min-height:100vh;background:#0A0A0B;color:#F4F4F6;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}',
-        '    .card{max-width:520px;width:100%;background:#121214;border:1px solid #26262A;border-radius:18px;padding:32px}',
+        '    .card{max-width:520px;width:100%;background:#121214;border:1px solid #232327;border-radius:16px;padding:32px}',
         '    .tag{font-size:11px;letter-spacing:0.08em;color:#8E8E93;margin-bottom:12px}',
         '    h1{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}',
         '    p{font-size:14px;line-height:1.6;color:#8E8E93;margin-bottom:20px}',
@@ -1045,7 +1035,7 @@
         '  <div class="card">',
         '    <div class="tag">ANYTHING • LIVE PREVIEW</div>',
         '    <h1>Готово к работе</h1>',
-        '    <p>Перейдите на вкладку «ИИ-чат» и попросите Qwen, DeepSeek или GLM создать любой сайт — код сразу запишется в файл и отобразится здесь.</p>',
+        '    <p>Перейдите на вкладку «ИИ-чат» и попросите GLM, Gemini или Qwen создать или изменить этот сайт — код сразу запишется в файл и обновится здесь.</p>',
         '    <button onclick="this.textContent=\'Работает!\'">Проверить кнопку</button>',
         '  </div>',
         '</body>',
@@ -1056,15 +1046,15 @@
         theme: 'dark',
         lang: 'ru',
         files: [
-          { id: 'f-1', name: 'index.html', ext: 'html', content: starterHtml, isDataUrl: false, updatedAt: Date.now() },
-          { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0B; color: #F4F4F6; }\n.demo-btn { background: #F4F4F6; color: #0A0A0B; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', isDataUrl: false, updatedAt: Date.now() - 10000 },
-          { id: 'f-3', name: 'app.js', ext: 'js', content: 'console.log("Anything JS Runtime");', isDataUrl: false, updatedAt: Date.now() - 20000 }
+          { id: 'f-1', name: 'index.html', ext: 'html', content: starterHtml, updatedAt: Date.now() },
+          { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0B; color: #F4F4F6; }\n.demo-btn { background: #F4F4F6; color: #0A0A0B; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', updatedAt: Date.now() - 10000 },
+          { id: 'f-3', name: 'notes.md', ext: 'md', content: '# Anything Workspace\n\n- Подключите ключ Z.ai (GLM) в Профиле\n- Создавайте и редактируйте HTML-страницы с ИИ', updatedAt: Date.now() - 20000 }
         ],
         notes: [
-          { id: 'n-1', title: 'Заметки проекта', body: 'Список идей и заметок.', checklist: [{ text: 'Настроить бесплатный ключ OpenRouter / Groq', done: false }], updatedAt: Date.now() }
+          { id: 'n-1', title: 'Идеи проекта', body: 'Список задач и заметок по сайту.', checklist: [{ text: 'Проверить ключ Z.ai (GLM-4.5-Flash)', done: false }], updatedAt: Date.now() }
         ],
         tasks: [
-          { id: 't-1', text: 'Открыть сайт через Safari на GitHub Pages', done: false }
+          { id: 't-1', text: 'Настроить ключ Z.ai в Профиле', done: false }
         ],
         events: [
           { id: 'e-1', title: 'Запуск Anything', date: new Date().toISOString().slice(0, 10) }
@@ -1135,12 +1125,12 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      el._t = setTimeout(function() { el.classList.remove('show'); }, 2800);
     }
 
-    function isLocalQuickLook() {
-      const p = window.location.protocol;
-      return p === 'file:' || p === 'applewebdata:';
+    function scrollToEl(id) {
+      const el = $(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function loadLocalState() {
@@ -1159,7 +1149,6 @@
             state.generalChats = [{ id: 'gc-1', title: 'Общий чат', messages: [] }];
           }
           state.aiSettings = Object.assign(getDefaultState().aiSettings, state.aiSettings || {});
-          if (state.aiSettings.provider === 'ollama') state.aiSettings.provider = 'custom';
           if (!AI_PROVIDERS[state.aiSettings.provider]) {
             state.aiSettings.provider = 'zai';
             state.aiSettings.model = 'glm-4.5-flash';
@@ -1175,7 +1164,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       if (!skipCloud && currentUser && fbDb) {
         clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = setTimeout(() => pushToCloud(false), 900);
+        cloudSyncTimer = setTimeout(function() { pushToCloud(false); }, 900);
       }
     }
 
@@ -1196,7 +1185,7 @@
     function applyLang() {
       const dict = I18N[state.lang] || I18N.ru;
       document.documentElement.lang = state.lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
         const k = el.getAttribute('data-i18n');
         if (dict[k]) el.textContent = dict[k];
       });
@@ -1221,18 +1210,14 @@
       if ($('homeGreeting')) $('homeGreeting').textContent = g;
     }
 
-    function refreshIcons() {
-      try { if (window.lucide) window.lucide.createIcons(); } catch (e) {}
-    }
-
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
       currentTab = tab;
-      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.querySelectorAll('.tab-section').forEach(function(s) { s.classList.add('hidden'); });
       const target = $('tab-' + tab);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('[data-tab]').forEach(btn => {
+      document.querySelectorAll('[data-tab]').forEach(function(btn) {
         btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
       });
 
@@ -1242,40 +1227,33 @@
       if (tab === 'board') renderBoard();
       if (tab === 'ai') renderAiTab();
       if (tab === 'profile') renderProfile();
-      refreshIcons();
     }
 
     function openAiSettingsInProfile() {
       switchTab('profile');
-      setTimeout(() => {
-        const card = $('profileAiSettingsCard');
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 80);
+      setTimeout(function() { scrollToEl('profileAiSettingsCard'); }, 80);
     }
 
-    // ==================== HOME ====================
+    // ==================== HOME (RECENT, TASKS, CALENDAR) ====================
     function renderHome() {
       updateGreeting();
+      if ($('qaProjectsCount')) $('qaProjectsCount').textContent = state.files.length + (state.lang === 'ru' ? ' файлов' : ' files');
+      if ($('qaNotesCount')) $('qaNotesCount').textContent = state.notes.length + (state.lang === 'ru' ? ' заметок' : ' notes');
+
       const box = $('homeRecentFiles');
-      if (!box) return;
-      const recent = [...state.files].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 6);
-      if (!recent.length) {
-        box.innerHTML = '<div class="surface p-4 text-xs" style="color:var(--muted);">Нет файлов</div>';
-        return;
+      if (box) {
+        const recent = state.files.slice().sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 5);
+        box.innerHTML = recent.length ? recent.map(function(f) {
+          return '<button onclick="openFileFromAnywhere(\'' + f.id + '\')" class="surface w-full p-3.5 flex items-center justify-between text-left hover:opacity-90 transition">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+            '<div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono text-[11px] uppercase shrink-0" style="background:var(--surface-2);border:1px solid var(--border);">' + escHtml((f.ext || 'txt').slice(0, 4)) + '</div>' +
+            '<div class="min-w-0"><div class="text-sm font-medium truncate">' + escHtml(f.name) + '</div><div class="text-[11px]" style="color:var(--muted);">' + escHtml((f.ext || '').toUpperCase()) + '</div></div>' +
+            '</div><span style="color:var(--muted);">›</span></button>';
+        }).join('') : '<div class="surface p-4 text-xs" style="color:var(--muted);">Нет файлов</div>';
       }
-      box.innerHTML = recent.map(f => `
-        <button onclick="openFileFromAnywhere('${f.id}')" class="surface w-full p-3.5 flex items-center justify-between text-left hover:opacity-90 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-mono text-[11px] uppercase shrink-0" style="background:var(--card);border:1px solid var(--border);">${escHtml((f.ext || 'txt').slice(0, 4))}</div>
-            <div class="min-w-0">
-              <div class="text-sm font-medium truncate">${escHtml(f.name)}</div>
-              <div class="text-[11px]" style="color:var(--muted);">${escHtml((f.ext || '').toUpperCase())}</div>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color:var(--muted);"></i>
-        </button>
-      `).join('');
-      refreshIcons();
+
+      renderHomeTasks();
+      renderHomeCalendar();
     }
 
     function openFileFromAnywhere(id) {
@@ -1283,133 +1261,144 @@
       openFileWorkspace(id);
     }
 
-    // ==================== GLOBAL SEARCH, TASKS, CALENDAR ====================
+    function renderHomeTasks() {
+      const box = $('homeTasksList');
+      if (!box) return;
+      if ($('homeTasksCount')) $('homeTasksCount').textContent = String(state.tasks.length);
+      if (!state.tasks.length) {
+        box.innerHTML = '<div class="text-xs py-3 text-center" style="color:var(--muted);">Нет задач</div>';
+        return;
+      }
+      box.innerHTML = state.tasks.map(function(t) {
+        return '<div class="surface-2 px-3 py-2 flex items-center justify-between gap-2">' +
+          '<label class="flex items-center gap-2 text-xs cursor-pointer flex-1 min-w-0">' +
+          '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTask(\'' + t.id + '\')" />' +
+          '<span class="' + (t.done ? 'line-through opacity-50' : '') + ' truncate">' + escHtml(t.text) + '</span></label>' +
+          '<button onclick="deleteTask(\'' + t.id + '\')" class="text-xs px-1" style="color:var(--muted);">✕</button></div>';
+      }).join('');
+    }
+
+    function addTask() {
+      const inp = $('homeTaskInput');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      state.tasks.unshift({ id: 't-' + Date.now(), text: text, done: false });
+      inp.value = '';
+      renderHomeTasks();
+      persist();
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(function(x) { return x.id === id; });
+      if (t) { t.done = !t.done; renderHomeTasks(); persist(); }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(function(x) { return x.id !== id; });
+      renderHomeTasks();
+      persist();
+    }
+
+    function renderHomeCalendar() {
+      const now = new Date();
+      if ($('homeCalMonthLabel')) {
+        $('homeCalMonthLabel').textContent = now.toLocaleDateString(state.lang === 'ru' ? 'ru-RU' : 'en-US', { month: 'long', year: 'numeric' });
+      }
+      if ($('homeEventDate') && !$('homeEventDate').value) {
+        $('homeEventDate').value = now.toISOString().slice(0, 10);
+      }
+      const box = $('homeEventsList');
+      if (!box) return;
+      if (!state.events.length) {
+        box.innerHTML = '<div class="text-xs py-3 text-center" style="color:var(--muted);">Нет событий</div>';
+        return;
+      }
+      box.innerHTML = state.events.map(function(e) {
+        return '<div class="surface-2 px-3 py-2 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0"><div class="text-xs font-medium truncate">' + escHtml(e.title) + '</div>' +
+          '<div class="text-[11px] font-mono" style="color:var(--muted);">' + escHtml(e.date) + '</div></div>' +
+          '<button onclick="deleteCalendarEvent(\'' + e.id + '\')" class="text-xs px-1" style="color:var(--muted);">✕</button></div>';
+      }).join('');
+    }
+
+    function addCalendarEvent() {
+      const titleEl = $('homeEventTitle');
+      const dateEl = $('homeEventDate');
+      if (!titleEl) return;
+      const title = titleEl.value.trim();
+      const date = (dateEl && dateEl.value) ? dateEl.value : new Date().toISOString().slice(0, 10);
+      if (!title) return;
+      state.events.unshift({ id: 'e-' + Date.now(), title: title, date: date });
+      titleEl.value = '';
+      renderHomeCalendar();
+      persist();
+    }
+
+    function deleteCalendarEvent(id) {
+      state.events = state.events.filter(function(x) { return x.id !== id; });
+      renderHomeCalendar();
+      persist();
+    }
+
+    // ==================== GLOBAL SEARCH ====================
     function openSearchModal() {
       $('searchModal').classList.remove('hidden');
       $('globalSearchInput').value = '';
       renderGlobalSearch();
-      setTimeout(() => $('globalSearchInput').focus(), 40);
+      setTimeout(function() { $('globalSearchInput').focus(); }, 40);
     }
-    function closeSearchModal() { $('searchModal').classList.add('hidden'); }
+
+    function closeSearchModal() {
+      $('searchModal').classList.add('hidden');
+    }
 
     function renderGlobalSearch() {
       const q = ($('globalSearchInput').value || '').trim().toLowerCase();
       const box = $('globalSearchResults');
       const results = [];
-      state.files.forEach(f => {
-        if (!q || f.name.toLowerCase().includes(q)) results.push({ type: 'File', title: f.name, action: () => { closeSearchModal(); openFileFromAnywhere(f.id); } });
+      state.files.forEach(function(f) {
+        if (!q || f.name.toLowerCase().includes(q)) {
+          results.push({ type: 'File', title: f.name, action: function() { closeSearchModal(); openFileFromAnywhere(f.id); } });
+        }
       });
-      state.notes.forEach(n => {
-        if (!q || (n.title + ' ' + n.body).toLowerCase().includes(q)) results.push({ type: 'Note', title: n.title || 'Без названия', action: () => { closeSearchModal(); activeNoteId = n.id; switchTab('notes'); } });
+      state.notes.forEach(function(n) {
+        if (!q || (n.title + ' ' + n.body).toLowerCase().includes(q)) {
+          results.push({ type: 'Note', title: n.title || 'Без названия', action: function() { closeSearchModal(); activeNoteId = n.id; switchTab('notes'); } });
+        }
       });
-      state.tasks.forEach(t => {
-        if (!q || t.text.toLowerCase().includes(q)) results.push({ type: 'Task', title: t.text, action: () => { closeSearchModal(); openTasksModal(); } });
+      state.tasks.forEach(function(t) {
+        if (!q || t.text.toLowerCase().includes(q)) {
+          results.push({ type: 'Task', title: t.text, action: function() { closeSearchModal(); switchTab('home'); scrollToEl('homeTasksBlock'); } });
+        }
       });
-      state.events.forEach(ev => {
-        if (!q || ev.title.toLowerCase().includes(q)) results.push({ type: 'Event', title: ev.title + ' (' + ev.date + ')', action: () => { closeSearchModal(); openCalendarModal(); } });
+      state.events.forEach(function(ev) {
+        if (!q || ev.title.toLowerCase().includes(q)) {
+          results.push({ type: 'Event', title: ev.title + ' (' + ev.date + ')', action: function() { closeSearchModal(); switchTab('home'); scrollToEl('homeCalendarBlock'); } });
+        }
       });
       if (!results.length) {
         box.innerHTML = '<div class="text-xs p-3 text-center" style="color:var(--muted);">Ничего не найдено</div>';
         return;
       }
       box.innerHTML = '';
-      results.slice(0, 15).forEach(r => {
+      results.slice(0, 15).forEach(function(r) {
         const btn = document.createElement('button');
-        btn.className = 'w-full card px-3 py-2.5 flex items-center justify-between text-left text-xs hover:opacity-90';
+        btn.className = 'w-full surface-2 px-3 py-2.5 flex items-center justify-between text-left text-xs hover:opacity-90';
         btn.innerHTML = '<span class="truncate font-medium">' + escHtml(r.title) + '</span><span class="font-mono text-[10px] ml-2" style="color:var(--muted);">' + r.type + '</span>';
         btn.onclick = r.action;
         box.appendChild(btn);
       });
     }
 
-    function openTasksModal() { $('tasksModal').classList.remove('hidden'); renderTasks(); }
-    function closeTasksModal() { $('tasksModal').classList.add('hidden'); }
-    function renderTasks() {
-      const box = $('tasksList');
-      if (!state.tasks.length) {
-        box.innerHTML = '<div class="text-xs text-center py-4" style="color:var(--muted);">Нет задач</div>';
-        return;
-      }
-      box.innerHTML = state.tasks.map(t => `
-        <div class="card px-3 py-2.5 flex items-center justify-between gap-2">
-          <label class="flex items-center gap-2.5 text-sm cursor-pointer flex-1 min-w-0">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
-            <span class="${t.done ? 'line-through opacity-50' : ''} truncate">${escHtml(t.text)}</span>
-          </label>
-          <button onclick="deleteTask('${t.id}')" class="text-xs px-1.5" style="color:var(--muted);">✕</button>
-        </div>
-      `).join('');
-    }
-    function addTask() {
-      const inp = $('newTaskInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      state.tasks.unshift({ id: 't-' + Date.now(), text, done: false });
-      inp.value = '';
-      renderTasks();
-      persist();
-    }
-    function toggleTask(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (t) { t.done = !t.done; renderTasks(); persist(); }
-    }
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(x => x.id !== id);
-      renderTasks();
-      persist();
-    }
-
-    function openCalendarModal() {
-      $('calendarModal').classList.remove('hidden');
-      if (!$('newEventDate').value) $('newEventDate').value = new Date().toISOString().slice(0, 10);
-      renderCalendarEvents();
-    }
-    function closeCalendarModal() { $('calendarModal').classList.add('hidden'); }
-    function renderCalendarEvents() {
-      const box = $('calendarEventsList');
-      if (!state.events.length) {
-        box.innerHTML = '<div class="text-xs text-center py-4" style="color:var(--muted);">Нет событий</div>';
-        return;
-      }
-      box.innerHTML = state.events.map(e => `
-        <div class="card px-3 py-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-sm font-medium truncate">${escHtml(e.title)}</div>
-            <div class="text-[11px] font-mono" style="color:var(--muted);">${escHtml(e.date)}</div>
-          </div>
-          <button onclick="deleteCalendarEvent('${e.id}')" class="text-xs px-1.5" style="color:var(--muted);">✕</button>
-        </div>
-      `).join('');
-    }
-    function addCalendarEvent() {
-      const title = $('newEventTitle').value.trim();
-      const date = $('newEventDate').value || new Date().toISOString().slice(0, 10);
-      if (!title) return;
-      state.events.unshift({ id: 'e-' + Date.now(), title, date });
-      $('newEventTitle').value = '';
-      renderCalendarEvents();
-      persist();
-    }
-    function deleteCalendarEvent(id) {
-      state.events = state.events.filter(x => x.id !== id);
-      renderCalendarEvents();
-      persist();
-    }
-
-    // ==================== FILES & CLEAN IFRAME PREVIEW ====================
+    // ==================== FILES & PREVIEW ====================
     function isCodeExt(ext) {
       return ['html', 'htm', 'css', 'js', 'json', 'md', 'txt', 'svg'].includes((ext || '').toLowerCase());
-    }
-    function getFileCategory(ext) {
-      const e = (ext || '').toLowerCase();
-      if (['html', 'htm', 'css', 'js', 'json', 'svg'].includes(e)) return 'code';
-      if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'webm', 'mp3', 'wav', 'ogg'].includes(e)) return 'media';
-      return 'doc';
     }
 
     function setFileFilter(filter) {
       currentFileFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(b => {
+      document.querySelectorAll('.filter-pill').forEach(function(b) {
         const active = b.getAttribute('data-filter') === filter;
         b.className = (active ? 'filter-pill btn-primary' : 'filter-pill btn-secondary') + ' px-3 py-1.5 text-xs shrink-0';
       });
@@ -1419,8 +1408,9 @@
     function renderFilesList() {
       const q = ($('filesSearchInput').value || '').trim().toLowerCase();
       const grid = $('filesGrid');
-      const list = state.files.filter(f => {
-        if (currentFileFilter !== 'all' && getFileCategory(f.ext) !== currentFileFilter) return false;
+      const list = state.files.filter(function(f) {
+        if (currentFileFilter === 'code' && !['html', 'htm', 'css', 'js', 'json', 'svg'].includes((f.ext || '').toLowerCase())) return false;
+        if (currentFileFilter === 'doc' && ['html', 'htm', 'css', 'js', 'json', 'svg'].includes((f.ext || '').toLowerCase())) return false;
         if (q && !f.name.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -1428,25 +1418,19 @@
         grid.innerHTML = '<div class="surface p-6 text-xs text-center col-span-full" style="color:var(--muted);">Файлы не найдены</div>';
         return;
       }
-      grid.innerHTML = list.map(f => `
-        <button onclick="openFileWorkspace('${f.id}')" class="surface p-4 text-left flex items-center justify-between gap-3 hover:opacity-90 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-mono text-[11px] uppercase shrink-0" style="background:var(--card);border:1px solid var(--border);">${escHtml((f.ext || 'txt').slice(0, 4))}</div>
-            <div class="min-w-0">
-              <div class="text-sm font-medium truncate">${escHtml(f.name)}</div>
-              <div class="text-[11px]" style="color:var(--muted);">${escHtml((f.ext || '').toUpperCase())}</div>
-            </div>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0" style="color:var(--muted);"></i>
-        </button>
-      `).join('');
-      refreshIcons();
+      grid.innerHTML = list.map(function(f) {
+        return '<button onclick="openFileWorkspace(\'' + f.id + '\')" class="surface p-4 text-left flex items-center justify-between gap-3 hover:opacity-90 transition">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+          '<div class="w-10 h-10 rounded-lg flex items-center justify-center font-mono text-[11px] uppercase shrink-0" style="background:var(--surface-2);border:1px solid var(--border);">' + escHtml((f.ext || 'txt').slice(0, 4)) + '</div>' +
+          '<div class="min-w-0"><div class="text-sm font-medium truncate">' + escHtml(f.name) + '</div><div class="text-[11px]" style="color:var(--muted);">' + escHtml((f.ext || '').toUpperCase()) + '</div></div>' +
+          '</div><span style="color:var(--muted);">›</span></button>';
+      }).join('');
     }
 
     function openNewFileModal() {
       $('newFileModal').classList.remove('hidden');
       $('newFileNameInput').value = '';
-      setTimeout(() => $('newFileNameInput').focus(), 40);
+      setTimeout(function() { $('newFileNameInput').focus(); }, 40);
     }
     function closeNewFileModal() { $('newFileModal').classList.add('hidden'); }
 
@@ -1457,10 +1441,9 @@
       const ext = name.split('.').pop().toLowerCase();
       const f = {
         id: 'f-' + Date.now(),
-        name,
-        ext,
+        name: name,
+        ext: ext,
         content: ext === 'html' ? '<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>' + escHtml(name) + '</title><style>body{background:#0A0A0B;color:#F4F4F6;font-family:-apple-system,sans-serif;padding:32px;}' + END_STYLE + '</head>\n<body><h1>' + escHtml(name) + '</h1></body>\n</html>' : '',
-        isDataUrl: false,
         updatedAt: Date.now()
       };
       state.files.unshift(f);
@@ -1471,17 +1454,15 @@
 
     function handleFileUpload(ev) {
       const files = Array.from(ev.target.files || []);
-      files.forEach(file => {
+      files.forEach(function(file) {
         const ext = (file.name.split('.').pop() || 'txt').toLowerCase();
         const reader = new FileReader();
-        const textMode = isCodeExt(ext);
-        reader.onload = () => {
+        reader.onload = function() {
           state.files.unshift({
             id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             name: file.name,
-            ext,
+            ext: ext,
             content: String(reader.result || ''),
-            isDataUrl: !textMode,
             updatedAt: Date.now()
           });
           renderFilesList();
@@ -1489,41 +1470,27 @@
           persist();
           toast(file.name + ' загружен');
         };
-        if (textMode) reader.readAsText(file);
-        else reader.readAsDataURL(file);
+        reader.readAsText(file);
       });
       ev.target.value = '';
     }
 
     function openFileWorkspace(id) {
-      const f = state.files.find(x => x.id === id);
+      const f = state.files.find(function(x) { return x.id === id; });
       if (!f) return;
       currentFileId = id;
       $('filesListView').classList.add('hidden');
       $('fileWorkspaceView').classList.remove('hidden');
-      $('quickLookBanner').classList.toggle('hidden', !isLocalQuickLook());
 
       $('wsFileName').textContent = f.name;
       $('wsFileExt').textContent = (f.ext || 'file').toUpperCase();
-      $('wsBrowserUrl').textContent = 'https://anything.github.io/' + f.name;
+      $('wsBrowserUrl').textContent = 'https://oxystudio.github.io/' + f.name;
       $('wsCodeLangLabel').textContent = (f.ext || 'txt').toUpperCase();
       $('wsAiTitle').textContent = 'Anything AI • ' + f.name;
+      $('wsCodeTextarea').value = f.content || '';
       syncModelSelectors();
-
-      if (isCodeExt(f.ext) && !f.isDataUrl) {
-        $('wsCodeControls').classList.remove('hidden');
-        $('wsCodeArea').classList.remove('hidden');
-        $('wsMediaArea').classList.add('hidden');
-        $('wsCodeTextarea').value = f.content || '';
-        setWsMode('preview');
-        renderFileAiMessages();
-      } else {
-        $('wsCodeControls').classList.add('hidden');
-        $('wsCodeArea').classList.add('hidden');
-        $('wsMediaArea').classList.remove('hidden');
-        renderMediaContent(f, $('wsMediaArea'));
-      }
-      refreshIcons();
+      setWsMode('preview');
+      renderFileAiMessages();
     }
 
     function closeFileWorkspace() {
@@ -1536,11 +1503,11 @@
     function deleteCurrentFile() {
       if (!currentFileId) return;
       const idToDelete = currentFileId;
-      state.files = state.files.filter(f => f.id !== idToDelete);
+      state.files = state.files.filter(function(f) { return f.id !== idToDelete; });
       delete state.aiChatsByFile[idToDelete];
       closeFileWorkspace();
       persist();
-      toast(state.lang === 'ru' ? 'Файл удалён' : 'File deleted');
+      toast('Файл удалён');
     }
 
     function setWsMode(mode) {
@@ -1553,20 +1520,20 @@
       $('wsModeCode').className = (mode === 'code' ? 'btn-primary' : 'btn-secondary') + ' px-3.5 py-1.5 text-xs';
       $('wsModeAi').className = (mode === 'ai' ? 'btn-primary' : 'btn-secondary') + ' px-3.5 py-1.5 text-xs';
 
-      if (mode === 'preview') requestAnimationFrame(() => updatePreview(false));
+      if (mode === 'preview') requestAnimationFrame(function() { updatePreview(false); });
       if (mode === 'ai') renderFileAiMessages();
     }
 
     function setViewportWidth(w) {
       currentVpWidth = w;
       if ($('wsIframe')) $('wsIframe').style.width = w;
-      document.querySelectorAll('.vp-btn').forEach(b => {
+      document.querySelectorAll('.vp-btn').forEach(function(b) {
         b.className = (b.getAttribute('data-vp') === w ? 'vp-btn btn-primary' : 'vp-btn btn-secondary') + ' px-2 py-1 text-[11px] font-mono';
       });
     }
 
     function onCodeEditorInput() {
-      const f = state.files.find(x => x.id === currentFileId);
+      const f = state.files.find(function(x) { return x.id === currentFileId; });
       if (!f) return;
       f.content = $('wsCodeTextarea').value;
       f.updatedAt = Date.now();
@@ -1578,7 +1545,7 @@
       if (!ta) return;
       ta.select();
       document.execCommand('copy');
-      toast(state.lang === 'ru' ? 'Код скопирован' : 'Code copied');
+      toast('Код скопирован');
     }
 
     function buildFullHtmlDocument(file) {
@@ -1588,65 +1555,41 @@
         if (/<html[\s>]/i.test(raw) || /<!doctype\s+html/i.test(raw)) return raw;
         return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head><body>' + raw + '</body></html>';
       }
-      if (ext === 'svg') {
-        return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0A0A0B;}' + END_STYLE + '</head><body>' + raw + '</body></html>';
-      }
       if (ext === 'css') {
         return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>' + raw + END_STYLE + '</head><body style="padding:32px;font-family:-apple-system,sans-serif;"><h2>CSS Preview: ' + escHtml(file.name) + '</h2><p style="margin:12px 0;">Live style preview</p><button class="demo-btn">Demo Button</button></body></html>';
       }
       if (ext === 'js') {
-        return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0B;color:#F4F4F6;font-family:monospace;padding:20px;font-size:13px;}.log{padding:6px 0;border-bottom:1px solid #26262A;}' + END_STYLE + '</head><body><div id="out"></div><script>const o=document.getElementById("out");const lg=console.log;console.log=(...a)=>{const d=document.createElement("div");d.className="log";d.textContent="> "+a.join(" ");o.appendChild(d);lg(...a);};try{' + raw + '}catch(e){console.log("ERROR:",e.message);}' + END_SCRIPT + '</body></html>';
+        return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0B;color:#F4F4F6;font-family:monospace;padding:20px;font-size:13px;}.log{padding:6px 0;border-bottom:1px solid #232327;}' + END_STYLE + '</head><body><div id="out"></div><script>const o=document.getElementById("out");const lg=console.log;console.log=(...a)=>{const d=document.createElement("div");d.className="log";d.textContent="> "+a.join(" ");o.appendChild(d);lg(...a);};try{' + raw + '}catch(e){console.log("ERROR:",e.message);}' + END_SCRIPT + '</body></html>';
       }
       return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{background:#0A0A0B;color:#F4F4F6;font-family:monospace;padding:24px;white-space:pre-wrap;line-height:1.6;}' + END_STYLE + '</head><body>' + escHtml(raw) + '</body></html>';
     }
 
     function updatePreview(showNotice) {
-      const f = state.files.find(x => x.id === currentFileId);
+      const f = state.files.find(function(x) { return x.id === currentFileId; });
       const ifr = $('wsIframe');
       if (!f || !ifr) return;
       ifr.style.width = currentVpWidth;
       ifr.srcdoc = buildFullHtmlDocument(f);
-      if (showNotice) toast(state.lang === 'ru' ? 'Просмотр обновлён' : 'Preview refreshed');
+      if (showNotice) toast('Просмотр обновлён');
     }
 
     function openPreviewNewTab() {
-      const f = state.files.find(x => x.id === currentFileId);
+      const f = state.files.find(function(x) { return x.id === currentFileId; });
       if (!f) return;
       const blob = new Blob([buildFullHtmlDocument(f)], { type: 'text/html' });
       window.open(URL.createObjectURL(blob), '_blank');
     }
 
-    function renderMediaContent(f, container) {
-      const ext = (f.ext || '').toLowerCase();
-      if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
-        container.innerHTML = '<img src="' + f.content + '" alt="' + escHtml(f.name) + '" class="max-w-full max-h-[70vh] rounded-xl object-contain" />';
-      } else if (['mp4', 'webm'].includes(ext)) {
-        container.innerHTML = '<video controls src="' + f.content + '" class="max-w-full max-h-[70vh] rounded-xl"></video>';
-      } else if (['mp3', 'wav', 'ogg'].includes(ext)) {
-        container.innerHTML = '<audio controls src="' + f.content + '" class="w-full max-w-md"></audio>';
-      } else if (ext === 'pdf') {
-        container.innerHTML = '<iframe src="' + f.content + '" class="w-full h-[70vh] rounded-xl border-0"></iframe>';
-      } else {
-        container.innerHTML = '<pre class="text-xs font-mono whitespace-pre-wrap w-full overflow-auto">' + escHtml(f.content) + '</pre>';
-      }
-    }
-
     function openFsPreview() {
-      const f = state.files.find(x => x.id === currentFileId);
+      const f = state.files.find(function(x) { return x.id === currentFileId; });
       if (!f) return;
       $('fsPreviewTitle').textContent = f.name;
-      const body = $('fsPreviewBody');
-      if (isCodeExt(f.ext) && !f.isDataUrl) {
-        body.innerHTML = '<iframe id="fsIframe" class="h-full rounded-lg border-0" style="width:100%;background:#FFFFFF;"></iframe>';
-        $('fsPreviewOverlay').classList.remove('hidden');
-        requestAnimationFrame(() => {
-          const ifr = $('fsIframe');
-          if (ifr) ifr.srcdoc = buildFullHtmlDocument(f);
-        });
-      } else {
-        renderMediaContent(f, body);
-        $('fsPreviewOverlay').classList.remove('hidden');
-      }
+      $('fsPreviewBody').innerHTML = '<iframe id="fsIframe" class="h-full rounded-lg border-0" style="width:100%;background:#FFFFFF;"></iframe>';
+      $('fsPreviewOverlay').classList.remove('hidden');
+      requestAnimationFrame(function() {
+        const ifr = $('fsIframe');
+        if (ifr) ifr.srcdoc = buildFullHtmlDocument(f);
+      });
     }
 
     function setFsWidth(w) {
@@ -1658,32 +1601,22 @@
       $('fsPreviewBody').innerHTML = '';
     }
 
-    // ==================== REAL OPEN-SOURCE AI (QWEN / DEEPSEEK / GLM / LLAMA) ====================
-    function syncModelSelectors() {
-      const prov = state.aiSettings.provider || 'openrouter';
-      const models = (AI_PROVIDERS[prov] || AI_PROVIDERS.openrouter).models;
-      const curModel = prov === 'ollama' ? (state.aiSettings.customModel || 'qwen2.5-coder:7b') : (state.aiSettings.model || models[0].id);
-
-      const optsHtml = models.map(m => '<option value="' + escHtml(m.id) + '" ' + (m.id === curModel ? 'selected' : '') + '>' + escHtml(m.label) + '</option>').join('');
-      if ($('aiModelSelect')) $('aiModelSelect').innerHTML = optsHtml;
-      if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
-      if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
-
-    // ==================== REAL OPEN-SOURCE AI (Z.AI GLM / GOOGLE / OPENROUTER / GROQ) ====================
+    // ==================== REAL AI ENGINE (Z.AI GLM / GOOGLE / OPENROUTER / GROQ) ====================
     function syncModelSelectors() {
       const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
       const models = AI_PROVIDERS[prov].models;
       const curModel = prov === 'custom'
         ? (state.aiSettings.customModel || 'qwen2.5-coder:7b')
-        : (models.some(m => m.id === state.aiSettings.model) ? state.aiSettings.model : models[0].id);
+        : (models.some(function(m) { return m.id === state.aiSettings.model; }) ? state.aiSettings.model : models[0].id);
 
-      const optsHtml = models.map(m => '<option value="' + escHtml(m.id) + '" ' + (m.id === curModel ? 'selected' : '') + '>' + escHtml(m.label) + '</option>').join('');
+      const optsHtml = models.map(function(m) {
+        return '<option value="' + escHtml(m.id) + '" ' + (m.id === curModel ? 'selected' : '') + '>' + escHtml(m.label) + '</option>';
+      }).join('');
+
       if ($('aiModelSelect')) $('aiModelSelect').innerHTML = optsHtml;
       if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
       if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
-
-      const statusLabel = prov.toUpperCase() + ' • ' + curModel.split('/').pop();
-      if ($('aiStatusText')) $('aiStatusText').textContent = statusLabel;
+      if ($('aiStatusText')) $('aiStatusText').textContent = prov.toUpperCase() + ' • ' + curModel.split('/').pop();
     }
 
     function onQuickModelChange(modelId) {
@@ -1693,9 +1626,22 @@
       toast('Модель: ' + modelId.split('/').pop());
     }
 
+    function toggleKeyVisibility() {
+      const inp = $('aiKeyInput');
+      const btn = $('toggleKeyBtn');
+      if (!inp || !btn) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Скрыть';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Показать';
+      }
+    }
+
     async function fetchWithTimeout(url, options, timeoutMs) {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), timeoutMs || 25000);
+      const timer = setTimeout(function() { ctrl.abort(); }, timeoutMs || 28000);
       try {
         const res = await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
         clearTimeout(timer);
@@ -1712,10 +1658,10 @@
       const apiKey = (cfg.apiKey || '').trim();
 
       if (!apiKey && prov !== 'custom') {
-        const msg = state.lang === 'ru'
-          ? 'Не указан API-ключ для ' + prov.toUpperCase() + '. Откройте Профиль → Настройки ИИ и вставьте бесплатный ключ (Z.ai GLM или Google AI).'
-          : 'API key is missing for ' + prov.toUpperCase() + '. Open Profile → AI Settings and add your free key.';
-        return { ok: false, error: msg };
+        return {
+          ok: false,
+          error: 'Не указан API-ключ для ' + prov.toUpperCase() + '. Откройте Профиль → Настройки ИИ и вставьте бесплатный ключ.'
+        };
       }
 
       const endpoint = prov === 'custom'
@@ -1728,15 +1674,15 @@
       const headers = { 'Content-Type': 'application/json' };
       if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
       if (prov === 'openrouter') {
-        headers['HTTP-Referer'] = window.location.origin || 'https://anything.github.io';
+        headers['HTTP-Referer'] = window.location.origin || 'https://oxystudio.github.io';
         headers['X-Title'] = 'Anything Workspace';
       }
 
       try {
         const res = await fetchWithTimeout(endpoint, {
           method: 'POST',
-          headers,
-          body: JSON.stringify({ model, messages })
+          headers: headers,
+          body: JSON.stringify({ model: model, messages: messages })
         }, 30000);
 
         if (!res.ok) {
@@ -1754,10 +1700,7 @@
         if (content) return { ok: true, text: content };
         return { ok: false, error: 'Пустой ответ от модели ' + model };
       } catch (err) {
-        const hint = isLocalQuickLook()
-          ? 'Файл открыт локально в iOS QuickLook (он блокирует интернет). Откройте через Safari на GitHub Pages.'
-          : 'Сетевая ошибка (' + prov.toUpperCase() + '): ' + (err.message || 'Нет соединения / CORS');
-        return { ok: false, error: hint };
+        return { ok: false, error: 'Сетевая ошибка (' + prov.toUpperCase() + '): ' + (err.message || 'Нет соединения / CORS') };
       }
     }
 
@@ -1770,35 +1713,26 @@
 
     function renderAiBubbleHtml(m, targetId, idx) {
       if (m.role === 'user') {
-        return '<div class="flex justify-end"><div class="card px-3.5 py-2.5 text-xs max-w-[85%]">' + escHtml(m.text) + '</div></div>';
+        return '<div class="flex justify-end"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[85%]">' + escHtml(m.text) + '</div></div>';
       }
       if (m.isError) {
-        return `
-          <div class="flex justify-start">
-            <div class="card p-3.5 text-xs max-w-[92%] space-y-2.5" style="border-color:var(--danger);">
-              <div class="leading-relaxed">${escHtml(m.text)}</div>
-              <button onclick="openAiSettingsInProfile()" class="btn-primary px-3 py-1.5 text-[11px]">Настроить бесплатный ключ (OpenRouter / Groq)</button>
-            </div>
-          </div>
-        `;
+        return '<div class="flex justify-start"><div class="surface-2 p-3.5 text-xs max-w-[92%] space-y-2.5" style="border-color:var(--danger);">' +
+          '<div class="leading-relaxed">' + escHtml(m.text) + '</div>' +
+          '<button onclick="openAiSettingsInProfile()" class="btn-primary px-3 py-1.5 text-[11px]">Открыть настройки ИИ</button></div></div>';
       }
       if (m.appliedCode) {
         const spoilerId = 'code-sp-' + targetId + '-' + idx;
-        return `
-          <div class="flex justify-start">
-            <div class="card p-3.5 text-xs max-w-[92%] space-y-2.5">
-              <div>${escHtml(m.text)}</div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="jumpToFilePreview('${targetId}')" class="btn-primary px-3 py-1.5 text-[11px]">Обновить просмотр</button>
-                <button onclick="document.getElementById('${spoilerId}').classList.toggle('hidden')" class="btn-secondary px-3 py-1.5 text-[11px]">Показать код</button>
-                <button onclick="undoFileCode('${targetId}', ${idx})" class="btn-secondary px-3 py-1.5 text-[11px]">Отменить (Undo)</button>
-              </div>
-              <pre id="${spoilerId}" class="hidden p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto max-h-56" style="background:var(--bg);border:1px solid var(--border);">${escHtml(m.appliedCode)}</pre>
-            </div>
-          </div>
-        `;
+        return '<div class="flex justify-start"><div class="surface-2 p-3.5 text-xs max-w-[92%] space-y-2.5">' +
+          '<div>' + escHtml(m.text) + '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<button onclick="jumpToFilePreview(\'' + targetId + '\')" class="btn-primary px-3 py-1.5 text-[11px]">Обновить просмотр</button>' +
+          '<button onclick="document.getElementById(\'' + spoilerId + '\').classList.toggle(\'hidden\')" class="btn-secondary px-3 py-1.5 text-[11px]">Показать код</button>' +
+          '<button onclick="undoFileCode(\'' + targetId + '\', ' + idx + ')" class="btn-secondary px-3 py-1.5 text-[11px]">Отменить (Undo)</button>' +
+          '</div>' +
+          '<pre id="' + spoilerId + '" class="hidden p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto max-h-56" style="background:var(--bg);border:1px solid var(--border);">' + escHtml(m.appliedCode) + '</pre>' +
+          '</div></div>';
       }
-      return '<div class="flex justify-start"><div class="card px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed">' + escHtml(m.text) + '</div></div>';
+      return '<div class="flex justify-start"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed">' + escHtml(m.text) + '</div></div>';
     }
 
     // ==================== ISOLATED FILE AI CHAT ====================
@@ -1810,7 +1744,7 @@
         box.innerHTML = '<div class="text-xs text-center py-8" style="color:var(--muted);">Напишите запрос — ИИ напишет или изменит код этого файла.</div>';
         return;
       }
-      box.innerHTML = msgs.map((m, idx) => renderAiBubbleHtml(m, currentFileId, idx)).join('');
+      box.innerHTML = msgs.map(function(m, idx) { return renderAiBubbleHtml(m, currentFileId, idx); }).join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -1822,7 +1756,7 @@
     }
 
     function undoFileCode(fileId, msgIdx) {
-      const f = state.files.find(x => x.id === fileId);
+      const f = state.files.find(function(x) { return x.id === fileId; });
       const list = state.aiChatsByFile[fileId] || [];
       const m = list[msgIdx];
       if (!f || !m || typeof m.prevCode !== 'string') return;
@@ -1837,7 +1771,7 @@
     }
 
     async function runFileAiRequest(fileId, promptText) {
-      const f = state.files.find(x => x.id === fileId);
+      const f = state.files.find(function(x) { return x.id === fileId; });
       if (!f || !promptText) return;
       if (!state.aiChatsByFile[fileId]) state.aiChatsByFile[fileId] = [];
 
@@ -1847,7 +1781,7 @@
       if (currentTab === 'ai') renderAiMainMessages();
 
       const prevCode = f.content || '';
-      const sys = 'You are a senior frontend engineer. Modify or create the complete working file "' + f.name + '" (' + f.ext + ') according to the user request. Return ONLY the complete updated file code inside a single markdown code block ```' + f.ext + ' ... ``` with rich, accurate content, clean modern CSS, and working JS.';
+      const sys = 'You are a senior frontend developer. Modify or create the complete working file "' + f.name + '" (' + f.ext + ') according to the user request. Return ONLY the complete updated file code inside a single markdown code block ```' + f.ext + ' ... ```.';
       const res = await callRealAI([
         { role: 'system', content: sys },
         { role: 'user', content: 'Current code:\n' + prevCode.slice(0, 6000) + '\n\nUser request: ' + promptText }
@@ -1868,7 +1802,7 @@
             role: 'assistant',
             text: 'Готово! Код в файле «' + f.name + '» обновлён.',
             appliedCode: extracted,
-            prevCode
+            prevCode: prevCode
           };
         } else {
           state.aiChatsByFile[fileId][loadingIdx] = { role: 'assistant', text: res.text };
@@ -1899,30 +1833,42 @@
     function renderAiTab() {
       syncModelSelectors();
       const fileList = $('aiFileChatsList');
-      fileList.innerHTML = state.files.filter(f => isCodeExt(f.ext) && !f.isDataUrl).map(f => {
+      fileList.innerHTML = state.files.map(function(f) {
         const active = activeAiChat.type === 'file' && activeAiChat.id === f.id;
-        return `<button onclick="selectAiChat('file','${f.id}')" class="nav-item ${active ? 'active' : ''} text-xs py-2"><i data-lucide="file-code" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escHtml(f.name)}</span></button>`;
+        return '<button onclick="selectAiChat(\'file\',\'' + f.id + '\')" class="nav-item ' + (active ? 'active' : '') + ' text-xs py-2"><span class="truncate">' + escHtml(f.name) + '</span></button>';
       }).join('');
 
       const genList = $('aiGeneralChatsList');
-      genList.innerHTML = state.generalChats.map(c => {
+      genList.innerHTML = state.generalChats.map(function(c) {
         const active = activeAiChat.type === 'general' && activeAiChat.id === c.id;
-        return `<button onclick="selectAiChat('general','${c.id}')" class="nav-item ${active ? 'active' : ''} text-xs py-2"><i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escHtml(c.title)}</span></button>`;
+        return '<div class="flex items-center gap-1">' +
+          '<button onclick="selectAiChat(\'general\',\'' + c.id + '\')" class="nav-item ' + (active ? 'active' : '') + ' text-xs py-2 flex-1 min-w-0"><span class="truncate">' + escHtml(c.title) + '</span></button>' +
+          (state.generalChats.length > 1 ? '<button onclick="deleteGeneralChat(\'' + c.id + '\')" class="text-xs px-1.5 py-1" style="color:var(--muted);">✕</button>' : '') +
+          '</div>';
       }).join('');
 
       renderAiMainMessages();
-      refreshIcons();
     }
 
     function selectAiChat(type, id) {
-      activeAiChat = { type, id };
+      activeAiChat = { type: type, id: id };
       renderAiTab();
     }
 
     function createGeneralChat() {
       const id = 'gc-' + Date.now();
-      state.generalChats.unshift({ id, title: 'Чат ' + (state.generalChats.length + 1), messages: [] });
-      activeAiChat = { type: 'general', id };
+      state.generalChats.unshift({ id: id, title: 'Чат ' + (state.generalChats.length + 1), messages: [] });
+      activeAiChat = { type: 'general', id: id };
+      persist();
+      renderAiTab();
+    }
+
+    function deleteGeneralChat(id) {
+      state.generalChats = state.generalChats.filter(function(c) { return c.id !== id; });
+      if (!state.generalChats.length) state.generalChats.push({ id: 'gc-1', title: 'Общий чат', messages: [] });
+      if (activeAiChat.type === 'general' && activeAiChat.id === id) {
+        activeAiChat = { type: 'general', id: state.generalChats[0].id };
+      }
       persist();
       renderAiTab();
     }
@@ -1931,21 +1877,21 @@
       const box = $('aiMainMessages');
       if (!box) return;
       if (activeAiChat.type === 'file') {
-        const f = state.files.find(x => x.id === activeAiChat.id);
+        const f = state.files.find(function(x) { return x.id === activeAiChat.id; });
         $('activeAiChatTitle').textContent = f ? f.name : 'File';
         $('activeAiChatSub').textContent = 'Чат проекта — код файла обновляется автоматически';
         const msgs = state.aiChatsByFile[activeAiChat.id] || [];
         box.innerHTML = msgs.length
-          ? msgs.map((m, idx) => renderAiBubbleHtml(m, activeAiChat.id, idx)).join('')
+          ? msgs.map(function(m, idx) { return renderAiBubbleHtml(m, activeAiChat.id, idx); }).join('')
           : '<div class="text-xs text-center py-8" style="color:var(--muted);">Напишите запрос для редактирования этого файла</div>';
       } else {
-        const c = state.generalChats.find(x => x.id === activeAiChat.id) || state.generalChats[0];
+        const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; }) || state.generalChats[0];
         if (!c) return;
         $('activeAiChatTitle').textContent = c.title;
         $('activeAiChatSub').textContent = 'Anything AI';
         box.innerHTML = c.messages.length
-          ? c.messages.map((m, idx) => renderAiBubbleHtml(m, c.id, idx)).join('')
-          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос Qwen, DeepSeek или GLM</div>';
+          ? c.messages.map(function(m, idx) { return renderAiBubbleHtml(m, c.id, idx); }).join('')
+          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос Z.ai GLM, Gemini или Qwen</div>';
       }
       box.scrollTop = box.scrollHeight;
     }
@@ -1961,17 +1907,17 @@
         return;
       }
 
-      const c = state.generalChats.find(x => x.id === activeAiChat.id);
+      const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; });
       if (!c) return;
-      c.messages.push({ role: 'user', text });
+      c.messages.push({ role: 'user', text: text });
       if (c.messages.length === 1) c.title = text.slice(0, 28);
       const loadingIdx = c.messages.push({ role: 'assistant', text: 'Думаю...' }) - 1;
       renderAiTab();
 
-      const res = await callRealAI([
-        { role: 'system', content: 'You are Anything AI, a concise helpful assistant.' },
-        ...c.messages.slice(0, loadingIdx).slice(-8).map(m => ({ role: m.role, content: m.text }))
-      ]);
+      const history = c.messages.slice(0, loadingIdx).slice(-8).map(function(m) {
+        return { role: m.role, content: m.text };
+      });
+      const res = await callRealAI([{ role: 'system', content: 'You are Anything AI, a concise helpful assistant.' }].concat(history));
 
       c.messages[loadingIdx] = res.ok
         ? { role: 'assistant', text: res.text }
@@ -1985,7 +1931,7 @@
       if (activeAiChat.type === 'file') {
         state.aiChatsByFile[activeAiChat.id] = [];
       } else {
-        const c = state.generalChats.find(x => x.id === activeAiChat.id);
+        const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; });
         if (c) c.messages = [];
       }
       persist();
@@ -1999,17 +1945,16 @@
       if (!state.notes.length) {
         state.notes.push({ id: 'n-' + Date.now(), title: 'Новая заметка', body: '', checklist: [], updatedAt: Date.now() });
       }
-      if (!state.notes.find(n => n.id === activeNoteId)) activeNoteId = state.notes[0].id;
+      if (!state.notes.find(function(n) { return n.id === activeNoteId; })) activeNoteId = state.notes[0].id;
 
-      const filtered = state.notes.filter(n => !q || (n.title + ' ' + n.body).toLowerCase().includes(q));
-      list.innerHTML = filtered.map(n => `
-        <button onclick="selectNote('${n.id}')" class="surface w-full p-3.5 text-left transition ${n.id === activeNoteId ? 'ring-1 ring-white/30' : 'opacity-80'}">
-          <div class="text-sm font-medium truncate">${escHtml(n.title || 'Без названия')}</div>
-          <div class="text-xs truncate mt-0.5" style="color:var(--muted);">${escHtml((n.body || '').slice(0, 60))}</div>
-        </button>
-      `).join('');
+      const filtered = state.notes.filter(function(n) { return !q || (n.title + ' ' + n.body).toLowerCase().includes(q); });
+      list.innerHTML = filtered.map(function(n) {
+        return '<button onclick="selectNote(\'' + n.id + '\')" class="surface w-full p-3.5 text-left transition ' + (n.id === activeNoteId ? 'ring-1 ring-white/30' : 'opacity-80') + '">' +
+          '<div class="text-sm font-medium truncate">' + escHtml(n.title || 'Без названия') + '</div>' +
+          '<div class="text-xs truncate mt-0.5" style="color:var(--muted);">' + escHtml((n.body || '').slice(0, 60)) + '</div></button>';
+      }).join('');
 
-      const active = state.notes.find(n => n.id === activeNoteId);
+      const active = state.notes.find(function(n) { return n.id === activeNoteId; });
       if (active) {
         $('noteTitleInput').value = active.title || '';
         $('noteBodyInput').value = active.body || '';
@@ -2026,7 +1971,7 @@
       renderNotes();
     }
     function saveActiveNote() {
-      const n = state.notes.find(x => x.id === activeNoteId);
+      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
       if (!n) return;
       n.title = $('noteTitleInput').value;
       n.body = $('noteBodyInput').value;
@@ -2034,7 +1979,7 @@
       persist();
     }
     function deleteActiveNote() {
-      state.notes = state.notes.filter(x => x.id !== activeNoteId);
+      state.notes = state.notes.filter(function(x) { return x.id !== activeNoteId; });
       activeNoteId = state.notes[0] ? state.notes[0].id : null;
       persist();
       renderNotes();
@@ -2042,16 +1987,15 @@
     function renderNoteChecklist(note) {
       const box = $('noteChecklist');
       const items = note.checklist || [];
-      box.innerHTML = items.map((it, idx) => `
-        <div class="flex items-center gap-2">
-          <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleNoteCheck(${idx})" />
-          <input type="text" value="${escHtml(it.text)}" oninput="editNoteCheck(${idx}, this.value)" class="bg-transparent text-xs outline-none flex-1 ${it.done ? 'line-through opacity-50' : ''}" />
-          <button onclick="delNoteCheck(${idx})" class="text-xs px-1" style="color:var(--muted);">✕</button>
-        </div>
-      `).join('');
+      box.innerHTML = items.map(function(it, idx) {
+        return '<div class="flex items-center gap-2">' +
+          '<input type="checkbox" ' + (it.done ? 'checked' : '') + ' onchange="toggleNoteCheck(' + idx + ')" />' +
+          '<input type="text" value="' + escHtml(it.text) + '" oninput="editNoteCheck(' + idx + ', this.value)" class="bg-transparent text-xs outline-none flex-1 ' + (it.done ? 'line-through opacity-50' : '') + '" />' +
+          '<button onclick="delNoteCheck(' + idx + ')" class="text-xs px-1" style="color:var(--muted);">✕</button></div>';
+      }).join('');
     }
     function addNoteChecklistItem() {
-      const n = state.notes.find(x => x.id === activeNoteId);
+      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
       if (!n) return;
       if (!n.checklist) n.checklist = [];
       n.checklist.push({ text: 'Новый пункт', done: false });
@@ -2059,24 +2003,24 @@
       persist();
     }
     function toggleNoteCheck(idx) {
-      const n = state.notes.find(x => x.id === activeNoteId);
+      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
       if (n && n.checklist[idx]) { n.checklist[idx].done = !n.checklist[idx].done; renderNoteChecklist(n); persist(); }
     }
     function editNoteCheck(idx, val) {
-      const n = state.notes.find(x => x.id === activeNoteId);
+      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
       if (n && n.checklist[idx]) { n.checklist[idx].text = val; persist(); }
     }
     function delNoteCheck(idx) {
-      const n = state.notes.find(x => x.id === activeNoteId);
+      const n = state.notes.find(function(x) { return x.id === activeNoteId; });
       if (n) { n.checklist.splice(idx, 1); renderNoteChecklist(n); persist(); }
     }
 
     // ==================== INTERACTIVE BOARD ====================
     function setBoardTool(tool) {
       boardTool = tool;
-      document.querySelectorAll('.board-tool-btn').forEach(b => {
+      document.querySelectorAll('.board-tool-btn').forEach(function(b) {
         const active = b.getAttribute('data-tool') === tool;
-        b.className = (active ? 'board-tool-btn btn-primary' : 'board-tool-btn btn-secondary') + ' px-2.5 py-1.5 text-xs inline-flex items-center gap-1';
+        b.className = (active ? 'board-tool-btn btn-primary' : 'board-tool-btn btn-secondary') + ' px-2.5 py-1.5 text-xs';
       });
     }
     function setBoardColor(c) { boardColor = c; toast('Цвет: ' + c); }
@@ -2109,19 +2053,16 @@
       applyBoardTransform();
       const cardsLayer = $('boardCardsLayer');
       cardsLayer.innerHTML = '';
-      (state.board.cards || []).forEach(card => {
+      (state.board.cards || []).forEach(function(card) {
         const el = document.createElement('div');
         el.className = 'board-card';
         el.style.left = card.x + 'px';
         el.style.top = card.y + 'px';
-        el.innerHTML = `
-          <div class="flex items-center justify-between mb-1.5">
-            <input type="text" value="${escHtml(card.title)}" oninput="updateBoardCard('${card.id}','title',this.value)" class="bg-transparent text-xs font-semibold outline-none w-full" />
-            <button onclick="deleteBoardCard('${card.id}')" class="text-xs ml-1" style="color:var(--muted);">✕</button>
-          </div>
-          <textarea oninput="updateBoardCard('${card.id}','text',this.value)" rows="3" class="w-full bg-transparent text-xs outline-none resize-none" style="color:var(--muted);">${escHtml(card.text)}</textarea>
-        `;
-        el.addEventListener('pointerdown', ev => {
+        el.innerHTML = '<div class="flex items-center justify-between mb-1.5">' +
+          '<input type="text" value="' + escHtml(card.title) + '" oninput="updateBoardCard(\'' + card.id + '\',\'title\',this.value)" class="bg-transparent text-xs font-semibold outline-none w-full" />' +
+          '<button onclick="deleteBoardCard(\'' + card.id + '\')" class="text-xs ml-1" style="color:var(--muted);">✕</button></div>' +
+          '<textarea oninput="updateBoardCard(\'' + card.id + '\',\'text\',this.value)" rows="3" class="w-full bg-transparent text-xs outline-none resize-none" style="color:var(--muted);">' + escHtml(card.text) + '</textarea>';
+        el.addEventListener('pointerdown', function(ev) {
           if (boardTool !== 'select' || ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON') return;
           ev.stopPropagation();
           dragCardId = card.id;
@@ -2136,12 +2077,12 @@
 
     function renderBoardStrokes() {
       const layer = $('boardStrokesLayer');
-      layer.innerHTML = (state.board.strokes || []).map(st => {
+      layer.innerHTML = (state.board.strokes || []).map(function(st) {
         if (st.type === 'arrow' && st.points.length >= 2) {
           const p1 = st.points[0], p2 = st.points[st.points.length - 1];
           return '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + st.color + '" stroke-width="' + st.width + '" stroke-linecap="round" marker-end="url(#arrowhead)" />';
         }
-        const d = st.points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y).join(' ');
+        const d = st.points.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y; }).join(' ');
         return '<path d="' + d + '" fill="none" stroke="' + st.color + '" stroke-width="' + st.width + '" stroke-linecap="round" stroke-linejoin="round" />';
       }).join('');
     }
@@ -2156,12 +2097,12 @@
 
     function initBoardEvents() {
       const stage = $('boardStage');
-      stage.addEventListener('wheel', ev => {
+      stage.addEventListener('wheel', function(ev) {
         ev.preventDefault();
         zoomBoard(ev.deltaY < 0 ? 0.1 : -0.1);
       }, { passive: false });
 
-      stage.addEventListener('pointerdown', ev => {
+      stage.addEventListener('pointerdown', function(ev) {
         const pt = getBoardPoint(ev);
         if (boardTool === 'pen' || boardTool === 'arrow') {
           isDrawing = true;
@@ -2172,9 +2113,9 @@
         }
       });
 
-      window.addEventListener('pointermove', ev => {
+      window.addEventListener('pointermove', function(ev) {
         if (dragCardId) {
-          const card = state.board.cards.find(c => c.id === dragCardId);
+          const card = state.board.cards.find(function(c) { return c.id === dragCardId; });
           if (card) {
             const pt = getBoardPoint(ev);
             card.x = Math.max(0, pt.x - dragOffsetX);
@@ -2192,12 +2133,12 @@
           const p1 = currentDrawPoints[0];
           temp.innerHTML = '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + pt.x + '" y2="' + pt.y + '" stroke="' + boardColor + '" stroke-width="' + boardStrokeWidth + '" stroke-linecap="round" marker-end="url(#arrowhead)" />';
         } else {
-          const d = currentDrawPoints.map((p, i) => (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y).join(' ');
+          const d = currentDrawPoints.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p.x + ' ' + p.y; }).join(' ');
           temp.innerHTML = '<path d="' + d + '" fill="none" stroke="' + boardColor + '" stroke-width="' + boardStrokeWidth + '" stroke-linecap="round" stroke-linejoin="round" />';
         }
       });
 
-      window.addEventListener('pointerup', () => {
+      window.addEventListener('pointerup', function() {
         if (dragCardId) { dragCardId = null; persist(); }
         if (isDrawing) {
           isDrawing = false;
@@ -2214,7 +2155,9 @@
 
     function eraseStrokeAt(pt) {
       const before = state.board.strokes.length;
-      state.board.strokes = state.board.strokes.filter(st => !st.points.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 18));
+      state.board.strokes = state.board.strokes.filter(function(st) {
+        return !st.points.some(function(p) { return Math.hypot(p.x - pt.x, p.y - pt.y) < 18; });
+      });
       if (state.board.strokes.length !== before) { renderBoardStrokes(); persist(); }
     }
 
@@ -2223,19 +2166,12 @@
       renderBoard();
       persist();
     }
-    function attachFileToBoard() {
-      const f = state.files[0];
-      if (!f) return toast('Нет файлов');
-      state.board.cards.push({ id: 'bc-' + Date.now(), x: 120, y: 120, title: f.name, text: 'Файл (' + f.ext.toUpperCase() + ')' });
-      renderBoard();
-      persist();
-    }
     function updateBoardCard(id, key, val) {
-      const c = state.board.cards.find(x => x.id === id);
+      const c = state.board.cards.find(function(x) { return x.id === id; });
       if (c) { c[key] = val; persist(); }
     }
     function deleteBoardCard(id) {
-      state.board.cards = state.board.cards.filter(x => x.id !== id);
+      state.board.cards = state.board.cards.filter(function(x) { return x.id !== id; });
       renderBoard();
       persist();
     }
@@ -2248,10 +2184,9 @@
     // ==================== PROFILE, AI SETTINGS & FIREBASE SYNC ====================
     function onProviderChange() {
       const prov = $('aiProviderSelect').value;
-      state.aiSettings.provider = prov;
-      const models = (AI_PROVIDERS[prov] || AI_PROVIDERS.zai).models;
-      state.aiSettings.model = models[0].id;
-      $('aiCustomFields').classList.toggle('hidden', prov !== 'custom');
+      state.aiSettings.provider = AI_PROVIDERS[prov] ? prov : 'zai';
+      state.aiSettings.model = AI_PROVIDERS[state.aiSettings.provider].models[0].id;
+      $('aiCustomFields').classList.toggle('hidden', state.aiSettings.provider !== 'custom');
       syncModelSelectors();
     }
 
@@ -2263,19 +2198,39 @@
       $('aiCustomModelInput').value = state.aiSettings.customModel || 'qwen2.5-coder:7b';
       $('aiKeyInput').value = state.aiSettings.apiKey || '';
       syncModelSelectors();
+
+      if (currentUser) {
+        const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'User');
+        $('profileName').textContent = displayName;
+        $('profileEmail').textContent = currentUser.email || '';
+        $('profileAvatar').textContent = displayName.charAt(0).toUpperCase();
+        $('authLoggedOutBox').classList.add('hidden');
+        $('authLoggedInBox').classList.remove('hidden');
+        setSyncUI('Cloud Sync', 'var(--ok)');
+      } else {
+        $('profileName').textContent = state.lang === 'ru' ? 'Гостевой режим' : 'Guest mode';
+        $('profileEmail').textContent = state.lang === 'ru' ? 'Локальное хранилище' : 'Local storage';
+        $('profileAvatar').textContent = 'G';
+        $('authLoggedOutBox').classList.remove('hidden');
+        $('authLoggedInBox').classList.add('hidden');
+        setSyncUI('Local', 'var(--warn)');
+      }
+    }
+
     function saveAiSettings(silent) {
-      const prov = $('aiProviderSelect') ? $('aiProviderSelect').value : (state.aiSettings.provider || 'zai');
+      const provEl = $('aiProviderSelect');
       const modelEl = $('aiModelSelect');
       const keyEl = $('aiKeyInput');
-      const customUrlEl = $('aiCustomUrlInput');
-      const customModelEl = $('aiCustomModelInput');
+      const urlEl = $('aiCustomUrlInput');
+      const cModelEl = $('aiCustomModelInput');
 
+      const prov = (provEl && AI_PROVIDERS[provEl.value]) ? provEl.value : (state.aiSettings.provider || 'zai');
       state.aiSettings = {
-        provider: AI_PROVIDERS[prov] ? prov : 'zai',
-        model: modelEl && modelEl.value ? modelEl.value : (AI_PROVIDERS[prov] ? AI_PROVIDERS[prov].models[0].id : 'glm-4.5-flash'),
+        provider: prov,
+        model: (modelEl && modelEl.value) ? modelEl.value : AI_PROVIDERS[prov].models[0].id,
         apiKey: keyEl ? keyEl.value.trim() : (state.aiSettings.apiKey || ''),
-        customUrl: customUrlEl ? customUrlEl.value.trim() : (state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions'),
-        customModel: customModelEl ? customModelEl.value.trim() : (state.aiSettings.customModel || 'qwen2.5-coder:7b')
+        customUrl: urlEl ? urlEl.value.trim() : (state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions'),
+        customModel: cModelEl ? cModelEl.value.trim() : (state.aiSettings.customModel || 'qwen2.5-coder:7b')
       };
       syncModelSelectors();
       persist();
@@ -2284,32 +2239,10 @@
 
     async function testAiConnection() {
       saveAiSettings(true);
-      toast('Проверка соединения с ' + (state.aiSettings.provider || 'zai').toUpperCase() + '...');
-      const res = await callRealAI([{ role: 'user', content: 'Reply with OK and your model name in 5 words.' }]);
-      if (res.ok) toast('Работает: ' + res.text.slice(0, 48));
-      else toast(res.error.slice(0, 88));
-    }
-    }
-
-    function saveAiSettings() {
-      state.aiSettings = {
-        provider: $('aiProviderSelect').value,
-        model: $('aiModelSelect').value,
-        apiKey: $('aiKeyInput').value.trim(),
-        customUrl: $('aiCustomUrlInput').value.trim(),
-        customModel: $('aiCustomModelInput').value.trim()
-      };
-      syncModelSelectors();
-      persist();
-      toast('Настройки ИИ сохранены');
-    }
-
-    async function testAiConnection() {
-      saveAiSettings();
-      toast('Проверка соединения с ИИ...');
-      const res = await callRealAI([{ role: 'user', content: 'Reply with OK and your model name in 5 words.' }]);
-      if (res.ok) toast('Работает: ' + res.text.slice(0, 48));
-      else toast(res.error.slice(0, 72));
+      toast('Проверка ' + state.aiSettings.provider.toUpperCase() + '...');
+      const res = await callRealAI([{ role: 'user', content: 'Reply with OK and your model name in 4 words.' }]);
+      if (res.ok) toast('Работает: ' + res.text.slice(0, 52));
+      else toast(res.error.slice(0, 96));
     }
 
     function setSyncUI(label, color) {
@@ -2326,9 +2259,9 @@
         if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
-        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function() {});
 
-        fbAuth.onAuthStateChanged(user => {
+        fbAuth.onAuthStateChanged(function(user) {
           currentUser = user || null;
           renderProfile();
           if (currentUser) subscribeCloudSync(currentUser.uid);
@@ -2393,8 +2326,8 @@
     function subscribeCloudSync(uid) {
       if (!fbDb) return;
       if (unsubCloud) unsubCloud();
-      const docRef = fbDb.collection('users').doc(uid).collection('workspace').doc('data');
-      unsubCloud = docRef.onSnapshot(doc => {
+      const docRef = fbDb.collection('users').doc(uid).collection('workspace').doc('main');
+      unsubCloud = docRef.onSnapshot(function(doc) {
         if (doc.exists) {
           const d = doc.data();
           if (Array.isArray(d.files)) state.files = d.files;
@@ -2416,15 +2349,15 @@
         } else {
           pushToCloud(false);
         }
-      }, () => {});
+      }, function() {});
     }
 
     async function pushToCloud(showNotice) {
       if (!currentUser || !fbDb) return;
       try {
         const uid = currentUser.uid;
-        const safeFiles = state.files.filter(f => String(f.content || '').length < 600000);
-        await fbDb.collection('users').doc(uid).collection('workspace').doc('data').set({
+        const safeFiles = state.files.filter(function(f) { return String(f.content || '').length < 600000; });
+        await fbDb.collection('users').doc(uid).collection('workspace').doc('main').set({
           files: safeFiles,
           notes: state.notes,
           tasks: state.tasks,
@@ -2445,7 +2378,7 @@
     function syncNow(showNotice) { pushToCloud(showNotice); }
 
     // ==================== KEYBOARD & BOOT ====================
-    document.addEventListener('keydown', e => {
+    document.addEventListener('keydown', function(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openSearchModal();
@@ -2453,14 +2386,12 @@
       if (e.key === 'Escape') {
         closeFsPreview();
         closeSearchModal();
-        closeTasksModal();
-        closeCalendarModal();
         closeNewFileModal();
         if (boardFullscreen) toggleBoardFullscreen();
       }
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', function() {
       loadLocalState();
       applyTheme();
       applyLang();
