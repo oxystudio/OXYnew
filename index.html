@@ -303,6 +303,8 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .hidden { display: none !important; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
@@ -1748,6 +1750,8 @@
           return { ok: false, error: 'Ошибка API (' + prov.name + '): ' + errDetail };
         }
 
+        if (opts.onStatus) opts.onStatus({ stage: 'connected' });
+
         const ctype = (res.headers.get('content-type') || '').toLowerCase();
 
         // Standard JSON fallback (non-streaming response)
@@ -1766,7 +1770,8 @@
         const decoder = new TextDecoder('utf-8');
         let buffer = '';
         let fullText = '';
-        let sawReasoning = false;
+        let reasoningChars = 0;
+        let detectedModel = '';
 
         while (true) {
           const chunk = await reader.read();
@@ -1778,21 +1783,49 @@
 
           for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
-            if (!line || !line.startsWith('data:')) continue;
+            if (!line) continue;
+
+            // OpenRouter & proxy keepalive comments (e.g. ": OPENROUTER PROCESSING")
+            if (line.startsWith(':')) {
+              if (!fullText && opts.onStatus) {
+                opts.onStatus({ stage: 'queued' });
+              }
+              continue;
+            }
+
+            if (!line.startsWith('data:')) continue;
             const payload = line.slice(5).trim();
             if (payload === '[DONE]') continue;
 
             try {
               const parsed = JSON.parse(payload);
+              if (parsed && parsed.error && parsed.error.message) {
+                return { ok: false, error: 'Ошибка API (' + prov.name + '): ' + parsed.error.message };
+              }
+              if (parsed && parsed.model && !detectedModel) {
+                detectedModel = String(parsed.model);
+                if (opts.onStatus) opts.onStatus({ model: detectedModel });
+              }
               const delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
               if (!delta) continue;
 
-              if (delta.reasoning_content && !fullText) {
-                sawReasoning = true;
+              // Support OpenRouter (delta.reasoning) & Z.ai/DeepSeek (delta.reasoning_content)
+              let rPiece = '';
+              if (typeof delta.reasoning_content === 'string') rPiece = delta.reasoning_content;
+              else if (typeof delta.reasoning === 'string') rPiece = delta.reasoning;
+              else if (Array.isArray(delta.reasoning_details)) {
+                rPiece = delta.reasoning_details.map(function(d) { return d && d.text ? d.text : ''; }).join('');
+              }
+
+              if (rPiece && !fullText) {
+                reasoningChars += rPiece.length;
+                if (opts.onStatus) opts.onStatus({ stage: 'thinking', reasoningChars: reasoningChars });
                 if (opts.onChunk) opts.onChunk('', true);
               }
+
               if (typeof delta.content === 'string' && delta.content.length) {
                 fullText += delta.content;
+                if (opts.onStatus) opts.onStatus({ stage: 'writing' });
                 if (opts.onChunk) opts.onChunk(fullText, false);
               }
             } catch (e) {
@@ -1802,8 +1835,8 @@
         }
 
         if (fullText.trim()) return { ok: true, text: fullText };
-        if (sawReasoning) return { ok: false, error: 'Модель завершила размышление без финального текста. Попробуйте повторить запрос.' };
-        return { ok: false, error: 'Пустой ответ от модели ' + model };
+        if (reasoningChars > 0) return { ok: false, error: 'Модель долго размышляла и не выдала финальный код. Попробуйте выбрать быструю модель (например, Qwen 3 Coder или GLM-4.5-Flash).' };
+        return { ok: false, error: 'Пустой ответ от модели ' + (detectedModel || model) };
       } catch (err) {
         if (err && err.name === 'AbortError') {
           return { ok: false, aborted: true, error: 'Генерация остановлена.' };
@@ -1812,7 +1845,7 @@
       }
     }
 
-    // ==================== SMART FILE UPDATE PARSER ====================
+    // ==================== SMART FILE UPDATE PARSER & LIVE PROGRESS ====================
     function parseSmartFileResponse(rawText) {
       const text = String(rawText || '');
 
@@ -1823,7 +1856,7 @@
         const fence = inner.match(/```(?:html|css|js|javascript|json|md|txt)?\s*\n?([\s\S]*?)```/i);
         const code = (fence && fence[1]) ? fence[1].trim() : inner;
         const explanation = text.replace(markerMatch[0], '').trim();
-        return { hasCode: Boolean(code), code: code, explanation: explanation };
+        return { hasCode: Boolean(code), code: code, explanation: explanation, suggestedCode: null };
       }
 
       // 2. Incomplete marker (e.g. if model hit max tokens right at the end)
@@ -1832,20 +1865,79 @@
         const before = text.slice(0, openMarkerIdx).trim();
         let after = text.slice(openMarkerIdx + '<<<FILE_UPDATE>>>'.length).trim();
         after = after.replace(/^```(?:html|css|js|javascript|json|md|txt)?\s*\n?/i, '').replace(/```\s*$/, '').trim();
-        return { hasCode: Boolean(after), code: after, explanation: before };
+        return { hasCode: Boolean(after), code: after, explanation: before, suggestedCode: null };
       }
 
-      // 3. No update marker -> normal chat message! Do NOT touch the file.
-      return { hasCode: false, code: null, explanation: text.trim() };
+      // 3. Fallback: if a free model forgot <<<FILE_UPDATE>>> but wrote a code block,
+      // don't auto-overwrite, offer a 1-tap "Apply code" button instead.
+      const fallbackFence = text.match(/```(?:html|css|js|javascript)?\s*\n([\s\S]{80,}?)```/i);
+      if (fallbackFence && fallbackFence[1]) {
+        return {
+          hasCode: false,
+          code: null,
+          explanation: text.trim(),
+          suggestedCode: fallbackFence[1].trim()
+        };
+      }
+
+      // 4. Normal chat message -> Do NOT touch the file.
+      return { hasCode: false, code: null, explanation: text.trim(), suggestedCode: null };
     }
 
-    function formatStreamingFilePreview(rawText) {
-      const idx = rawText.indexOf('<<<FILE_UPDATE>>>');
-      if (idx === -1) return rawText;
-      const before = rawText.slice(0, idx).trim();
-      const codeLen = Math.max(0, rawText.length - idx - '<<<FILE_UPDATE>>>'.length);
-      const status = 'Обновляю код файла... (' + codeLen + ' симв.)';
-      return before ? (before + '\n\n' + status) : status;
+    function detectCodeStage(codePart, ext) {
+      const lower = String(codePart || '').toLowerCase();
+      if (ext === 'css') return 'Пишу стили (CSS)...';
+      if (ext === 'js') return 'Пишу логику (JS)...';
+      const lastStyleOpen = lower.lastIndexOf('<style');
+      const lastStyleClose = lower.lastIndexOf('</style>');
+      if (lastStyleOpen > lastStyleClose) return 'Пишу стили (CSS)...';
+      const lastScriptOpen = lower.lastIndexOf('<script');
+      const lastScriptClose = lower.lastIndexOf('</script>');
+      if (lastScriptOpen > lastScriptClose) return 'Пишу логику (JS)...';
+      if (lower.includes('<body')) return 'Собираю интерфейс (HTML)...';
+      return 'Пишу код файла...';
+    }
+
+    function buildLiveStatusText(statusObj, rawText, fileExt) {
+      const sec = Math.max(0, Math.floor((Date.now() - statusObj.startedAt) / 1000));
+      const timeStr = sec + 'с';
+      const modelTag = statusObj.model ? (' • ' + statusObj.model.split('/').pop()) : '';
+      const slowHint = (sec >= 25 && !rawText)
+        ? '\n(Бесплатная модель сейчас перегружена — можно нажать ■ и выбрать другую)'
+        : '';
+
+      if (!rawText) {
+        if (statusObj.stage === 'thinking') {
+          return 'Думаю над решением... (' + timeStr + ' • ' + statusObj.reasoningChars + ' симв.)' + modelTag;
+        }
+        if (statusObj.stage === 'queued') {
+          return 'Жду свободную модель в очереди... (' + timeStr + ')' + modelTag + slowHint;
+        }
+        if (statusObj.stage === 'connected') {
+          return 'Модель готовит ответ... (' + timeStr + ')' + modelTag + slowHint;
+        }
+        return 'Подключаюсь к ' + statusObj.provName + '... (' + timeStr + ')' + slowHint;
+      }
+
+      // Check if we are streaming file code (via <<<FILE_UPDATE>>> or code fence)
+      const markerIdx = rawText.indexOf('<<<FILE_UPDATE>>>');
+      const fenceIdx = markerIdx === -1 ? rawText.indexOf('```') : -1;
+      const codeStartIdx = markerIdx !== -1 ? markerIdx : (fileExt ? fenceIdx : -1);
+
+      if (codeStartIdx !== -1) {
+        const before = rawText.slice(0, codeStartIdx).trim();
+        const codePart = rawText.slice(codeStartIdx).replace(/^<<<FILE_UPDATE>>>\s*/i, '').replace(/^```[a-z]*\s*\n?/i, '');
+        const lines = codePart.split('\n');
+        const lineCount = lines.length;
+        const charCount = codePart.length;
+        const stageLabel = detectCodeStage(codePart, fileExt || 'html');
+        const lastNonEmpty = lines.slice().reverse().find(function(l) { return l.trim().length > 2; }) || '';
+        const tailSnippet = lastNonEmpty ? ('\n↳ ' + lastNonEmpty.trim().slice(0, 68)) : '';
+        const progressLine = stageLabel + ' (' + lineCount + ' строк • ' + charCount + ' симв. • ' + timeStr + ')' + modelTag + tailSnippet;
+        return before ? (before + '\n\n' + progressLine) : progressLine;
+      }
+
+      return rawText;
     }
 
     function renderAiBubbleHtml(m, targetId, idx) {
@@ -1869,6 +1961,13 @@
           '<pre id="' + spoilerId + '" class="hidden p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto max-h-56" style="background:var(--bg);border:1px solid var(--border);">' + escHtml(m.appliedCode) + '</pre>' +
           '</div></div>';
       }
+      if (m.suggestedCode) {
+        return '<div class="flex justify-start"><div class="surface-2 p-3.5 text-xs max-w-[92%] space-y-2.5">' +
+          '<div class="whitespace-pre-wrap leading-relaxed">' + escHtml(m.text) + '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<button onclick="applySuggestedCode(\'' + targetId + '\', ' + idx + ')" class="btn-primary px-3 py-1.5 text-[11px]">Применить код в файл</button>' +
+          '</div></div></div>';
+      }
       const streamCls = m.isStreaming ? ' stream-cursor' : '';
       return '<div class="flex justify-start"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed' + streamCls + '">' + escHtml(m.text) + '</div></div>';
     }
@@ -1891,6 +1990,28 @@
       if (currentFileId !== fileId) openFileWorkspace(fileId);
       setWsMode('preview');
       updatePreview(true);
+    }
+
+    function applySuggestedCode(fileId, msgIdx) {
+      const f = state.files.find(function(x) { return x.id === fileId; });
+      const list = state.aiChatsByFile[fileId] || [];
+      const m = list[msgIdx];
+      if (!f || !m || !m.suggestedCode) return;
+      const prevCode = f.content || '';
+      f.content = m.suggestedCode;
+      f.updatedAt = Date.now();
+      m.appliedCode = m.suggestedCode;
+      m.prevCode = prevCode;
+      m.suggestedCode = null;
+      m.text = 'Код применён к файлу «' + f.name + '».';
+      if (currentFileId === fileId) {
+        $('wsCodeTextarea').value = f.content;
+        updatePreview(false);
+        renderFileAiMessages();
+      }
+      if (currentTab === 'ai') renderAiMainMessages();
+      persist();
+      toast('Код применён');
     }
 
     function undoFileCode(fileId, msgIdx) {
@@ -1934,6 +2055,16 @@
       activeRequests[reqKey] = controller;
       updateAiActionButtons();
 
+      const provKey = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      const statusObj = {
+        startedAt: Date.now(),
+        provName: AI_PROVIDERS[provKey].name,
+        stage: 'connecting',
+        reasoningChars: 0,
+        model: ''
+      };
+      let latestRawText = '';
+
       // Build recent chat history BEFORE pushing the new messages
       const historyMsgs = state.aiChatsByFile[fileId]
         .filter(function(m) { return !m.isError && !m.isStreaming && m.text; })
@@ -1941,13 +2072,25 @@
         .map(function(m) { return { role: m.role, content: m.text }; });
 
       state.aiChatsByFile[fileId].push({ role: 'user', text: promptText });
-      const msgIdx = state.aiChatsByFile[fileId].push({ role: 'assistant', text: 'Подключаюсь...', isStreaming: true }) - 1;
+      const msgIdx = state.aiChatsByFile[fileId].push({
+        role: 'assistant',
+        text: buildLiveStatusText(statusObj, '', f.ext),
+        isStreaming: true
+      }) - 1;
 
       const refreshUI = function() {
         if (currentFileId === fileId) renderFileAiMessages();
         if (currentTab === 'ai' && activeAiChat.type === 'file' && activeAiChat.id === fileId) renderAiMainMessages();
       };
       refreshUI();
+
+      // Live 1-second ticker so the user always sees elapsed time & current stage
+      const tickTimer = setInterval(function() {
+        if (!state.aiChatsByFile[fileId] || !state.aiChatsByFile[fileId][msgIdx]) return;
+        if (!state.aiChatsByFile[fileId][msgIdx].isStreaming) return;
+        state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+        refreshUI();
+      }, 1000);
 
       const prevCode = f.content || '';
       const sysPrompt = [
@@ -1975,14 +2118,22 @@
       try {
         const res = await callRealAIStream(messages, {
           signal: controller.signal,
-          onChunk: function(partial, isThinking) {
+          onStatus: function(patch) {
+            if (patch.stage) statusObj.stage = patch.stage;
+            if (patch.model) statusObj.model = patch.model;
+            if (typeof patch.reasoningChars === 'number') statusObj.reasoningChars = patch.reasoningChars;
             const now = Date.now();
-            if (isThinking) {
-              state.aiChatsByFile[fileId][msgIdx].text = 'Размышляю...';
-            } else {
-              state.aiChatsByFile[fileId][msgIdx].text = formatStreamingFilePreview(partial);
+            if (now - lastRender > 120) {
+              lastRender = now;
+              state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+              refreshUI();
             }
-            if (now - lastRender > 60) {
+          },
+          onChunk: function(partial, isThinking) {
+            if (!isThinking && partial) latestRawText = partial;
+            const now = Date.now();
+            state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+            if (now - lastRender > 80) {
               lastRender = now;
               refreshUI();
             }
@@ -1990,10 +2141,9 @@
         });
 
         if (res.aborted) {
-          const curText = state.aiChatsByFile[fileId][msgIdx].text;
           state.aiChatsByFile[fileId][msgIdx] = {
             role: 'assistant',
-            text: (curText && curText !== 'Подключаюсь...') ? (curText + '\n\n[Остановлено]') : 'Генерация остановлена.'
+            text: latestRawText ? (buildLiveStatusText(statusObj, latestRawText, f.ext) + '\n\n[Остановлено]') : 'Генерация остановлена.'
           };
         } else if (!res.ok) {
           state.aiChatsByFile[fileId][msgIdx] = { role: 'assistant', text: res.error, isError: true };
@@ -2012,6 +2162,12 @@
               appliedCode: parsed.code,
               prevCode: prevCode
             };
+          } else if (parsed.suggestedCode) {
+            state.aiChatsByFile[fileId][msgIdx] = {
+              role: 'assistant',
+              text: parsed.explanation || res.text,
+              suggestedCode: parsed.suggestedCode
+            };
           } else {
             state.aiChatsByFile[fileId][msgIdx] = {
               role: 'assistant',
@@ -2020,6 +2176,7 @@
           }
         }
       } finally {
+        clearInterval(tickTimer);
         delete activeRequests[reqKey];
         updateAiActionButtons();
         persist();
@@ -2148,6 +2305,16 @@
       activeRequests[reqKey] = controller;
       updateAiActionButtons();
 
+      const provKey = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
+      const statusObj = {
+        startedAt: Date.now(),
+        provName: AI_PROVIDERS[provKey].name,
+        stage: 'connecting',
+        reasoningChars: 0,
+        model: ''
+      };
+      let latestRawText = '';
+
       const history = c.messages
         .filter(function(m) { return !m.isError && !m.isStreaming && m.text; })
         .slice(-10)
@@ -2155,8 +2322,24 @@
 
       c.messages.push({ role: 'user', text: text });
       if (c.messages.length === 1) c.title = text.slice(0, 28);
-      const msgIdx = c.messages.push({ role: 'assistant', text: 'Подключаюсь...', isStreaming: true }) - 1;
+      const msgIdx = c.messages.push({
+        role: 'assistant',
+        text: buildLiveStatusText(statusObj, '', null),
+        isStreaming: true
+      }) - 1;
       renderAiTab();
+
+      const refreshMain = function() {
+        if (currentTab === 'ai' && activeAiChat.type === 'general' && activeAiChat.id === c.id) {
+          renderAiMainMessages();
+        }
+      };
+
+      const tickTimer = setInterval(function() {
+        if (!c.messages[msgIdx] || !c.messages[msgIdx].isStreaming) return;
+        c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+        refreshMain();
+      }, 1000);
 
       let lastRender = 0;
       try {
@@ -2164,24 +2347,33 @@
           [{ role: 'system', content: 'You are Anything AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
           {
             signal: controller.signal,
-            onChunk: function(partial, isThinking) {
+            onStatus: function(patch) {
+              if (patch.stage) statusObj.stage = patch.stage;
+              if (patch.model) statusObj.model = patch.model;
+              if (typeof patch.reasoningChars === 'number') statusObj.reasoningChars = patch.reasoningChars;
               const now = Date.now();
-              c.messages[msgIdx].text = isThinking ? 'Размышляю...' : partial;
-              if (now - lastRender > 60) {
+              if (now - lastRender > 120) {
                 lastRender = now;
-                if (currentTab === 'ai' && activeAiChat.type === 'general' && activeAiChat.id === c.id) {
-                  renderAiMainMessages();
-                }
+                c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+                refreshMain();
+              }
+            },
+            onChunk: function(partial, isThinking) {
+              if (!isThinking && partial) latestRawText = partial;
+              const now = Date.now();
+              c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+              if (now - lastRender > 80) {
+                lastRender = now;
+                refreshMain();
               }
             }
           }
         );
 
         if (res.aborted) {
-          const curText = c.messages[msgIdx].text;
           c.messages[msgIdx] = {
             role: 'assistant',
-            text: (curText && curText !== 'Подключаюсь...') ? (curText + '\n\n[Остановлено]') : 'Генерация остановлена.'
+            text: latestRawText ? (latestRawText + '\n\n[Остановлено]') : 'Генерация остановлена.'
           };
         } else if (!res.ok) {
           c.messages[msgIdx] = { role: 'assistant', text: res.error, isError: true };
@@ -2189,6 +2381,7 @@
           c.messages[msgIdx] = { role: 'assistant', text: res.text };
         }
       } finally {
+        clearInterval(tickTimer);
         delete activeRequests[reqKey];
         updateAiActionButtons();
         persist();
