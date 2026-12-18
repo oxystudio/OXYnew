@@ -61,11 +61,21 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(600px circle at 15% 10%, rgba(255, 255, 255, 0.045), transparent 60%),
+        radial-gradient(500px circle at 85% 80%, rgba(120, 160, 255, 0.05), transparent 60%);
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       min-height: 100vh;
+    }
+
+    html.light body {
+      background-image:
+        radial-gradient(600px circle at 15% 10%, rgba(10, 132, 255, 0.06), transparent 60%),
+        radial-gradient(500px circle at 85% 80%, rgba(0, 0, 0, 0.04), transparent 60%);
     }
 
     .font-mono {
@@ -134,13 +144,17 @@
     /* Navigation */
     .desktop-sidebar { display: none; }
 
-    .mobile-dock {
+    .mobile-dock-wrap {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
-      background-color: var(--surface);
+      max-width: calc(100vw - 16px);
+    }
+
+    .mobile-dock {
+      background-color: rgba(20, 20, 23, 0.65);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 5px;
@@ -148,8 +162,11 @@
       align-items: center;
       gap: 2px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      max-width: calc(100vw - 16px);
       backdrop-filter: blur(16px);
+    }
+
+    html.light .mobile-dock {
+      background-color: rgba(255, 255, 255, 0.72);
     }
 
     .mobile-dock-btn {
@@ -194,7 +211,7 @@
         padding: 20px 14px;
         z-index: 50;
       }
-      .mobile-dock { display: none; }
+      .mobile-dock-wrap { display: none; }
       .main-shell {
         margin-left: 238px;
         padding: 28px 32px 48px 32px;
@@ -410,18 +427,18 @@
       </button>
 
       <!-- Anything AI Hero Card -->
-      <div class="surface p-5 md:p-6">
+      <div class="surface p-5 md:p-6" data-glass>
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-xl">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • FAST STREAMING</div>
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • LIQUID GLASS</div>
             <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Умный ИИ с мгновенным стримингом</h2>
             <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Поддерживаются Z.ai (GLM-4.5-Flash с быстрым режимом), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter и Groq.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
-              <button onclick="switchTab('ai')" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
+              <button onclick="switchTab('ai')" data-glass="button" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <span data-i18n="aiHeroBtn">Открыть ИИ</span>
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
-              <button onclick="openAiSettingsInProfile()" class="btn-secondary px-4 py-2 text-xs" data-i18n="aiSetupKeyBtn">Настройки ИИ</button>
+              <button onclick="openAiSettingsInProfile()" data-glass="button" class="btn-secondary px-4 py-2 text-xs" data-i18n="aiSetupKeyBtn">Настройки ИИ</button>
             </div>
           </div>
           <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:var(--surface-2);border:1px solid var(--border);">
@@ -483,7 +500,7 @@
               <span data-i18n="uploadBtn">Загрузить</span>
               <input id="fileUploadInput" type="file" multiple class="hidden" onchange="handleFileUpload(event)" />
             </label>
-            <button onclick="openNewFileModal()" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+            <button onclick="openNewFileModal()" data-glass="button" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
               <span>+</span>
               <span data-i18n="newFileBtn">Новый файл</span>
             </button>
@@ -506,17 +523,17 @@
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <button onclick="openPreviewNewTab()" class="btn-secondary px-2.5 py-1.5 text-xs" title="Открыть в новой вкладке">↗</button>
-            <button onclick="openFsPreview()" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
+            <button onclick="openFsPreview()" data-glass="button" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
             <button onclick="deleteCurrentFile()" class="btn-secondary px-2.5 py-1.5 text-xs" style="color:var(--danger);" title="Удалить">✕</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
+          <nav class="inline-flex items-center gap-1 p-1 rounded-full" data-glass="tabs" aria-label="File mode">
             <button id="wsModePreview" onclick="setWsMode('preview')" class="btn-primary px-3.5 py-1.5 text-xs" data-i18n="modePreview">Просмотр</button>
             <button id="wsModeCode" onclick="setWsMode('code')" class="btn-secondary px-3.5 py-1.5 text-xs" data-i18n="modeCode">Код</button>
             <button id="wsModeAi" onclick="setWsMode('ai')" class="btn-secondary px-3.5 py-1.5 text-xs" data-i18n="modeAi">ИИ-чат</button>
-          </div>
+          </nav>
           <div class="flex items-center gap-1">
             <button class="vp-btn btn-primary px-2 py-1 text-[11px] font-mono" data-vp="100%" onclick="setViewportWidth('100%')">100%</button>
             <button class="vp-btn btn-secondary px-2 py-1 text-[11px] font-mono" data-vp="1280px" onclick="setViewportWidth('1280px')">1280</button>
@@ -637,7 +654,7 @@
     <section id="tab-ai" class="tab-section hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight">Anything AI</h1>
+          <h1 class="text-2xl font-bold tracking-tight" data-glass="text">Anything AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
             <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
             <span id="aiStatusText">Z.ai (GLM) • glm-4.5-flash</span>
@@ -645,7 +662,7 @@
         </div>
         <div class="flex items-center gap-2">
           <select id="aiMainModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2.5 py-1.5 text-xs font-mono max-w-[190px]"></select>
-          <button onclick="createGeneralChat()" class="btn-primary px-3.5 py-2 text-xs">+ <span data-i18n="newChatBtn">Новый чат</span></button>
+          <button onclick="createGeneralChat()" data-glass="button" class="btn-primary px-3.5 py-2 text-xs">+ <span data-i18n="newChatBtn">Новый чат</span></button>
         </div>
       </div>
 
@@ -727,7 +744,7 @@
             <div class="text-sm font-semibold">Настройки ИИ (Z.ai GLM / GitHub / Kilo / Groq)</div>
             <div class="text-xs mt-0.5" style="color:var(--muted);">Потоковый вывод в реальном времени и умный режим работы с файлами</div>
           </div>
-          <button onclick="testAiConnection()" class="btn-secondary px-3 py-1.5 text-xs shrink-0" data-i18n="testAiBtn">Проверить ИИ</button>
+          <button onclick="testAiConnection()" data-glass="button" class="btn-secondary px-3 py-1.5 text-xs shrink-0" data-i18n="testAiBtn">Проверить ИИ</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -763,7 +780,7 @@
             <div class="text-xs font-medium">Глубокие размышления (Thinking)</div>
             <div class="text-[11px] mt-0.5" style="color:var(--muted);">Отключено по умолчанию для ответов за 1–3 сек. Включите для сложной логики.</div>
           </div>
-          <button id="aiThinkingToggleBtn" onclick="toggleAiThinking()" class="btn-secondary px-3 py-1.5 text-xs shrink-0">Выкл</button>
+          <label data-glass="switch" class="shrink-0 cursor-pointer"><input id="aiThinkingSwitch" type="checkbox" onchange="toggleAiThinking()" /></label>
         </div>
 
         <div id="aiKeyWrap">
@@ -782,28 +799,36 @@
         </div>
       </div>
 
-      <!-- Appearance & Language -->
-      <div class="surface p-5 space-y-4">
-        <div class="flex items-center justify-between">
+      <!-- Appearance, Language & Liquid Glass -->
+      <div class="surface p-5 space-y-4" data-glass>
+        <div class="flex items-center justify-between gap-3">
           <div>
             <div class="text-sm font-medium" data-i18n="darkTheme">Тёмная тема</div>
             <div class="text-xs" style="color:var(--muted);" data-i18n="themeSub">Монохромный стиль Apple / iOS</div>
           </div>
-          <button id="themeToggleBtn" onclick="toggleTheme()" class="btn-secondary px-3.5 py-1.5 text-xs">Dark</button>
+          <label data-glass="switch" class="shrink-0 cursor-pointer"><input id="themeSwitchInput" type="checkbox" checked onchange="toggleTheme()" /></label>
         </div>
-        <div class="pt-3 border-t flex items-center justify-between" style="border-color:var(--border);">
+        <div class="pt-3 border-t flex items-center justify-between gap-3" style="border-color:var(--border);">
+          <div>
+            <div class="text-sm font-medium" data-i18n="glassSoundTitle">Звук Liquid Glass</div>
+            <div class="text-xs" style="color:var(--muted);" id="glassSoundLabel">Громкость капель: 60%</div>
+          </div>
+          <div data-glass="slider" class="w-36 shrink-0"><input id="glassSoundRange" type="range" min="0" max="1" step="0.1" value="0.6" oninput="onGlassSoundChange(this.value)" /></div>
+        </div>
+        <div class="pt-3 border-t flex items-center justify-between gap-3" style="border-color:var(--border);">
           <div>
             <div class="text-sm font-medium" data-i18n="langTitle">Язык интерфейса</div>
             <div class="text-xs" style="color:var(--muted);">Русский / English</div>
           </div>
-          <button id="langToggleBtn" onclick="toggleLang()" class="btn-secondary px-3.5 py-1.5 text-xs">Русский</button>
+          <button id="langToggleBtn" onclick="toggleLang()" data-glass="button" class="btn-secondary px-3.5 py-1.5 text-xs">Русский</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Floating Capsule Bottom Bar (6 Tabs) -->
-  <nav class="mobile-dock" aria-label="Bottom Navigation">
+  <!-- Mobile Floating Liquid Glass Bottom Bar (6 Tabs) -->
+  <div class="mobile-dock-wrap">
+  <nav class="mobile-dock" data-glass="tabs" aria-label="Bottom Navigation">
     <button class="mobile-dock-btn active" data-tab="home" onclick="switchTab('home')">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span data-i18n="navHome">Главная</span>
@@ -829,6 +854,7 @@
       <span data-i18n="navProfile">Профиль</span>
     </button>
   </nav>
+  </div>
 
   <!-- Fullscreen Preview Overlay -->
   <div id="fsPreviewOverlay" class="hidden fullscreen-overlay">
@@ -847,7 +873,7 @@
 
   <!-- Global Search Modal -->
   <div id="searchModal" class="hidden fixed inset-0 z-[150] flex items-start justify-center p-4 pt-16" style="background:rgba(0,0,0,0.65);">
-    <div class="surface w-full max-w-lg overflow-hidden">
+    <div class="surface w-full max-w-lg overflow-hidden" data-glass>
       <div class="p-3 border-b flex items-center gap-2" style="border-color:var(--border);">
         <input id="globalSearchInput" type="text" oninput="renderGlobalSearch()" class="bg-transparent text-sm outline-none flex-1" placeholder="Поиск по файлам, заметкам, задачам..." />
         <button onclick="closeSearchModal()" class="btn-secondary px-2.5 py-1 text-xs">ESC</button>
@@ -858,7 +884,7 @@
 
   <!-- New File Modal -->
   <div id="newFileModal" class="hidden fixed inset-0 z-[150] flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);">
-    <div class="surface w-full max-w-sm p-5 space-y-4">
+    <div class="surface w-full max-w-sm p-5 space-y-4" data-glass>
       <div class="flex items-center justify-between">
         <h3 class="font-semibold text-base" data-i18n="newFileBtn">Новый файл</h3>
         <button onclick="closeNewFileModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
@@ -867,6 +893,9 @@
       <button onclick="confirmCreateFile()" class="btn-primary w-full py-2.5 text-xs" data-i18n="createBtn">Создать</button>
     </div>
   </div>
+
+  <!-- Liquid Glass UI -->
+  <script src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 
   <!-- Firebase Compat SDK v10.14.1 -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1015,7 +1044,7 @@
         addCardBtn: '+ Карточка', toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
         newChatBtn: 'Новый чат', projectChats: 'Чаты проектов / файлов', generalChats: 'Отдельные чаты',
         loginBtn: 'Войти', registerBtn: 'Регистрация', forgotPass: 'Забыли пароль?', syncNowBtn: 'Синхронизировать сейчас', logoutBtn: 'Выйти',
-        darkTheme: 'Тёмная тема', themeSub: 'Монохромный стиль Apple / iOS', langTitle: 'Язык интерфейса',
+        darkTheme: 'Тёмная тема', themeSub: 'Монохромный стиль Apple / iOS', glassSoundTitle: 'Звук Liquid Glass', langTitle: 'Язык интерфейса',
         testAiBtn: 'Проверить ИИ', saveBtn: 'Сохранить', saveNickBtn: 'Сохранить ник', createBtn: 'Создать'
       },
       en: {
@@ -1033,7 +1062,7 @@
         addCardBtn: '+ Card', toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
         newChatBtn: 'New chat', projectChats: 'Project / File Chats', generalChats: 'Standalone Chats',
         loginBtn: 'Sign In', registerBtn: 'Sign Up', forgotPass: 'Forgot password?', syncNowBtn: 'Sync now', logoutBtn: 'Sign Out',
-        darkTheme: 'Dark Theme', themeSub: 'Apple / iOS monochrome style', langTitle: 'Language',
+        darkTheme: 'Dark Theme', themeSub: 'Apple / iOS monochrome style', glassSoundTitle: 'Liquid Glass Sound', langTitle: 'Language',
         testAiBtn: 'Test AI', saveBtn: 'Save', saveNickBtn: 'Save nickname', createBtn: 'Create'
       }
     };
@@ -1071,6 +1100,7 @@
         theme: 'dark',
         lang: 'ru',
         nickname: '',
+        glassSound: 0.6,
         files: [
           { id: 'f-1', name: 'index.html', ext: 'html', content: starterHtml, updatedAt: Date.now() },
           { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0C; color: #FFFFFF; }\n.demo-btn { background: #FFFFFF; color: #0A0A0C; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', updatedAt: Date.now() - 10000 }
@@ -1221,7 +1251,30 @@
       const isLight = state.theme === 'light';
       document.documentElement.classList.toggle('light', isLight);
       document.documentElement.classList.toggle('dark', !isLight);
-      if ($('themeToggleBtn')) $('themeToggleBtn').textContent = isLight ? 'Light' : 'Dark';
+      if ($('themeSwitchInput')) $('themeSwitchInput').checked = !isLight;
+    }
+
+    function applyLiquidGlassConfig() {
+      const vol = typeof state.glassSound === 'number' ? Math.max(0, Math.min(1, state.glassSound)) : 0.6;
+      try {
+        if (typeof LiquidGlass !== 'undefined' && LiquidGlass && LiquidGlass.config) {
+          LiquidGlass.config.sound = vol;
+        }
+      } catch (e) {}
+      if ($('glassSoundRange')) $('glassSoundRange').value = String(vol);
+      if ($('glassSoundLabel')) {
+        const pct = Math.round(vol * 100);
+        $('glassSoundLabel').textContent = state.lang === 'ru'
+          ? (pct > 0 ? ('Громкость капель: ' + pct + '%') : 'Звук капель выключен')
+          : (pct > 0 ? ('Drop volume: ' + pct + '%') : 'Drop sound muted');
+      }
+    }
+
+    function onGlassSoundChange(val) {
+      state.glassSound = parseFloat(val);
+      if (isNaN(state.glassSound)) state.glassSound = 0.6;
+      applyLiquidGlassConfig();
+      persist();
     }
 
     function toggleTheme() {
@@ -1278,6 +1331,7 @@
       state.nickname = nick;
       updateUserIdentityUI();
       updateGreeting();
+      applyLiquidGlassConfig();
       persist();
       if (currentUser && typeof currentUser.updateProfile === 'function') {
         try { await currentUser.updateProfile({ displayName: nick }); } catch (e) {}
@@ -2711,10 +2765,8 @@
       const prov = AI_PROVIDERS[provKey];
       $('aiCustomFields').classList.toggle('hidden', provKey !== 'custom');
       $('aiThinkingWrap').classList.toggle('hidden', !prov.supportsThinkingToggle);
-      if ($('aiThinkingToggleBtn')) {
-        const on = Boolean(state.aiSettings.thinkingEnabled);
-        $('aiThinkingToggleBtn').textContent = on ? 'Вкл' : 'Выкл';
-        $('aiThinkingToggleBtn').className = (on ? 'btn-primary' : 'btn-secondary') + ' px-3 py-1.5 text-xs shrink-0';
+      if ($('aiThinkingSwitch')) {
+        $('aiThinkingSwitch').checked = Boolean(state.aiSettings.thinkingEnabled);
       }
       if ($('aiKeyLabel')) {
         $('aiKeyLabel').textContent = prov.keyOptional ? 'API Key (необязательно)' : 'API Key (' + prov.name + ')';
@@ -2888,6 +2940,7 @@
         if (doc.exists) {
           const d = doc.data();
           if (typeof d.nickname === 'string') state.nickname = d.nickname;
+          if (typeof d.glassSound === 'number') state.glassSound = d.glassSound;
           if (Array.isArray(d.files)) state.files = d.files;
           if (Array.isArray(d.notes)) state.notes = d.notes;
           if (Array.isArray(d.tasks)) state.tasks = d.tasks;
@@ -2924,6 +2977,7 @@
         const safeFiles = state.files.filter(function(f) { return String(f.content || '').length < 600000; });
         await fbDb.collection('users').doc(uid).collection('workspace').doc('main').set({
           nickname: state.nickname || '',
+          glassSound: typeof state.glassSound === 'number' ? state.glassSound : 0.6,
           files: safeFiles,
           notes: state.notes,
           tasks: state.tasks,
@@ -2961,6 +3015,7 @@
       loadLocalState();
       applyTheme();
       applyLang();
+      applyLiquidGlassConfig();
       updateUserIdentityUI();
       syncModelSelectors();
       initBoardEvents();
