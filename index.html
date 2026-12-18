@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Anything</title>
+  <title>The Everything</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./logo.png" />
   <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Anything" />
+  <meta name="apple-mobile-web-app-title" content="The Everything" />
   <meta name="theme-color" content="#0A0A0C" />
   <meta property="og:image" content="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -255,39 +255,145 @@
       flex-direction: column;
     }
 
-    /* Interactive HTML5 Canvas Board */
+    /* Interactive HTML5 Canvas Board (Multi-Board + 2-Finger Pan & Pinch Zoom) */
     .board-stage {
       position: relative;
       overflow: hidden;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
-      background-size: 22px 22px;
-      border-radius: 14px;
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       touch-action: none;
+      -webkit-user-select: none;
       user-select: none;
+      cursor: grab;
     }
+    .board-stage.is-panning { cursor: grabbing; }
+    .board-stage.is-drawing { cursor: crosshair; }
 
     .board-world {
       position: absolute;
       top: 0;
       left: 0;
-      width: 2400px;
-      height: 1600px;
+      width: 0;
+      height: 0;
+      overflow: visible;
       transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #boardCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .board-card {
       position: absolute;
-      width: 220px;
+      width: 230px;
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 11px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30);
       cursor: grab;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .board-card:active { cursor: grabbing; }
+    .board-card input, .board-card textarea {
+      touch-action: manipulation;
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text;
+    }
+    .board-card.dragging {
+      cursor: grabbing;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50);
+      z-index: 20;
+    }
+
+    .board-tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .board-tabs-strip::-webkit-scrollbar { display: none; }
+
+    .board-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+    .board-tab-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .board-tab-pill:active { transform: scale(0.97); }
+    .board-tab-pill.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Ambient breathing background aura (for Liquid Glass refraction) */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      will-change: transform;
+    }
+    .ambient-orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -70px;
+      background: radial-gradient(circle, rgba(120, 170, 255, 0.55), transparent 70%);
+    }
+    .ambient-orb-2 {
+      width: 320px;
+      height: 320px;
+      bottom: 40px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 70%);
+    }
+    html.light .ambient-orb { opacity: 0.35; }
+    html.light .ambient-orb-2 {
+      background: radial-gradient(circle, rgba(10, 132, 255, 0.28), transparent 70%);
+    }
+
+    main.main-shell, aside.desktop-sidebar { position: relative; z-index: 10; }
+    @media (min-width: 900px) {
+      aside.desktop-sidebar { position: fixed; z-index: 50; }
+    }
+
+    /* Micro-interactions (Motion-inspired smooth spring hover) */
+    .surface {
+      transition: border-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    button.surface:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    button.surface:active {
+      transform: translateY(0) scale(0.985);
+    }
 
     /* Streaming cursor pulse */
     @keyframes blinkCursor {
@@ -301,6 +407,89 @@
       font-size: 0.9em;
       animation: blinkCursor 0.9s infinite;
       color: var(--muted);
+    }
+
+    /* AffectUI-inspired Agent Activity Trace */
+    .agent-trace {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 92%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+    .agent-trace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .agent-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6);
+      animation: agentPulse 1.5s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes agentPulse {
+      0% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(48, 209, 88, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); }
+    }
+    .agent-shimmer-track {
+      height: 3px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      position: relative;
+      margin: 8px 0;
+    }
+    .agent-shimmer-bar {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--text), transparent);
+      animation: agentShimmer 1.3s ease-in-out infinite;
+    }
+    @keyframes agentShimmer {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+    .agent-step-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 2px 0;
+    }
+    .agent-step-row.done { color: var(--text); }
+    .agent-step-row.active { color: var(--text); font-weight: 500; }
+    .agent-code-tail {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .agent-pulse-dot, .agent-shimmer-bar, .stream-cursor::after {
+        animation: none !important;
+      }
+      .surface, .btn-primary, .btn-secondary { transition: none !important; }
     }
 
     /* Toast */
@@ -337,15 +526,17 @@
   </style>
 </head>
 <body>
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
   <div id="toast" class="toast-box"></div>
 
   <!-- Desktop Sidebar -->
   <aside class="desktop-sidebar">
     <div class="flex items-center justify-between px-2 mb-6">
       <div class="flex items-center gap-2.5">
-        <div id="sideAvatar" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background:var(--accent);color:var(--accent-fg);">A</div>
+        <div id="sideAvatar" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background:var(--accent);color:var(--accent-fg);">E</div>
         <div>
-          <div class="font-semibold text-sm leading-tight">Anything</div>
+          <div class="font-semibold text-sm leading-tight">The Everything</div>
           <div class="text-[11px] flex items-center gap-1.5" style="color:var(--muted);">
             <span id="sideSyncDot" class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--warn);"></span>
             <span id="sideSyncLabel">Local</span>
@@ -426,11 +617,11 @@
         <span class="font-mono text-xs px-2 py-0.5 rounded-md" style="background:var(--surface);border:1px solid var(--border);">⌘K</span>
       </button>
 
-      <!-- Anything AI Hero Card -->
+      <!-- The Everything AI Hero Card -->
       <div class="surface p-5 md:p-6" data-glass>
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-xl">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • LIQUID GLASS</div>
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">THE EVERYTHING AI • LIQUID GLASS</div>
             <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Умный ИИ с мгновенным стримингом</h2>
             <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Поддерживаются Z.ai (GLM-4.5-Flash с быстрым режимом), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter и Groq.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
@@ -566,7 +757,7 @@
         <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
-              <div id="wsAiTitle" class="text-xs font-semibold truncate">Anything AI • index.html</div>
+              <div id="wsAiTitle" class="text-xs font-semibold truncate">The Everything AI • index.html</div>
               <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Понимает контекст: общается или правит файл по запросу</div>
             </div>
             <div class="flex items-center gap-1.5">
@@ -602,18 +793,31 @@
       </div>
     </section>
 
-    <!-- ==================== 4. BOARD (HTML5 CANVAS) ==================== -->
+    <!-- ==================== 4. BOARD (MULTI-BOARD + 2-FINGER PAN & PINCH) ==================== -->
     <section id="tab-board" class="tab-section hidden space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h1 class="text-2xl font-bold tracking-tight" data-i18n="navBoard">Доска</h1>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight" data-i18n="navBoard">Доски</h1>
+          <p class="text-[11px] mt-0.5" style="color:var(--muted);" data-i18n="boardHint">2 пальца: двигать и масштабировать • 1 палец в «Выборе»: перетаскивать</p>
+        </div>
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="addBoardCard()" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="addCardBtn">+ Карточка</button>
-          <button onclick="toggleBoardFullscreen()" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
+          <button onclick="openBoardModal('create')" data-glass="button" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="newBoardBtn">+ Доска</button>
+          <button onclick="addBoardCard()" data-glass="button" class="btn-secondary px-3 py-1.5 text-xs" data-i18n="addCardBtn">+ Карточка</button>
+          <button onclick="toggleBoardFullscreen()" data-glass="button" class="btn-primary px-3 py-1.5 text-xs" data-i18n="fsBtn">На весь экран</button>
         </div>
       </div>
 
       <div id="boardContainer" class="space-y-2.5">
-        <div class="surface p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <!-- Multi-Board Tabs Strip -->
+        <div class="flex items-center justify-between gap-2">
+          <div id="boardTabsList" class="board-tabs-strip flex-1"></div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openBoardModal('rename')" class="btn-secondary px-2.5 py-1 text-[11px]" title="Переименовать доску">✎</button>
+            <button id="deleteBoardBtn" onclick="deleteActiveBoard()" class="btn-secondary px-2.5 py-1 text-[11px]" style="color:var(--danger);" title="Удалить доску">✕</button>
+          </div>
+        </div>
+
+        <div class="surface p-2.5 flex flex-wrap items-center justify-between gap-2" data-glass>
           <div class="flex items-center gap-1 flex-wrap">
             <button class="board-tool-btn btn-primary px-2.5 py-1.5 text-xs" data-tool="select" onclick="setBoardTool('select')" data-i18n="toolSelect">Выбор</button>
             <button class="board-tool-btn btn-secondary px-2.5 py-1.5 text-xs" data-tool="pen" onclick="setBoardTool('pen')" data-i18n="toolPen">Карандаш</button>
@@ -630,21 +834,22 @@
               <button onclick="setBoardColor('#FF9F0A')" class="w-5 h-5 rounded-full border" style="background:#FF9F0A;border-color:var(--border-strong);"></button>
               <button onclick="setBoardColor('#0A84FF')" class="w-5 h-5 rounded-full border" style="background:#0A84FF;border-color:var(--border-strong);"></button>
             </div>
+            <button onclick="addBoardCard()" class="btn-secondary px-2.5 py-1 text-xs" title="Добавить карточку">+ Карточка</button>
             <button onclick="undoBoardStroke()" class="btn-secondary px-2.5 py-1 text-xs">Undo</button>
             <button onclick="clearBoardDrawings()" class="btn-secondary px-2.5 py-1 text-xs" data-i18n="clearDrawBtn">Очистить</button>
             <div class="flex items-center gap-1">
-              <button onclick="zoomBoard(-0.15)" class="btn-secondary px-2 py-1 text-xs">−</button>
+              <button onclick="zoomBoard(-0.2)" class="btn-secondary px-2 py-1 text-xs">−</button>
               <button id="boardZoomLabel" onclick="resetBoardZoom()" class="btn-secondary px-2 py-1 text-xs font-mono">100%</button>
-              <button onclick="zoomBoard(0.15)" class="btn-secondary px-2 py-1 text-xs">+</button>
+              <button onclick="zoomBoard(0.2)" class="btn-secondary px-2 py-1 text-xs">+</button>
             </div>
             <button id="boardFsExitBtn" onclick="toggleBoardFullscreen()" class="hidden btn-primary px-3 py-1 text-xs">ESC</button>
           </div>
         </div>
 
         <div id="boardStage" class="board-stage" style="height:62vh;min-height:420px;">
+          <canvas id="boardCanvas"></canvas>
           <div id="boardWorld" class="board-world">
-            <canvas id="boardCanvas" width="2400" height="1600" style="position:absolute;inset:0;"></canvas>
-            <div id="boardCardsLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
+            <div id="boardCardsLayer" style="position:absolute;top:0;left:0;width:0;height:0;overflow:visible;pointer-events:none;"></div>
           </div>
         </div>
       </div>
@@ -654,7 +859,7 @@
     <section id="tab-ai" class="tab-section hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight" data-glass="text">Anything AI</h1>
+          <h1 class="text-2xl font-bold tracking-tight" data-glass="text">The Everything AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
             <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
             <span id="aiStatusText">Z.ai (GLM) • glm-4.5-flash</span>
@@ -682,7 +887,7 @@
           <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
               <div id="activeAiChatTitle" class="font-semibold text-sm truncate">Общий чат</div>
-              <div id="activeAiChatSub" class="text-[11px] truncate" style="color:var(--muted);">Anything AI</div>
+              <div id="activeAiChatSub" class="text-[11px] truncate" style="color:var(--muted);">The Everything AI</div>
             </div>
             <button onclick="clearActiveAiChat()" class="btn-secondary px-2.5 py-1 text-xs" data-i18n="clearBtn">Очистить</button>
           </div>
@@ -894,6 +1099,21 @@
     </div>
   </div>
 
+  <!-- New / Rename Board Modal -->
+  <div id="boardModal" class="hidden fixed inset-0 z-[150] flex items-center justify-center p-4" style="background:rgba(0,0,0,0.65);">
+    <div class="surface w-full max-w-sm p-5 space-y-4" data-glass>
+      <div class="flex items-center justify-between">
+        <h3 id="boardModalTitle" class="font-semibold text-base">Новая доска</h3>
+        <button onclick="closeBoardModal()" class="btn-secondary px-2.5 py-1 text-xs">✕</button>
+      </div>
+      <input id="boardNameInput" type="text" maxlength="40" onkeydown="if(event.key==='Enter')confirmBoardModal()" class="input-field w-full px-3.5 py-2.5 text-sm" placeholder="Название доски..." />
+      <button id="boardModalConfirmBtn" onclick="confirmBoardModal()" class="btn-primary w-full py-2.5 text-xs" data-i18n="createBtn">Создать</button>
+    </div>
+  </div>
+
+  <!-- Anime.js (juliangarnier/anime) for spring & stagger animations -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
   <!-- Liquid Glass UI -->
   <script src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 
@@ -908,6 +1128,7 @@
     const END_STYLE = '<' + '/style>';
 
     const STORAGE_KEY = 'anything_workspace_v8';
+    const CLIENT_SESSION_ID = 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAT9QA1GdgwYPgC3helfxLIjTCUqpswVKA",
       authDomain: "anything-959d1.firebaseapp.com",
@@ -1041,7 +1262,7 @@
         backBtn: '← Назад', fsBtn: 'На весь экран', modePreview: 'Просмотр', modeCode: 'Код', modeAi: 'ИИ-чат',
         refreshBtn: 'Обновить просмотр', copyBtn: 'Копировать',
         fileAiSub: 'Понимает контекст: общается или правит файл по запросу', clearBtn: 'Очистить',
-        addCardBtn: '+ Карточка', toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
+        newBoardBtn: '+ Доска', boardHint: '2 пальца: двигать и масштабировать • 1 палец в «Выборе»: перетаскивать', addCardBtn: '+ Карточка', toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
         newChatBtn: 'Новый чат', projectChats: 'Чаты проектов / файлов', generalChats: 'Отдельные чаты',
         loginBtn: 'Войти', registerBtn: 'Регистрация', forgotPass: 'Забыли пароль?', syncNowBtn: 'Синхронизировать сейчас', logoutBtn: 'Выйти',
         darkTheme: 'Тёмная тема', themeSub: 'Монохромный стиль Apple / iOS', glassSoundTitle: 'Звук Liquid Glass', langTitle: 'Язык интерфейса',
@@ -1059,7 +1280,7 @@
         backBtn: '← Back', fsBtn: 'Fullscreen', modePreview: 'Preview', modeCode: 'Code', modeAi: 'AI Chat',
         refreshBtn: 'Refresh preview', copyBtn: 'Copy',
         fileAiSub: 'Context-aware: chats normally or edits file on request', clearBtn: 'Clear',
-        addCardBtn: '+ Card', toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
+        newBoardBtn: '+ Board', boardHint: '2 fingers: pan & pinch-zoom • 1 finger in Select: drag canvas', addCardBtn: '+ Card', toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
         newChatBtn: 'New chat', projectChats: 'Project / File Chats', generalChats: 'Standalone Chats',
         loginBtn: 'Sign In', registerBtn: 'Sign Up', forgotPass: 'Forgot password?', syncNowBtn: 'Sync now', logoutBtn: 'Sign Out',
         darkTheme: 'Dark Theme', themeSub: 'Apple / iOS monochrome style', glassSoundTitle: 'Liquid Glass Sound', langTitle: 'Language',
@@ -1074,7 +1295,7 @@
         '<head>',
         '  <meta charset="UTF-8" />',
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-        '  <title>Anything Preview</title>',
+        '  <title>The Everything Preview</title>',
         '  <style>',
         '    *{box-sizing:border-box;margin:0;padding:0}',
         '    body{min-height:100vh;background:#0A0A0C;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}',
@@ -1087,7 +1308,7 @@
         '</head>',
         '<body>',
         '  <div class="card">',
-        '    <div class="tag">ANYTHING • LIVE PREVIEW</div>',
+        '    <div class="tag">THE EVERYTHING • LIVE PREVIEW</div>',
         '    <h1>Готово к работе</h1>',
         '    <p>Перейдите на вкладку «ИИ-чат» — можете просто пообщаться или попросить изменить эту страницу, и код обновится автоматически.</p>',
         '    <button onclick="this.textContent=\'Работает!\'">Проверить кнопку</button>',
@@ -1112,14 +1333,23 @@
           { id: 't-1', text: 'Проверить Z.ai (GLM-4.5-Flash) в Профиле', done: false }
         ],
         events: [
-          { id: 'e-1', title: 'Обновление Anything', date: new Date().toISOString().slice(0, 10) }
+          { id: 'e-1', title: 'Обновление The Everything', date: new Date().toISOString().slice(0, 10) }
         ],
-        board: {
-          cards: [
-            { id: 'bc-1', x: 60, y: 60, title: 'Идея', text: 'Перетаскивайте карточки, рисуйте карандашом и стрелками.' }
-          ],
-          strokes: []
-        },
+        boards: [
+          {
+            id: 'b-1',
+            name: 'Основная доска',
+            cards: [
+              { id: 'bc-1', x: 120, y: 120, color: '#FFFFFF', title: 'Идея', text: 'Двумя пальцами можно двигать доску и приближать/отдалять. Создавайте сколько угодно досок!' }
+            ],
+            strokes: [],
+            panX: 0,
+            panY: 0,
+            zoom: 1,
+            updatedAt: Date.now()
+          }
+        ],
+        activeBoardId: 'b-1',
         aiChatsByFile: {},
         generalChats: [
           { id: 'gc-1', title: 'Общий чат', messages: [] }
@@ -1160,6 +1390,7 @@
     let dragOffsetY = 0;
 
     // Firebase state
+    let lastLocalBoardEditAt = 0;
     let fbAuth = null;
     let fbDb = null;
     let currentUser = null;
@@ -1216,7 +1447,7 @@
           if (!Array.isArray(state.notes)) state.notes = getDefaultState().notes;
           if (!Array.isArray(state.tasks)) state.tasks = getDefaultState().tasks;
           if (!Array.isArray(state.events)) state.events = getDefaultState().events;
-          if (!state.board) state.board = getDefaultState().board;
+          ensureBoardsMigrated();
           if (!state.aiChatsByFile) state.aiChatsByFile = {};
           if (!Array.isArray(state.generalChats) || !state.generalChats.length) {
             state.generalChats = [{ id: 'gc-1', title: 'Общий чат', messages: [] }];
@@ -1314,7 +1545,7 @@
     function updateUserIdentityUI() {
       const nick = getEffectiveNickname();
       const letter = nick ? nick.charAt(0).toUpperCase() : (currentUser ? 'U' : 'G');
-      if ($('sideAvatar')) $('sideAvatar').textContent = nick ? letter : 'A';
+      if ($('sideAvatar')) $('sideAvatar').textContent = nick ? letter : 'E';
       if ($('profileAvatar')) $('profileAvatar').textContent = letter;
       if ($('profileName')) {
         $('profileName').textContent = nick || (state.lang === 'ru' ? 'Гостевой режим' : 'Guest mode');
@@ -1349,6 +1580,81 @@
       if ($('homeGreeting')) $('homeGreeting').textContent = nick ? (base + ', ' + nick + '!') : (base + '!');
     }
 
+    // ==================== MOTION ENGINE (ANIME.JS + REDUCED MOTION) ====================
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function animateTabEntrance(sectionEl) {
+      if (!sectionEl || prefersReducedMotion() || typeof anime !== 'function') return;
+      const items = sectionEl.querySelectorAll(':scope > header, :scope > div, :scope > button, :scope > h1');
+      if (!items.length) return;
+      anime.remove(items);
+      anime({
+        targets: items,
+        translateY: [14, 0],
+        opacity: [0, 1],
+        duration: 420,
+        delay: anime.stagger(42, { start: 10 }),
+        easing: 'easeOutCubic'
+      });
+    }
+
+    function animateModalPop(modalEl) {
+      if (!modalEl || prefersReducedMotion() || typeof anime !== 'function') return;
+      const card = modalEl.querySelector('.surface');
+      if (!card) return;
+      anime.remove(card);
+      anime({
+        targets: card,
+        scale: [0.94, 1],
+        translateY: [10, 0],
+        opacity: [0, 1],
+        duration: 280,
+        easing: 'easeOutBack'
+      });
+    }
+
+    function animateRollingNumber(el, targetVal) {
+      if (!el) return;
+      const prev = parseInt(el.textContent, 10);
+      if (isNaN(prev) || prev === targetVal || prefersReducedMotion() || typeof anime !== 'function') {
+        el.textContent = String(targetVal);
+        return;
+      }
+      const obj = { val: prev };
+      anime({
+        targets: obj,
+        val: targetVal,
+        round: 1,
+        duration: 380,
+        easing: 'easeOutExpo',
+        update: function() { el.textContent = String(obj.val); }
+      });
+    }
+
+    function initAmbientOrbs() {
+      if (prefersReducedMotion() || typeof anime !== 'function') return;
+      anime({
+        targets: '.ambient-orb-1',
+        translateX: [0, 48, -24, 0],
+        translateY: [0, 32, -18, 0],
+        scale: [1, 1.12, 0.96, 1],
+        duration: 18000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+      anime({
+        targets: '.ambient-orb-2',
+        translateX: [0, -40, 26, 0],
+        translateY: [0, -28, 22, 0],
+        scale: [1, 1.08, 0.94, 1],
+        duration: 21000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+    }
+
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
       currentTab = tab;
@@ -1366,6 +1672,7 @@
       if (tab === 'board') renderBoard();
       if (tab === 'ai') renderAiTab();
       if (tab === 'profile') renderProfile();
+      animateTabEntrance(target);
     }
 
     function openAiSettingsInProfile() {
@@ -1399,7 +1706,7 @@
     function renderHomeTasks() {
       const box = $('homeTasksList');
       if (!box) return;
-      if ($('homeTasksCount')) $('homeTasksCount').textContent = String(state.tasks.length);
+      if ($('homeTasksCount')) animateRollingNumber($('homeTasksCount'), state.tasks.length);
       if (!state.tasks.length) {
         box.innerHTML = '<div class="text-xs py-3 text-center" style="color:var(--muted);">Нет задач</div>';
         return;
@@ -1479,6 +1786,7 @@
     // ==================== GLOBAL SEARCH ====================
     function openSearchModal() {
       $('searchModal').classList.remove('hidden');
+      animateModalPop($('searchModal'));
       $('globalSearchInput').value = '';
       renderGlobalSearch();
       setTimeout(function() { $('globalSearchInput').focus(); }, 40);
@@ -1541,6 +1849,7 @@
 
     function openNewFileModal() {
       $('newFileModal').classList.remove('hidden');
+      animateModalPop($('newFileModal'));
       $('newFileNameInput').value = '';
       setTimeout(function() { $('newFileNameInput').focus(); }, 40);
     }
@@ -1598,7 +1907,7 @@
       $('wsFileExt').textContent = (f.ext || 'file').toUpperCase();
       $('wsBrowserUrl').textContent = 'https://oxystudio.github.io/' + f.name;
       $('wsCodeLangLabel').textContent = (f.ext || 'txt').toUpperCase();
-      $('wsAiTitle').textContent = 'Anything AI • ' + f.name;
+      $('wsAiTitle').textContent = 'The Everything AI • ' + f.name;
       $('wsCodeTextarea').value = f.content || '';
       syncModelSelectors();
       setWsMode('preview');
@@ -1823,7 +2132,7 @@
       if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
       if (provKey === 'openrouter') {
         headers['HTTP-Referer'] = window.location.origin || 'https://oxystudio.github.io';
-        headers['X-Title'] = 'Anything Workspace';
+        headers['X-Title'] = 'The Everything';
       }
 
       const useStream = opts.stream !== false;
@@ -2046,6 +2355,67 @@
       return rawText;
     }
 
+    function buildAgentTrace(statusObj, rawText, fileExt) {
+      const sec = Math.max(0, Math.floor((Date.now() - statusObj.startedAt) / 1000));
+      const elapsed = sec + 'с';
+      const slowHint = (sec >= 25 && !rawText)
+        ? 'Бесплатная модель перегружена — можно нажать ■ и переключить модель.'
+        : '';
+
+      if (!rawText) {
+        let headline = 'Подключаюсь к ' + statusObj.provName + '...';
+        let thinkLabel = 'Анализ контекста';
+        if (statusObj.stage === 'queued') {
+          headline = 'Очередь свободной модели...';
+          thinkLabel = 'Ожидание ответа сервера';
+        } else if (statusObj.stage === 'connected') {
+          headline = 'Модель готовит ответ...';
+          thinkLabel = 'Разбор задачи';
+        } else if (statusObj.stage === 'thinking') {
+          headline = 'Думаю над решением...';
+          thinkLabel = 'Размышление (' + statusObj.reasoningChars + ' симв.)';
+        }
+        return {
+          stage: statusObj.stage,
+          provName: statusObj.provName,
+          model: statusObj.model,
+          elapsed: elapsed,
+          headline: headline,
+          thinkLabel: thinkLabel,
+          writeLabel: fileExt ? 'Подготовка кода файла' : 'Формирование ответа',
+          preface: '',
+          tail: '',
+          slowHint: slowHint
+        };
+      }
+
+      const markerIdx = rawText.indexOf('<<<FILE_UPDATE>>>');
+      const fenceIdx = markerIdx === -1 ? rawText.indexOf('```') : -1;
+      const codeStartIdx = markerIdx !== -1 ? markerIdx : (fileExt ? fenceIdx : -1);
+
+      if (codeStartIdx !== -1) {
+        const before = rawText.slice(0, codeStartIdx).trim();
+        const codePart = rawText.slice(codeStartIdx).replace(/^<<<FILE_UPDATE>>>\s*/i, '').replace(/^```[a-z]*\s*\n?/i, '');
+        const lines = codePart.split('\n');
+        const stageLabel = detectCodeStage(codePart, fileExt || 'html');
+        const lastNonEmpty = lines.slice().reverse().find(function(l) { return l.trim().length > 2; }) || '';
+        return {
+          stage: 'coding',
+          provName: statusObj.provName,
+          model: statusObj.model,
+          elapsed: elapsed,
+          headline: stageLabel,
+          thinkLabel: 'План готов',
+          writeLabel: lines.length + ' строк • ' + codePart.length + ' симв.',
+          preface: before,
+          tail: lastNonEmpty ? ('↳ ' + lastNonEmpty.trim().slice(0, 74)) : '',
+          slowHint: ''
+        };
+      }
+
+      return null; // Plain streaming text chat -> show streaming text directly
+    }
+
     function renderAiBubbleHtml(m, targetId, idx) {
       if (m.role === 'user') {
         return '<div class="flex justify-end"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[85%] whitespace-pre-wrap">' + escHtml(m.text) + '</div></div>';
@@ -2073,6 +2443,34 @@
           '<div class="flex flex-wrap items-center gap-1.5">' +
           '<button onclick="applySuggestedCode(\'' + targetId + '\', ' + idx + ')" class="btn-primary px-3 py-1.5 text-[11px]">Применить код в файл</button>' +
           '</div></div></div>';
+      }
+      if (m.isStreaming && m.trace) {
+        const tr = m.trace;
+        const step1Cls = tr.stage !== 'connecting' ? 'done' : 'active';
+        const step2Cls = (tr.stage === 'writing' || tr.stage === 'coding') ? 'done' : ((tr.stage === 'thinking' || tr.stage === 'queued' || tr.stage === 'connected') ? 'active' : '');
+        const step3Cls = (tr.stage === 'writing' || tr.stage === 'coding') ? 'active' : '';
+        const modelPill = tr.model ? ('<span class="font-mono text-[10px] px-2 py-0.5 rounded-full" style="background:var(--bg);border:1px solid var(--border);color:var(--muted);">' + escHtml(tr.model.split('/').pop()) + '</span>') : '';
+        const tailHtml = tr.tail ? ('<div class="agent-code-tail">' + escHtml(tr.tail) + '</div>') : '';
+        const prefaceHtml = tr.preface ? ('<div class="text-xs whitespace-pre-wrap leading-relaxed mb-2">' + escHtml(tr.preface) + '</div>') : '';
+        const hintHtml = tr.slowHint ? ('<div class="text-[10px] mt-1.5" style="color:var(--warn);">' + escHtml(tr.slowHint) + '</div>') : '';
+        return '<div class="flex justify-start"><div class="agent-trace">' +
+          '<div class="agent-trace-header">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="agent-pulse-dot"></span>' +
+              '<span class="text-xs font-semibold truncate">' + escHtml(tr.headline || 'Обрабатываю запрос...') + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' + modelPill + '<span class="font-mono text-[10px]" style="color:var(--muted);">' + escHtml(tr.elapsed || '0с') + '</span></div>' +
+          '</div>' +
+          prefaceHtml +
+          '<div class="agent-shimmer-track"><div class="agent-shimmer-bar"></div></div>' +
+          '<div class="space-y-0.5">' +
+            '<div class="agent-step-row ' + step1Cls + '"><span>' + (step1Cls === 'done' ? '✓' : '◌') + '</span><span>Подключение: ' + escHtml(tr.provName || 'AI') + '</span></div>' +
+            '<div class="agent-step-row ' + step2Cls + '"><span>' + (step2Cls === 'done' ? '✓' : (step2Cls === 'active' ? '◎' : '○')) + '</span><span>' + escHtml(tr.thinkLabel || 'Анализ контекста') + '</span></div>' +
+            '<div class="agent-step-row ' + step3Cls + '"><span>' + (step3Cls === 'active' ? '◎' : '○') + '</span><span>' + escHtml(tr.writeLabel || 'Генерация ответа') + '</span></div>' +
+          '</div>' +
+          tailHtml +
+          hintHtml +
+        '</div></div>';
       }
       const streamCls = m.isStreaming ? ' stream-cursor' : '';
       return '<div class="flex justify-start"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed' + streamCls + '">' + escHtml(m.text) + '</div></div>';
@@ -2181,6 +2579,7 @@
       const msgIdx = state.aiChatsByFile[fileId].push({
         role: 'assistant',
         text: buildLiveStatusText(statusObj, '', f.ext),
+        trace: buildAgentTrace(statusObj, '', f.ext),
         isStreaming: true
       }) - 1;
 
@@ -2195,12 +2594,13 @@
         if (!state.aiChatsByFile[fileId] || !state.aiChatsByFile[fileId][msgIdx]) return;
         if (!state.aiChatsByFile[fileId][msgIdx].isStreaming) return;
         state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+        state.aiChatsByFile[fileId][msgIdx].trace = buildAgentTrace(statusObj, latestRawText, f.ext);
         refreshUI();
       }, 1000);
 
       const prevCode = f.content || '';
       const sysPrompt = [
-        'You are Anything AI, a smart, concise senior frontend developer and helpful assistant working alongside the user on the file "' + f.name + '" (.' + f.ext + ').',
+        'You are The Everything AI, a smart, concise senior frontend developer and helpful assistant working alongside the user on the file "' + f.name + '" (.' + f.ext + ').',
         '',
         'CRITICAL RULES — SEPARATE CHAT FROM FILE EDITS:',
         '1. If the user is greeting you ("Привет", "Хей", "Hi"), chatting, asking a question, or asking for an explanation/advice — reply normally in concise plain text in the user\'s language. Do NOT modify the file and do NOT output <<<FILE_UPDATE>>>.',
@@ -2210,7 +2610,8 @@
         '...complete updated file content...',
         '```',
         '<<<END_FILE_UPDATE>>>',
-        '3. Never inject greetings or chat replies into the file code. Always preserve existing working functionality unless asked to remove it.'
+        '3. Never inject greetings or chat replies into the file code. Always preserve existing working functionality unless asked to remove it.',
+        '4. When the user asks for rich animations, motion graphics, 2D canvas, or interactive visuals in HTML, feel free to use lightweight CDN libraries such as Anime.js (https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js), Two.js, Konva, or Three.js along with smooth CSS transitions and prefers-reduced-motion support.'
       ].join('\n');
 
       const messages = [
@@ -2232,6 +2633,7 @@
             if (now - lastRender > 120) {
               lastRender = now;
               state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+              state.aiChatsByFile[fileId][msgIdx].trace = buildAgentTrace(statusObj, latestRawText, f.ext);
               refreshUI();
             }
           },
@@ -2239,6 +2641,7 @@
             if (!isThinking && partial) latestRawText = partial;
             const now = Date.now();
             state.aiChatsByFile[fileId][msgIdx].text = buildLiveStatusText(statusObj, latestRawText, f.ext);
+            state.aiChatsByFile[fileId][msgIdx].trace = buildAgentTrace(statusObj, latestRawText, f.ext);
             if (now - lastRender > 80) {
               lastRender = now;
               refreshUI();
@@ -2368,7 +2771,7 @@
         const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; }) || state.generalChats[0];
         if (!c) return;
         $('activeAiChatTitle').textContent = c.title;
-        $('activeAiChatSub').textContent = 'Anything AI';
+        $('activeAiChatSub').textContent = 'The Everything AI';
         box.innerHTML = c.messages.length
           ? c.messages.map(function(m, idx) { return renderAiBubbleHtml(m, c.id, idx); }).join('')
           : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос ИИ</div>';
@@ -2431,6 +2834,7 @@
       const msgIdx = c.messages.push({
         role: 'assistant',
         text: buildLiveStatusText(statusObj, '', null),
+        trace: buildAgentTrace(statusObj, '', null),
         isStreaming: true
       }) - 1;
       renderAiTab();
@@ -2444,13 +2848,14 @@
       const tickTimer = setInterval(function() {
         if (!c.messages[msgIdx] || !c.messages[msgIdx].isStreaming) return;
         c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+        c.messages[msgIdx].trace = buildAgentTrace(statusObj, latestRawText, null);
         refreshMain();
       }, 1000);
 
       let lastRender = 0;
       try {
         const res = await callRealAIStream(
-          [{ role: 'system', content: 'You are Anything AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
+          [{ role: 'system', content: 'You are The Everything AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
           {
             signal: controller.signal,
             onStatus: function(patch) {
@@ -2461,6 +2866,7 @@
               if (now - lastRender > 120) {
                 lastRender = now;
                 c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+                c.messages[msgIdx].trace = buildAgentTrace(statusObj, latestRawText, null);
                 refreshMain();
               }
             },
@@ -2468,6 +2874,7 @@
               if (!isThinking && partial) latestRawText = partial;
               const now = Date.now();
               c.messages[msgIdx].text = buildLiveStatusText(statusObj, latestRawText, null);
+              c.messages[msgIdx].trace = buildAgentTrace(statusObj, latestRawText, null);
               if (now - lastRender > 80) {
                 lastRender = now;
                 refreshMain();
@@ -2554,24 +2961,284 @@
       renderNotes();
     }
 
-    // ==================== INTERACTIVE HTML5 CANVAS BOARD ====================
+    // ==================== INTERACTIVE MULTI-BOARD (2-FINGER PAN & PINCH ZOOM) ====================
+    let boardModalMode = 'create';
+    let boardTargetZoom = 1;
+    let boardTargetPanX = 0;
+    let boardTargetPanY = 0;
+    let boardAnimRaf = null;
+    let isPanningCanvas = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panOriginX = 0;
+    let panOriginY = 0;
+    let panVelX = 0;
+    let panVelY = 0;
+    let lastPanMoveTime = 0;
+    let dragCardEl = null;
+    const activeBoardPointers = new Map();
+    let pinchPrevDist = 0;
+    let pinchPrevMid = null;
+    const CARD_ACCENTS = ['#FFFFFF', '#0A84FF', '#30D158', '#FF9F0A', '#FF453A', '#BF5AF2'];
+
+    function ensureBoardsMigrated() {
+      if (!Array.isArray(state.boards) || !state.boards.length) {
+        const legacy = state.board && (Array.isArray(state.board.cards) || Array.isArray(state.board.strokes))
+          ? state.board
+          : null;
+        state.boards = [
+          {
+            id: 'b-1',
+            name: state.lang === 'ru' ? 'Основная доска' : 'Main Board',
+            cards: legacy && Array.isArray(legacy.cards) ? legacy.cards : getDefaultState().boards[0].cards,
+            strokes: legacy && Array.isArray(legacy.strokes) ? legacy.strokes : [],
+            panX: 0,
+            panY: 0,
+            zoom: 1,
+            updatedAt: Date.now()
+          }
+        ];
+        delete state.board;
+      }
+      if (!state.activeBoardId || !state.boards.some(function(b) { return b.id === state.activeBoardId; })) {
+        state.activeBoardId = state.boards[0].id;
+      }
+    }
+
+    function getActiveBoard() {
+      ensureBoardsMigrated();
+      return state.boards.find(function(b) { return b.id === state.activeBoardId; }) || state.boards[0];
+    }
+
+    function saveBoardViewport() {
+      const b = getActiveBoard();
+      if (!b) return;
+      b.panX = Math.round(boardPanX);
+      b.panY = Math.round(boardPanY);
+      b.zoom = +boardZoom.toFixed(3);
+    }
+
+    function renderBoardTabs() {
+      const strip = $('boardTabsList');
+      if (!strip) return;
+      ensureBoardsMigrated();
+      strip.innerHTML = state.boards.map(function(b) {
+        const active = b.id === state.activeBoardId;
+        const count = (b.cards ? b.cards.length : 0);
+        return '<button onclick="selectBoard(\'' + b.id + '\')" class="board-tab-pill ' + (active ? 'active' : '') + '">' +
+          '<span>' + escHtml(b.name || 'Доска') + '</span>' +
+          '<span class="text-[10px] opacity-65 font-mono">' + count + '</span>' +
+        '</button>';
+      }).join('');
+      if ($('deleteBoardBtn')) {
+        $('deleteBoardBtn').disabled = state.boards.length <= 1;
+      }
+    }
+
+    function selectBoard(id) {
+      if (state.activeBoardId === id) return;
+      saveBoardViewport();
+      cancelBoardAnim();
+      state.activeBoardId = id;
+      const b = getActiveBoard();
+      boardPanX = typeof b.panX === 'number' ? b.panX : 0;
+      boardPanY = typeof b.panY === 'number' ? b.panY : 0;
+      boardZoom = typeof b.zoom === 'number' ? b.zoom : 1;
+      boardTargetPanX = boardPanX;
+      boardTargetPanY = boardPanY;
+      boardTargetZoom = boardZoom;
+      persist();
+      renderBoard(true);
+    }
+
+    function openBoardModal(mode) {
+      boardModalMode = mode || 'create';
+      const b = getActiveBoard();
+      const isRename = boardModalMode === 'rename';
+      $('boardModalTitle').textContent = isRename
+        ? (state.lang === 'ru' ? 'Переименовать доску' : 'Rename board')
+        : (state.lang === 'ru' ? 'Новая доска' : 'New board');
+      $('boardModalConfirmBtn').textContent = isRename
+        ? (state.lang === 'ru' ? 'Сохранить' : 'Save')
+        : (state.lang === 'ru' ? 'Создать' : 'Create');
+      $('boardNameInput').value = isRename ? (b.name || '') : '';
+      $('boardModal').classList.remove('hidden');
+      animateModalPop($('boardModal'));
+      setTimeout(function() { $('boardNameInput').focus(); }, 40);
+    }
+
+    function closeBoardModal() {
+      if ($('boardModal')) $('boardModal').classList.add('hidden');
+    }
+
+    function confirmBoardModal() {
+      const inp = $('boardNameInput');
+      if (!inp) return;
+      const name = inp.value.trim();
+      if (boardModalMode === 'rename') {
+        const b = getActiveBoard();
+        if (name && b) {
+          b.name = name;
+          b.updatedAt = Date.now();
+          persist();
+          renderBoardTabs();
+          toast('Доска переименована');
+        }
+      } else {
+        saveBoardViewport();
+        const newBoard = {
+          id: 'b-' + Date.now(),
+          name: name || ((state.lang === 'ru' ? 'Доска ' : 'Board ') + (state.boards.length + 1)),
+          cards: [
+            { id: 'bc-' + Date.now(), x: 120, y: 120, color: '#0A84FF', title: name || 'Новая идея', text: '' }
+          ],
+          strokes: [],
+          panX: 0,
+          panY: 0,
+          zoom: 1,
+          updatedAt: Date.now()
+        };
+        state.boards.push(newBoard);
+        state.activeBoardId = newBoard.id;
+        boardPanX = 0; boardPanY = 0; boardZoom = 1;
+        boardTargetPanX = 0; boardTargetPanY = 0; boardTargetZoom = 1;
+        persist();
+        renderBoard(true);
+        toast('Создана доска: ' + newBoard.name);
+      }
+      closeBoardModal();
+    }
+
+    function deleteActiveBoard() {
+      ensureBoardsMigrated();
+      if (state.boards.length <= 1) {
+        toast('Нельзя удалить последнюю доску');
+        return;
+      }
+      const delId = state.activeBoardId;
+      state.boards = state.boards.filter(function(b) { return b.id !== delId; });
+      state.activeBoardId = state.boards[0].id;
+      const b = getActiveBoard();
+      boardPanX = typeof b.panX === 'number' ? b.panX : 0;
+      boardPanY = typeof b.panY === 'number' ? b.panY : 0;
+      boardZoom = typeof b.zoom === 'number' ? b.zoom : 1;
+      boardTargetPanX = boardPanX; boardTargetPanY = boardPanY; boardTargetZoom = boardZoom;
+      persist();
+      renderBoard(true);
+      toast('Доска удалена');
+    }
+
     function setBoardTool(tool) {
       boardTool = tool;
       document.querySelectorAll('.board-tool-btn').forEach(function(b) {
         const active = b.getAttribute('data-tool') === tool;
         b.className = (active ? 'board-tool-btn btn-primary' : 'board-tool-btn btn-secondary') + ' px-2.5 py-1.5 text-xs';
       });
+      const stage = $('boardStage');
+      if (stage) {
+        stage.classList.toggle('is-drawing', tool !== 'select');
+      }
     }
+
     function setBoardColor(c) { boardColor = c; toast('Цвет: ' + c); }
+
+    function resizeBoardCanvas() {
+      const canvas = $('boardCanvas');
+      const stage = $('boardStage');
+      if (!canvas || !stage) return;
+      const w = Math.max(1, stage.clientWidth);
+      const h = Math.max(1, stage.clientHeight);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+
     function applyBoardTransform() {
-      $('boardWorld').style.transform = 'translate(' + boardPanX + 'px,' + boardPanY + 'px) scale(' + boardZoom + ')';
-      $('boardZoomLabel').textContent = Math.round(boardZoom * 100) + '%';
+      const world = $('boardWorld');
+      const stage = $('boardStage');
+      if (world) {
+        world.style.transform = 'translate3d(' + boardPanX.toFixed(1) + 'px,' + boardPanY.toFixed(1) + 'px,0) scale(' + boardZoom.toFixed(4) + ')';
+      }
+      if (stage) {
+        const gridStep = Math.max(8, 24 * boardZoom);
+        const posX = ((boardPanX % gridStep) + gridStep) % gridStep;
+        const posY = ((boardPanY % gridStep) + gridStep) % gridStep;
+        stage.style.backgroundSize = gridStep.toFixed(1) + 'px ' + gridStep.toFixed(1) + 'px';
+        stage.style.backgroundPosition = posX.toFixed(1) + 'px ' + posY.toFixed(1) + 'px';
+      }
+      if ($('boardZoomLabel')) $('boardZoomLabel').textContent = Math.round(boardZoom * 100) + '%';
+      const tempStroke = (isDrawing && (boardTool === 'pen' || boardTool === 'arrow') && currentDrawPoints.length >= 2)
+        ? { type: boardTool, color: boardColor, width: 3, points: currentDrawPoints }
+        : null;
+      redrawBoardCanvas(tempStroke);
     }
-    function zoomBoard(delta) {
-      boardZoom = Math.min(2.5, Math.max(0.35, +(boardZoom + delta).toFixed(2)));
-      applyBoardTransform();
+
+    function cancelBoardAnim() {
+      if (boardAnimRaf) {
+        cancelAnimationFrame(boardAnimRaf);
+        boardAnimRaf = null;
+      }
     }
-    function resetBoardZoom() { boardZoom = 1; boardPanX = 0; boardPanY = 0; applyBoardTransform(); }
+
+    function animateBoardViewportTo(targetZoom, targetPanX, targetPanY) {
+      boardTargetZoom = Math.min(4.0, Math.max(0.10, +targetZoom.toFixed(3)));
+      boardTargetPanX = targetPanX;
+      boardTargetPanY = targetPanY;
+      if (prefersReducedMotion()) {
+        boardZoom = boardTargetZoom;
+        boardPanX = boardTargetPanX;
+        boardPanY = boardTargetPanY;
+        applyBoardTransform();
+        saveBoardViewport();
+        return;
+      }
+      if (boardAnimRaf) return;
+      const step = function() {
+        const dz = boardTargetZoom - boardZoom;
+        const dx = boardTargetPanX - boardPanX;
+        const dy = boardTargetPanY - boardPanY;
+        if (Math.abs(dz) < 0.002 && Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4) {
+          boardZoom = boardTargetZoom;
+          boardPanX = boardTargetPanX;
+          boardPanY = boardTargetPanY;
+          applyBoardTransform();
+          saveBoardViewport();
+          boardAnimRaf = null;
+          return;
+        }
+        boardZoom += dz * 0.22;
+        boardPanX += dx * 0.22;
+        boardPanY += dy * 0.22;
+        applyBoardTransform();
+        boardAnimRaf = requestAnimationFrame(step);
+      };
+      boardAnimRaf = requestAnimationFrame(step);
+    }
+
+    function zoomBoard(delta, anchorClientX, anchorClientY) {
+      const stage = $('boardStage');
+      const nextZoom = Math.min(4.0, Math.max(0.10, +(boardTargetZoom + delta).toFixed(3)));
+      if (stage) {
+        const rect = stage.getBoundingClientRect();
+        const cx = typeof anchorClientX === 'number' ? (anchorClientX - rect.left) : (rect.width / 2);
+        const cy = typeof anchorClientY === 'number' ? (anchorClientY - rect.top) : (rect.height / 2);
+        const wx = (cx - boardTargetPanX) / boardTargetZoom;
+        const wy = (cy - boardTargetPanY) / boardTargetZoom;
+        const nextPanX = cx - wx * nextZoom;
+        const nextPanY = cy - wy * nextZoom;
+        animateBoardViewportTo(nextZoom, nextPanX, nextPanY);
+      } else {
+        animateBoardViewportTo(nextZoom, boardTargetPanX, boardTargetPanY);
+      }
+    }
+
+    function resetBoardZoom() {
+      animateBoardViewportTo(1, 0, 0);
+    }
 
     function toggleBoardFullscreen() {
       boardFullscreen = !boardFullscreen;
@@ -2579,13 +3246,14 @@
       const stage = $('boardStage');
       if (boardFullscreen) {
         c.classList.add('fullscreen-overlay', 'p-3');
-        stage.style.height = 'calc(100vh - 84px)';
+        stage.style.height = 'calc(100vh - 122px)';
         $('boardFsExitBtn').classList.remove('hidden');
       } else {
         c.classList.remove('fullscreen-overlay', 'p-3');
         stage.style.height = '62vh';
         $('boardFsExitBtn').classList.add('hidden');
       }
+      requestAnimationFrame(function() { resizeBoardCanvas(); redrawBoardCanvas(null); });
     }
 
     function drawArrowOnCtx(ctx, fromX, fromY, toX, toY, color, width) {
@@ -2610,11 +3278,22 @@
 
     function redrawBoardCanvas(tempStroke) {
       const canvas = $('boardCanvas');
-      if (!canvas) return;
+      const stage = $('boardStage');
+      if (!canvas || !stage) return;
+      resizeBoardCanvas();
+      const b = getActiveBoard();
       const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const all = (state.board.strokes || []).slice();
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.translate(boardPanX, boardPanY);
+      ctx.scale(boardZoom, boardZoom);
+
+      const all = (b.strokes || []).slice();
       if (tempStroke) all.push(tempStroke);
 
       all.forEach(function(st) {
@@ -2636,33 +3315,90 @@
           ctx.stroke();
         }
       });
+
+      ctx.restore();
     }
 
-    function renderBoard() {
+    function createBoardCardElement(card) {
+      const el = document.createElement('div');
+      el.className = 'board-card';
+      el.setAttribute('data-card-id', card.id);
+      el.style.left = card.x + 'px';
+      el.style.top = card.y + 'px';
+      el.style.borderTopColor = card.color || '#FFFFFF';
+      el.style.pointerEvents = 'auto';
+
+      const colorDots = CARD_ACCENTS.map(function(col) {
+        return '<button type="button" onclick="setBoardCardColor(\'' + card.id + '\',\'' + col + '\')" class="w-3 h-3 rounded-full border shrink-0" style="background:' + col + ';border-color:var(--border-strong);"></button>';
+      }).join('');
+
+      el.innerHTML = '<div class="flex items-center justify-between gap-1 mb-1.5">' +
+        '<input type="text" value="' + escHtml(card.title) + '" oninput="updateBoardCard(\'' + card.id + '\',\'title\',this.value)" class="bg-transparent text-xs font-semibold outline-none w-full" placeholder="Заголовок..." />' +
+        '<button type="button" onclick="deleteBoardCard(\'' + card.id + '\')" class="text-xs px-1 hover:opacity-80" style="color:var(--muted);">✕</button></div>' +
+        '<textarea oninput="updateBoardCard(\'' + card.id + '\',\'text\',this.value)" rows="3" class="w-full bg-transparent text-xs outline-none resize-none leading-relaxed" style="color:var(--muted);" placeholder="Заметка на доске...">' + escHtml(card.text) + '</textarea>' +
+        '<div class="flex items-center gap-1.5 pt-1.5 mt-1 border-t" style="border-color:var(--border);">' + colorDots + '</div>';
+
+      el.querySelectorAll('input, textarea').forEach(function(field) {
+        field.addEventListener('pointerdown', function(ev) {
+          ev.stopPropagation();
+          lastLocalBoardEditAt = Date.now();
+        });
+        field.addEventListener('focus', function() {
+          lastLocalBoardEditAt = Date.now();
+        });
+      });
+
+      el.addEventListener('pointerdown', function(ev) {
+        if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON') {
+          ev.stopPropagation();
+          return;
+        }
+        if (activeBoardPointers.size >= 1) return; // Allow 2-finger gestures to pass through
+        if (boardTool !== 'select') return;
+        ev.stopPropagation();
+        dragCardId = card.id;
+        dragCardEl = el;
+        el.classList.add('dragging');
+        const pt = getBoardPoint(ev);
+        dragOffsetX = pt.x - card.x;
+        dragOffsetY = pt.y - card.y;
+      });
+      return el;
+    }
+
+    function renderBoard(animateSwitch) {
+      const b = getActiveBoard();
+      if (!isPanningCanvas && activeBoardPointers.size < 2 && !boardAnimRaf) {
+        boardPanX = typeof b.panX === 'number' ? b.panX : 0;
+        boardPanY = typeof b.panY === 'number' ? b.panY : 0;
+        boardZoom = typeof b.zoom === 'number' ? b.zoom : 1;
+        boardTargetPanX = boardPanX;
+        boardTargetPanY = boardPanY;
+        boardTargetZoom = boardZoom;
+      }
+      renderBoardTabs();
       applyBoardTransform();
       const cardsLayer = $('boardCardsLayer');
+      if (!cardsLayer) return;
       cardsLayer.innerHTML = '';
-      (state.board.cards || []).forEach(function(card) {
-        const el = document.createElement('div');
-        el.className = 'board-card';
-        el.style.left = card.x + 'px';
-        el.style.top = card.y + 'px';
-        el.style.pointerEvents = 'auto';
-        el.innerHTML = '<div class="flex items-center justify-between mb-1.5">' +
-          '<input type="text" value="' + escHtml(card.title) + '" oninput="updateBoardCard(\'' + card.id + '\',\'title\',this.value)" class="bg-transparent text-xs font-semibold outline-none w-full" />' +
-          '<button onclick="deleteBoardCard(\'' + card.id + '\')" class="text-xs ml-1" style="color:var(--muted);">✕</button></div>' +
-          '<textarea oninput="updateBoardCard(\'' + card.id + '\',\'text\',this.value)" rows="3" class="w-full bg-transparent text-xs outline-none resize-none" style="color:var(--muted);">' + escHtml(card.text) + '</textarea>';
-        el.addEventListener('pointerdown', function(ev) {
-          if (boardTool !== 'select' || ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON') return;
-          ev.stopPropagation();
-          dragCardId = card.id;
-          const pt = getBoardPoint(ev);
-          dragOffsetX = pt.x - card.x;
-          dragOffsetY = pt.y - card.y;
-        });
-        cardsLayer.appendChild(el);
+      (b.cards || []).forEach(function(card) {
+        cardsLayer.appendChild(createBoardCardElement(card));
       });
       redrawBoardCanvas(null);
+
+      if (animateSwitch && !prefersReducedMotion() && typeof anime === 'function') {
+        const cards = cardsLayer.querySelectorAll('.board-card');
+        if (cards.length) {
+          anime({
+            targets: cards,
+            scale: [0.9, 1],
+            opacity: [0, 1],
+            duration: 320,
+            delay: anime.stagger(35),
+            easing: 'easeOutBack'
+          });
+        }
+      }
     }
 
     function getBoardPoint(ev) {
@@ -2673,35 +3409,184 @@
       };
     }
 
+    function getTwoFingerMetrics() {
+      const pts = Array.from(activeBoardPointers.values());
+      if (pts.length < 2) return null;
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        mid: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      };
+    }
+
+    function startPanInertia() {
+      if (prefersReducedMotion()) { saveBoardViewport(); return; }
+      if (Math.hypot(panVelX, panVelY) < 0.8) { saveBoardViewport(); return; }
+      cancelBoardAnim();
+      const glide = function() {
+        panVelX *= 0.90;
+        panVelY *= 0.90;
+        if (Math.hypot(panVelX, panVelY) < 0.35) {
+          boardTargetPanX = boardPanX;
+          boardTargetPanY = boardPanY;
+          saveBoardViewport();
+          boardAnimRaf = null;
+          return;
+        }
+        boardPanX += panVelX;
+        boardPanY += panVelY;
+        boardTargetPanX = boardPanX;
+        boardTargetPanY = boardPanY;
+        applyBoardTransform();
+        boardAnimRaf = requestAnimationFrame(glide);
+      };
+      boardAnimRaf = requestAnimationFrame(glide);
+    }
+
     function initBoardEvents() {
       const stage = $('boardStage');
+      if (!stage) return;
+
+      // Prevent Safari native page pinch-zoom on the board
+      stage.addEventListener('gesturestart', function(ev) { ev.preventDefault(); }, { passive: false });
+      stage.addEventListener('gesturechange', function(ev) { ev.preventDefault(); }, { passive: false });
+
+      // Desktop wheel: trackpad 2-finger pan + pinch/wheel zoom
       stage.addEventListener('wheel', function(ev) {
         ev.preventDefault();
-        zoomBoard(ev.deltaY < 0 ? 0.1 : -0.1);
+        if (ev.ctrlKey || ev.metaKey) {
+          zoomBoard(-ev.deltaY * 0.008, ev.clientX, ev.clientY);
+        } else if (Math.abs(ev.deltaX) > 0) {
+          cancelBoardAnim();
+          boardPanX -= ev.deltaX;
+          boardPanY -= ev.deltaY;
+          boardTargetPanX = boardPanX;
+          boardTargetPanY = boardPanY;
+          applyBoardTransform();
+          saveBoardViewport();
+        } else {
+          zoomBoard(ev.deltaY < 0 ? 0.12 : -0.12, ev.clientX, ev.clientY);
+        }
       }, { passive: false });
 
       stage.addEventListener('pointerdown', function(ev) {
-        const pt = getBoardPoint(ev);
-        if (boardTool === 'pen' || boardTool === 'arrow') {
-          isDrawing = true;
-          currentDrawPoints = [pt];
-        } else if (boardTool === 'eraser') {
-          eraseStrokeAt(pt);
-          isDrawing = true;
+        // Don't hijack card inputs/textareas/buttons with single finger
+        if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON') {
+          return;
+        }
+        activeBoardPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+        // 2-finger gesture: cancel any 1-finger draw/drag and enter pinch+pan mode
+        if (activeBoardPointers.size === 2) {
+          cancelBoardAnim();
+          isDrawing = false;
+          currentDrawPoints = [];
+          isPanningCanvas = false;
+          if (dragCardEl) { dragCardEl.classList.remove('dragging'); dragCardEl = null; }
+          dragCardId = null;
+          redrawBoardCanvas(null);
+          const m = getTwoFingerMetrics();
+          if (m) {
+            pinchPrevDist = m.dist;
+            pinchPrevMid = m.mid;
+          }
+          stage.classList.add('is-panning');
+          return;
+        }
+
+        if (activeBoardPointers.size === 1) {
+          if (boardTool === 'select') {
+            cancelBoardAnim();
+            isPanningCanvas = true;
+            panStartX = ev.clientX;
+            panStartY = ev.clientY;
+            panOriginX = boardPanX;
+            panOriginY = boardPanY;
+            panVelX = 0;
+            panVelY = 0;
+            lastPanMoveTime = Date.now();
+            stage.classList.add('is-panning');
+          } else if (boardTool === 'pen' || boardTool === 'arrow') {
+            isDrawing = true;
+            currentDrawPoints = [getBoardPoint(ev)];
+          } else if (boardTool === 'eraser') {
+            eraseStrokeAt(getBoardPoint(ev));
+            isDrawing = true;
+          }
         }
       });
 
       window.addEventListener('pointermove', function(ev) {
-        if (dragCardId) {
-          const card = state.board.cards.find(function(c) { return c.id === dragCardId; });
-          if (card) {
-            const pt = getBoardPoint(ev);
-            card.x = Math.max(0, pt.x - dragOffsetX);
-            card.y = Math.max(0, pt.y - dragOffsetY);
-            renderBoard();
+        if (activeBoardPointers.has(ev.pointerId)) {
+          activeBoardPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        }
+
+        // Two-finger pan (left/right/up/down) + pinch-to-zoom simultaneously
+        if (activeBoardPointers.size >= 2) {
+          const m = getTwoFingerMetrics();
+          if (m && pinchPrevMid && pinchPrevDist > 0) {
+            const rect = stage.getBoundingClientRect();
+            const prevLocalX = pinchPrevMid.x - rect.left;
+            const prevLocalY = pinchPrevMid.y - rect.top;
+            const newLocalX = m.mid.x - rect.left;
+            const newLocalY = m.mid.y - rect.top;
+
+            const worldX = (prevLocalX - boardPanX) / boardZoom;
+            const worldY = (prevLocalY - boardPanY) / boardZoom;
+
+            const ratio = m.dist / pinchPrevDist;
+            const nextZoom = Math.min(4.0, Math.max(0.10, boardZoom * ratio));
+
+            boardZoom = nextZoom;
+            boardPanX = newLocalX - worldX * boardZoom;
+            boardPanY = newLocalY - worldY * boardZoom;
+            boardTargetZoom = boardZoom;
+            boardTargetPanX = boardPanX;
+            boardTargetPanY = boardPanY;
+
+            pinchPrevDist = m.dist;
+            pinchPrevMid = m.mid;
+            applyBoardTransform();
           }
           return;
         }
+
+        // Single-finger canvas pan in Select mode
+        if (isPanningCanvas) {
+          const nextX = panOriginX + (ev.clientX - panStartX);
+          const nextY = panOriginY + (ev.clientY - panStartY);
+          const now = Date.now();
+          if (now - lastPanMoveTime < 80) {
+            panVelX = nextX - boardPanX;
+            panVelY = nextY - boardPanY;
+          }
+          lastPanMoveTime = now;
+          boardPanX = nextX;
+          boardPanY = nextY;
+          boardTargetPanX = boardPanX;
+          boardTargetPanY = boardPanY;
+          applyBoardTransform();
+          return;
+        }
+
+        // Dragging a card smoothly (direct DOM update, zero re-render jank)
+        if (dragCardId) {
+          const b = getActiveBoard();
+          const card = (b.cards || []).find(function(c) { return c.id === dragCardId; });
+          if (card) {
+            const pt = getBoardPoint(ev);
+            card.x = Math.round(pt.x - dragOffsetX);
+            card.y = Math.round(pt.y - dragOffsetY);
+            if (dragCardEl) {
+              dragCardEl.style.left = card.x + 'px';
+              dragCardEl.style.top = card.y + 'px';
+            }
+          }
+          return;
+        }
+
+        // Drawing / erasing
         if (!isDrawing) return;
         const pt = getBoardPoint(ev);
         if (boardTool === 'eraser') { eraseStrokeAt(pt); return; }
@@ -2709,54 +3594,168 @@
         redrawBoardCanvas({ type: boardTool, color: boardColor, width: 3, points: currentDrawPoints });
       });
 
-      window.addEventListener('pointerup', function() {
-        if (dragCardId) { dragCardId = null; persist(); }
+      const handlePointerEnd = function(ev) {
+        const wasTwoFingers = activeBoardPointers.size >= 2;
+        activeBoardPointers.delete(ev.pointerId);
+
+        if (wasTwoFingers && activeBoardPointers.size < 2) {
+          pinchPrevDist = 0;
+          pinchPrevMid = null;
+          stage.classList.remove('is-panning');
+          saveBoardViewport();
+          persist();
+          return;
+        }
+
+        if (isPanningCanvas && activeBoardPointers.size === 0) {
+          isPanningCanvas = false;
+          stage.classList.remove('is-panning');
+          startPanInertia();
+        }
+
+        if (dragCardId) {
+          if (dragCardEl) { dragCardEl.classList.remove('dragging'); dragCardEl = null; }
+          dragCardId = null;
+          persist();
+        }
+
         if (isDrawing) {
           isDrawing = false;
           if ((boardTool === 'pen' || boardTool === 'arrow') && currentDrawPoints.length >= 2) {
-            state.board.strokes.push({ type: boardTool, color: boardColor, width: 3, points: currentDrawPoints });
+            const b = getActiveBoard();
+            if (!Array.isArray(b.strokes)) b.strokes = [];
+            b.strokes.push({ type: boardTool, color: boardColor, width: 3, points: currentDrawPoints });
+            b.updatedAt = Date.now();
             persist();
           }
           currentDrawPoints = [];
+          redrawBoardCanvas(null);
+        }
+      };
+
+      window.addEventListener('pointerup', handlePointerEnd);
+      window.addEventListener('pointercancel', handlePointerEnd);
+      window.addEventListener('resize', function() {
+        if (currentTab === 'board') {
+          resizeBoardCanvas();
           redrawBoardCanvas(null);
         }
       });
     }
 
     function eraseStrokeAt(pt) {
-      const before = state.board.strokes.length;
-      state.board.strokes = state.board.strokes.filter(function(st) {
+      const b = getActiveBoard();
+      if (!Array.isArray(b.strokes)) return;
+      const before = b.strokes.length;
+      b.strokes = b.strokes.filter(function(st) {
         return !st.points.some(function(p) { return Math.hypot(p.x - pt.x, p.y - pt.y) < 18; });
       });
-      if (state.board.strokes.length !== before) { redrawBoardCanvas(null); persist(); }
+      if (b.strokes.length !== before) { redrawBoardCanvas(null); persist(); }
     }
 
     function undoBoardStroke() {
-      if (state.board.strokes && state.board.strokes.length) {
-        state.board.strokes.pop();
+      const b = getActiveBoard();
+      if (b.strokes && b.strokes.length) {
+        b.strokes.pop();
         redrawBoardCanvas(null);
         persist();
       }
     }
 
     function addBoardCard() {
-      state.board.cards.push({ id: 'bc-' + Date.now(), x: 80 + Math.random() * 140, y: 80 + Math.random() * 120, title: 'Новая карточка', text: '' });
-      renderBoard();
+      const b = getActiveBoard();
+      if (!Array.isArray(b.cards)) b.cards = [];
+      const stage = $('boardStage');
+      let spawnX = 120;
+      let spawnY = 120;
+      if (stage) {
+        const rect = stage.getBoundingClientRect();
+        spawnX = (rect.width / 2 - boardPanX) / boardZoom - 115 + (Math.random() * 44 - 22);
+        spawnY = (rect.height / 2 - boardPanY) / boardZoom - 65 + (Math.random() * 44 - 22);
+      }
+      const newCard = {
+        id: 'bc-' + Date.now(),
+        x: Math.round(spawnX),
+        y: Math.round(spawnY),
+        color: boardColor || '#FFFFFF',
+        title: state.lang === 'ru' ? 'Новая карточка' : 'New card',
+        text: ''
+      };
+      b.cards.push(newCard);
+      b.updatedAt = Date.now();
+
+      const cardsLayer = $('boardCardsLayer');
+      if (cardsLayer) {
+        const el = createBoardCardElement(newCard);
+        cardsLayer.appendChild(el);
+        if (!prefersReducedMotion() && typeof anime === 'function') {
+          anime({
+            targets: el,
+            scale: [0.75, 1],
+            opacity: [0, 1],
+            duration: 340,
+            easing: 'easeOutBack'
+          });
+        }
+      }
+      renderBoardTabs();
       persist();
     }
+
+    function setBoardCardColor(id, col) {
+      const b = getActiveBoard();
+      const c = (b.cards || []).find(function(x) { return x.id === id; });
+      if (!c) return;
+      c.color = col;
+      const el = document.querySelector('.board-card[data-card-id="' + id + '"]');
+      if (el) el.style.borderTopColor = col;
+      persist();
+    }
+
+    function isEditingBoardCard() {
+      const ae = document.activeElement;
+      if (!ae) return false;
+      return Boolean(ae.closest && ae.closest('#boardCardsLayer'));
+    }
+
     function updateBoardCard(id, key, val) {
-      const c = state.board.cards.find(function(x) { return x.id === id; });
-      if (c) { c[key] = val; persist(); }
+      lastLocalBoardEditAt = Date.now();
+      const b = getActiveBoard();
+      const c = (b.cards || []).find(function(x) { return x.id === id; });
+      if (c) { c[key] = val; b.updatedAt = Date.now(); persist(); }
     }
+
     function deleteBoardCard(id) {
-      state.board.cards = state.board.cards.filter(function(x) { return x.id !== id; });
-      renderBoard();
-      persist();
+      const b = getActiveBoard();
+      const el = document.querySelector('.board-card[data-card-id="' + id + '"]');
+      const finishDelete = function() {
+        b.cards = (b.cards || []).filter(function(x) { return x.id !== id; });
+        b.updatedAt = Date.now();
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+        renderBoardTabs();
+        persist();
+      };
+      if (el && !prefersReducedMotion() && typeof anime === 'function') {
+        anime({
+          targets: el,
+          scale: [1, 0.78],
+          opacity: [1, 0],
+          duration: 190,
+          easing: 'easeInCubic',
+          complete: finishDelete
+        });
+      } else {
+        finishDelete();
+      }
     }
+
     function clearBoardDrawings() {
-      state.board.strokes = [];
+      const b = getActiveBoard();
+      b.strokes = [];
+      b.updatedAt = Date.now();
       redrawBoardCanvas(null);
       persist();
+      toast('Рисунки очищены');
     }
 
     // ==================== PROFILE, AI SETTINGS & FIREBASE SYNC ====================
@@ -2938,14 +3937,22 @@
       const docRef = fbDb.collection('users').doc(uid).collection('workspace').doc('main');
       unsubCloud = docRef.onSnapshot(function(doc) {
         if (doc.exists) {
+          if (doc.metadata && doc.metadata.hasPendingWrites) return;
           const d = doc.data();
+          if (d && d.lastWriter === CLIENT_SESSION_ID) return;
           if (typeof d.nickname === 'string') state.nickname = d.nickname;
           if (typeof d.glassSound === 'number') state.glassSound = d.glassSound;
           if (Array.isArray(d.files)) state.files = d.files;
           if (Array.isArray(d.notes)) state.notes = d.notes;
           if (Array.isArray(d.tasks)) state.tasks = d.tasks;
           if (Array.isArray(d.events)) state.events = d.events;
-          if (d.board) state.board = d.board;
+          if (Array.isArray(d.boards) && d.boards.length) {
+            state.boards = d.boards;
+            if (d.activeBoardId) state.activeBoardId = d.activeBoardId;
+          } else if (d.board) {
+            state.board = d.board;
+          }
+          ensureBoardsMigrated();
           if (d.aiChatsByFile) state.aiChatsByFile = d.aiChatsByFile;
           if (Array.isArray(d.generalChats)) state.generalChats = d.generalChats;
           if (d.aiSettings) {
@@ -2961,7 +3968,7 @@
           syncModelSelectors();
           if (currentTab === 'files' && !currentFileId) renderFilesList();
           if (currentTab === 'notes') renderNotes();
-          if (currentTab === 'board') renderBoard();
+          if (currentTab === 'board' && !isEditingBoardCard() && (Date.now() - lastLocalBoardEditAt > 2500)) renderBoard();
           if (currentTab === 'ai') renderAiTab();
           if (currentTab === 'profile') renderProfile();
         } else {
@@ -2982,10 +3989,12 @@
           notes: state.notes,
           tasks: state.tasks,
           events: state.events,
-          board: state.board,
+          boards: state.boards,
+          activeBoardId: state.activeBoardId,
           aiChatsByFile: state.aiChatsByFile,
           generalChats: state.generalChats,
           aiSettings: state.aiSettings,
+          lastWriter: CLIENT_SESSION_ID,
           updatedAt: Date.now()
         }, { merge: true });
         setSyncUI('Cloud Sync', 'var(--ok)');
@@ -3007,6 +4016,7 @@
         closeFsPreview();
         closeSearchModal();
         closeNewFileModal();
+        closeBoardModal();
         if (boardFullscreen) toggleBoardFullscreen();
       }
     });
@@ -3019,6 +4029,7 @@
       updateUserIdentityUI();
       syncModelSelectors();
       initBoardEvents();
+      initAmbientOrbs();
       switchTab('home');
       initFirebaseSafe();
     });
