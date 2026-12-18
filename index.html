@@ -1889,10 +1889,10 @@
       if (ext === 'css') return 'Пишу стили (CSS)...';
       if (ext === 'js') return 'Пишу логику (JS)...';
       const lastStyleOpen = lower.lastIndexOf('<style');
-      const lastStyleClose = lower.lastIndexOf('</style>');
+      const lastStyleClose = lower.lastIndexOf(END_STYLE);
       if (lastStyleOpen > lastStyleClose) return 'Пишу стили (CSS)...';
       const lastScriptOpen = lower.lastIndexOf('<script');
-      const lastScriptClose = lower.lastIndexOf('</script>');
+      const lastScriptClose = lower.lastIndexOf(END_SCRIPT);
       if (lastScriptOpen > lastScriptClose) return 'Пишу логику (JS)...';
       if (lower.includes('<body')) return 'Собираю интерфейс (HTML)...';
       return 'Пишу код файла...';
