@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>index</title>
+  <title>Anything Workspace</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Non-blocking Puter.js v2 for keyless AI & CORS-free fetch -->
-  <script src="https://js.puter.com/v2/" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -88,6 +86,7 @@
     }
     .btn-primary:hover { opacity: 0.9; }
     .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-secondary {
       background-color: var(--surface-2);
@@ -100,6 +99,18 @@
     }
     .btn-secondary:hover { background-color: var(--pill-active); }
     .btn-secondary:active { transform: scale(0.97); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.14s ease;
+    }
+    .btn-danger:hover { opacity: 0.9; }
 
     .input-field {
       background-color: var(--surface-2);
@@ -252,6 +263,20 @@
     }
     .board-card:active { cursor: grabbing; }
 
+    /* Streaming cursor pulse */
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .stream-cursor::after {
+      content: '▋';
+      display: inline-block;
+      margin-left: 2px;
+      font-size: 0.9em;
+      animation: blinkCursor 0.9s infinite;
+      color: var(--muted);
+    }
+
     /* Toast */
     .toast-box {
       position: fixed;
@@ -377,9 +402,9 @@
       <div class="surface p-5 md:p-6">
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-xl">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • CORS-FREE</div>
-            <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Работайте с ИИ без ограничений</h2>
-            <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Puter AI работает сразу без API-ключа. Также поддерживаются Z.ai (GLM через обход CORS), GitHub Models, Kilo Gateway, Cerebras, Mistral и Cohere.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">ANYTHING AI • FAST STREAMING</div>
+            <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Умный ИИ с мгновенным стримингом</h2>
+            <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Поддерживаются Z.ai (GLM-4.5-Flash с быстрым режимом), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter и Groq.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
               <button onclick="switchTab('ai')" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <span data-i18n="aiHeroBtn">Открыть ИИ</span>
@@ -440,7 +465,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 class="text-2xl font-bold tracking-tight" data-i18n="navFiles">Файлы</h1>
-            <p class="text-xs mt-0.5" style="color:var(--muted);" data-i18n="filesSub">HTML/CSS/JS с живым предпросмотром и изолированным ИИ-чатом</p>
+            <p class="text-xs mt-0.5" style="color:var(--muted);" data-i18n="filesSub">HTML/CSS/JS с живым предпросмотром и умным ИИ-чатом</p>
           </div>
           <div class="flex items-center gap-2">
             <label class="btn-secondary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer">
@@ -509,12 +534,12 @@
           <textarea id="wsCodeTextarea" oninput="onCodeEditorInput()" spellcheck="false" class="flex-1 w-full p-3.5 bg-transparent font-mono text-xs leading-relaxed outline-none resize-none" style="color:var(--text);"></textarea>
         </div>
 
-        <!-- Isolated File AI Chat -->
+        <!-- Isolated Smart File AI Chat -->
         <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
               <div id="wsAiTitle" class="text-xs font-semibold truncate">Anything AI • index.html</div>
-              <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Изолированный чат файла — код обновляется автоматически</div>
+              <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Понимает контекст: общается или правит файл по запросу</div>
             </div>
             <div class="flex items-center gap-1.5">
               <select id="wsAiModelSelect" onchange="onQuickModelChange(this.value)" class="input-field px-2 py-1 text-[11px] font-mono max-w-[170px]"></select>
@@ -523,8 +548,8 @@
           </div>
           <div id="wsAiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3"></div>
           <div class="p-2.5 border-t flex items-center gap-2" style="border-color:var(--border);">
-            <input id="wsAiInput" type="text" onkeydown="if(event.key==='Enter')sendFileAiPrompt()" class="input-field px-3.5 py-2 text-xs flex-1" placeholder="Опишите, какой сайт или правку сделать..." />
-            <button onclick="sendFileAiPrompt()" class="btn-primary px-3.5 py-2 text-xs shrink-0">↑</button>
+            <input id="wsAiInput" type="text" onkeydown="if(event.key==='Enter')sendFileAiPrompt()" class="input-field px-3.5 py-2 text-xs flex-1" placeholder="Спросите что-то или попросите изменить файл..." />
+            <button id="wsAiSendBtn" onclick="onWsAiActionBtn()" class="btn-primary px-3.5 py-2 text-xs shrink-0">↑</button>
           </div>
         </div>
       </div>
@@ -604,7 +629,7 @@
           <h1 class="text-2xl font-bold tracking-tight">Anything AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
             <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
-            <span id="aiStatusText">PUTER • gpt-4o-mini</span>
+            <span id="aiStatusText">Z.ai (GLM) • glm-4.5-flash</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -635,8 +660,8 @@
           </div>
           <div id="aiMainMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
           <div class="p-3 border-t flex items-center gap-2" style="border-color:var(--border);">
-            <input id="aiMainInput" type="text" onkeydown="if(event.key==='Enter')sendMainAiPrompt()" class="input-field px-3.5 py-2.5 text-sm flex-1" placeholder="Спросите что угодно или попросите написать код..." />
-            <button onclick="sendMainAiPrompt()" class="btn-primary px-4 py-2.5 text-xs shrink-0">↑</button>
+            <input id="aiMainInput" type="text" onkeydown="if(event.key==='Enter')sendMainAiPrompt()" class="input-field px-3.5 py-2.5 text-sm flex-1" placeholder="Спросите что угодно или попросите изменить код..." />
+            <button id="aiMainSendBtn" onclick="onMainAiActionBtn()" class="btn-primary px-4 py-2.5 text-xs shrink-0">↑</button>
           </div>
         </div>
       </div>
@@ -683,8 +708,8 @@
       <div id="profileAiSettingsCard" class="surface p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="text-sm font-semibold">Настройки ИИ (Puter / Z.ai GLM / GitHub / Kilo)</div>
-            <div class="text-xs mt-0.5" style="color:var(--muted);">Работает без ключа через Puter AI или с твоим ключом Z.ai в обход CORS</div>
+            <div class="text-sm font-semibold">Настройки ИИ (Z.ai GLM / GitHub / Kilo / Groq)</div>
+            <div class="text-xs mt-0.5" style="color:var(--muted);">Потоковый вывод в реальном времени и умный режим работы с файлами</div>
           </div>
           <button onclick="testAiConnection()" class="btn-secondary px-3 py-1.5 text-xs shrink-0" data-i18n="testAiBtn">Проверить ИИ</button>
         </div>
@@ -693,10 +718,9 @@
           <div>
             <label class="block text-[11px] mb-1" style="color:var(--muted);">Провайдер</label>
             <select id="aiProviderSelect" onchange="onProviderChange()" class="input-field w-full px-3 py-2 text-xs">
-              <option value="puter">Puter AI (Без ключа / Бесплатно)</option>
-              <option value="zai">Z.ai (GLM — твой ключ, обход CORS через Puter.js)</option>
-              <option value="github">GitHub Models (через твой аккаунт GitHub)</option>
-              <option value="kilo">Kilo Gateway (Без ключа / Free)</option>
+              <option value="zai">Z.ai (GLM — быстрый режим + стриминг)</option>
+              <option value="github">GitHub Models (через аккаунт GitHub)</option>
+              <option value="kilo">Kilo Gateway (Free)</option>
               <option value="cerebras">Cerebras (Быстрые Qwen / Llama)</option>
               <option value="mistral">Mistral AI (Free Experiment)</option>
               <option value="cohere">Cohere (Trial Free)</option>
@@ -717,8 +741,13 @@
           <input id="aiCustomModelInput" type="text" class="input-field px-3 py-2 text-xs font-mono" placeholder="qwen2.5-coder:7b" />
         </div>
 
-        <div id="aiKeylessNote" class="surface-2 p-3 text-xs leading-relaxed" style="color:var(--ok);">
-          Работает прямо в браузере без API-ключа и без отдельной регистрации. Просто нажмите «Проверить ИИ».
+        <!-- Z.ai Thinking Toggle -->
+        <div id="aiThinkingWrap" class="surface-2 p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-medium">Глубокие размышления (Thinking)</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--muted);">Отключено по умолчанию для ответов за 1–3 сек. Включите для сложной логики.</div>
+          </div>
+          <button id="aiThinkingToggleBtn" onclick="toggleAiThinking()" class="btn-secondary px-3 py-1.5 text-xs shrink-0">Выкл</button>
         </div>
 
         <div id="aiKeyWrap">
@@ -823,7 +852,7 @@
     </div>
   </div>
 
-  <!-- Firebase Compat SDK v10.14.1 (classic scripts, zero module) -->
+  <!-- Firebase Compat SDK v10.14.1 -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -845,23 +874,10 @@
     };
 
     const AI_PROVIDERS = {
-      puter: {
-        name: 'Puter AI',
-        keyless: true,
-        models: [
-          { id: 'gpt-4o-mini', label: 'GPT-4o Mini (Free)' },
-          { id: 'deepseek-chat', label: 'DeepSeek Chat (Free)' },
-          { id: 'deepseek-reasoner', label: 'DeepSeek Reasoner (Free)' },
-          { id: 'claude-3-5-sonnet', label: 'Claude 3.5 Sonnet (Free)' },
-          { id: 'meta-llama/llama-3.3-70b-instruct', label: 'Llama 3.3 70B (Free)' },
-          { id: 'qwen/qwen-2.5-coder-32b-instruct', label: 'Qwen 2.5 Coder 32B (Free)' }
-        ],
-        hint: 'Бесплатный ИИ через Puter.js. Не требует API-ключа и регистрации на сторонних сервисах.'
-      },
       zai: {
         name: 'Z.ai (GLM)',
         endpoint: 'https://api.z.ai/api/paas/v4/chat/completions',
-        preferPuterFetch: true,
+        supportsThinkingToggle: true,
         models: [
           { id: 'glm-4.5-flash', label: 'GLM-4.5-Flash (Free)' },
           { id: 'glm-4-flash', label: 'GLM-4-Flash (Free)' },
@@ -869,12 +885,11 @@
           { id: 'glm-4.5', label: 'GLM-4.5' },
           { id: 'glm-4-plus', label: 'GLM-4-Plus' }
         ],
-        hint: 'Вставьте свой ключ Z.ai (формат ID.Secret). Запросы автоматически идут через Puter.js в обход CORS-блокировки Safari.'
+        hint: 'Вставьте свой ключ Z.ai (формат ID.Secret). Режим thinking отключён по умолчанию — ответы приходят за 1–3 секунды в реальном времени.'
       },
       github: {
         name: 'GitHub Models',
         endpoint: 'https://models.inference.ai.azure.com/chat/completions',
-        preferPuterFetch: true,
         models: [
           { id: 'gpt-4o-mini', label: 'GPT-4o Mini' },
           { id: 'gpt-4o', label: 'GPT-4o' },
@@ -883,13 +898,12 @@
           { id: 'Mistral-large-2411', label: 'Mistral Large' },
           { id: 'Phi-4', label: 'Phi-4' }
         ],
-        hint: 'Используйте обычный GitHub Personal Access Token (github_pat_... или ghp_...) с вашего аккаунта GitHub.'
+        hint: 'Используйте GitHub Personal Access Token (github_pat_... или ghp_...) с вашего аккаунта GitHub.'
       },
       kilo: {
         name: 'Kilo Gateway',
         endpoint: 'https://api.kilo.ai/api/gateway/chat/completions',
         keyOptional: true,
-        preferPuterFetch: true,
         models: [
           { id: 'kilo-auto/free', label: 'Kilo Auto (Free)' },
           { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', label: 'Nemotron 3 Ultra (Free)' },
@@ -974,14 +988,14 @@
         navHome: 'Главная', navFiles: 'Файлы', navNotes: 'Заметки', navBoard: 'Доска', navAi: 'ИИ', navProfile: 'Профиль',
         homeSubtitle: 'Ваше рабочее пространство готово.', searchPlaceholder: 'Поиск по файлам, заметкам, задачам...',
         qaTasks: 'Задачи', qaCalendar: 'Календарь', newFileBtn: 'Новый файл', newNoteBtn: 'Новая заметка',
-        aiHeroTitle: 'Работайте с ИИ без ограничений',
-        aiHeroSub: 'Puter AI работает сразу без API-ключа. Также поддерживаются Z.ai (GLM через обход CORS), GitHub Models, Kilo Gateway, Cerebras, Mistral и Cohere.',
+        aiHeroTitle: 'Умный ИИ с мгновенным стримингом',
+        aiHeroSub: 'Поддерживаются Z.ai (GLM-4.5-Flash с быстрым режимом), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter и Groq.',
         aiHeroBtn: 'Открыть ИИ', aiSetupKeyBtn: 'Настройки ИИ',
         recentFiles: 'Недавние файлы', seeAll: 'Все →',
-        filesSub: 'HTML/CSS/JS с живым предпросмотром и изолированным ИИ-чатом', uploadBtn: 'Загрузить',
+        filesSub: 'HTML/CSS/JS с живым предпросмотром и умным ИИ-чатом', uploadBtn: 'Загрузить',
         backBtn: '← Назад', fsBtn: 'На весь экран', modePreview: 'Просмотр', modeCode: 'Код', modeAi: 'ИИ-чат',
         refreshBtn: 'Обновить просмотр', copyBtn: 'Копировать',
-        fileAiSub: 'Изолированный чат файла — код обновляется автоматически', clearBtn: 'Очистить',
+        fileAiSub: 'Понимает контекст: общается или правит файл по запросу', clearBtn: 'Очистить',
         addCardBtn: '+ Карточка', toolSelect: 'Выбор', toolPen: 'Карандаш', toolArrow: 'Стрелка', toolEraser: 'Ластик', clearDrawBtn: 'Очистить',
         newChatBtn: 'Новый чат', projectChats: 'Чаты проектов / файлов', generalChats: 'Отдельные чаты',
         loginBtn: 'Войти', registerBtn: 'Регистрация', forgotPass: 'Забыли пароль?', syncNowBtn: 'Синхронизировать сейчас', logoutBtn: 'Выйти',
@@ -992,14 +1006,14 @@
         navHome: 'Home', navFiles: 'Files', navNotes: 'Notes', navBoard: 'Board', navAi: 'AI', navProfile: 'Profile',
         homeSubtitle: 'Your workspace is ready.', searchPlaceholder: 'Search files, notes, tasks...',
         qaTasks: 'Tasks', qaCalendar: 'Calendar', newFileBtn: 'New file', newNoteBtn: 'New note',
-        aiHeroTitle: 'Work with AI without limits',
-        aiHeroSub: 'Puter AI works immediately with no API key. Also supports Z.ai (GLM with CORS bypass), GitHub Models, Kilo Gateway, Cerebras, Mistral & Cohere.',
+        aiHeroTitle: 'Smart AI with instant streaming',
+        aiHeroSub: 'Supports Z.ai (GLM-4.5-Flash fast mode), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter & Groq.',
         aiHeroBtn: 'Open AI', aiSetupKeyBtn: 'AI Settings',
         recentFiles: 'Recent files', seeAll: 'See all →',
-        filesSub: 'HTML/CSS/JS live preview & isolated AI chat', uploadBtn: 'Upload',
+        filesSub: 'HTML/CSS/JS live preview & smart context-aware AI chat', uploadBtn: 'Upload',
         backBtn: '← Back', fsBtn: 'Fullscreen', modePreview: 'Preview', modeCode: 'Code', modeAi: 'AI Chat',
         refreshBtn: 'Refresh preview', copyBtn: 'Copy',
-        fileAiSub: 'Isolated file chat — code updates automatically', clearBtn: 'Clear',
+        fileAiSub: 'Context-aware: chats normally or edits file on request', clearBtn: 'Clear',
         addCardBtn: '+ Card', toolSelect: 'Select', toolPen: 'Pen', toolArrow: 'Arrow', toolEraser: 'Eraser', clearDrawBtn: 'Clear',
         newChatBtn: 'New chat', projectChats: 'Project / File Chats', generalChats: 'Standalone Chats',
         loginBtn: 'Sign In', registerBtn: 'Sign Up', forgotPass: 'Forgot password?', syncNowBtn: 'Sync now', logoutBtn: 'Sign Out',
@@ -1030,7 +1044,7 @@
         '  <div class="card">',
         '    <div class="tag">ANYTHING • LIVE PREVIEW</div>',
         '    <h1>Готово к работе</h1>',
-        '    <p>Перейдите на вкладку «ИИ-чат» и попросите ИИ создать или изменить этот сайт — код сразу запишется в файл и обновится здесь.</p>',
+        '    <p>Перейдите на вкладку «ИИ-чат» — можете просто пообщаться или попросить изменить эту страницу, и код обновится автоматически.</p>',
         '    <button onclick="this.textContent=\'Работает!\'">Проверить кнопку</button>',
         '  </div>',
         '</body>',
@@ -1045,10 +1059,10 @@
           { id: 'f-2', name: 'styles.css', ext: 'css', content: 'body { background: #0A0A0C; color: #FFFFFF; }\n.demo-btn { background: #FFFFFF; color: #0A0A0C; padding: 10px 20px; border-radius: 999px; border: none; font-weight: 600; }', updatedAt: Date.now() - 10000 }
         ],
         notes: [
-          { id: 'n-1', title: 'Идеи проекта', body: 'Puter AI работает сразу без ключа, а Z.ai теперь обходит CORS через Puter.js.', updatedAt: Date.now() }
+          { id: 'n-1', title: 'Идеи проекта', body: 'ИИ теперь отвечает в реальном времени (стриминг), понимает контекст и не портит файл при обычном разговоре.', updatedAt: Date.now() }
         ],
         tasks: [
-          { id: 't-1', text: 'Проверить Puter AI или Z.ai в Профиле', done: false }
+          { id: 't-1', text: 'Проверить Z.ai (GLM-4.5-Flash) в Профиле', done: false }
         ],
         events: [
           { id: 'e-1', title: 'Обновление Anything', date: new Date().toISOString().slice(0, 10) }
@@ -1064,9 +1078,10 @@
           { id: 'gc-1', title: 'Общий чат', messages: [] }
         ],
         aiSettings: {
-          provider: 'puter',
-          model: 'gpt-4o-mini',
+          provider: 'zai',
+          model: 'glm-4.5-flash',
           apiKey: '',
+          thinkingEnabled: false,
           customUrl: 'http://localhost:11434/v1/chat/completions',
           customModel: 'qwen2.5-coder:7b'
         }
@@ -1080,6 +1095,9 @@
     let currentVpWidth = '100%';
     let activeNoteId = null;
     let activeAiChat = { type: 'general', id: 'gc-1' };
+
+    // Request lock & AbortController map (prevents overlapping requests & frozen loaders)
+    const activeRequests = {}; // key -> AbortController
 
     // Board state
     let boardTool = 'select';
@@ -1125,6 +1143,22 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    function cleanupStuckMessages() {
+      Object.keys(state.aiChatsByFile || {}).forEach(function(fid) {
+        const list = state.aiChatsByFile[fid];
+        if (!Array.isArray(list)) return;
+        state.aiChatsByFile[fid] = list.filter(function(m) {
+          return !(m.role === 'assistant' && (m.isStreaming || m.text === 'Генерирую код...' || m.text === 'Думаю...'));
+        });
+      });
+      (state.generalChats || []).forEach(function(c) {
+        if (!Array.isArray(c.messages)) return;
+        c.messages = c.messages.filter(function(m) {
+          return !(m.role === 'assistant' && (m.isStreaming || m.text === 'Думаю...'));
+        });
+      });
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1141,10 +1175,15 @@
             state.generalChats = [{ id: 'gc-1', title: 'Общий чат', messages: [] }];
           }
           state.aiSettings = Object.assign(getDefaultState().aiSettings, state.aiSettings || {});
+          // Migrate legacy Puter AI provider cleanly to Z.ai GLM-4.5-Flash
           if (!AI_PROVIDERS[state.aiSettings.provider]) {
-            state.aiSettings.provider = 'puter';
-            state.aiSettings.model = 'gpt-4o-mini';
+            state.aiSettings.provider = 'zai';
+            state.aiSettings.model = 'glm-4.5-flash';
           }
+          if (typeof state.aiSettings.thinkingEnabled !== 'boolean') {
+            state.aiSettings.thinkingEnabled = false;
+          }
+          cleanupStuckMessages();
         }
       } catch (e) {
         state = getDefaultState();
@@ -1456,6 +1495,7 @@
       syncModelSelectors();
       setWsMode('preview');
       renderFileAiMessages();
+      updateAiActionButtons();
     }
 
     function closeFileWorkspace() {
@@ -1468,6 +1508,7 @@
     function deleteCurrentFile() {
       if (!currentFileId) return;
       const idToDelete = currentFileId;
+      abortChatRequest('file:' + idToDelete);
       state.files = state.files.filter(function(f) { return f.id !== idToDelete; });
       delete state.aiChatsByFile[idToDelete];
       closeFileWorkspace();
@@ -1486,7 +1527,10 @@
       $('wsModeAi').className = (mode === 'ai' ? 'btn-primary' : 'btn-secondary') + ' px-3.5 py-1.5 text-xs';
 
       if (mode === 'preview') requestAnimationFrame(function() { updatePreview(false); });
-      if (mode === 'ai') renderFileAiMessages();
+      if (mode === 'ai') {
+        renderFileAiMessages();
+        updateAiActionButtons();
+      }
     }
 
     function setViewportWidth(w) {
@@ -1566,36 +1610,40 @@
       $('fsPreviewBody').innerHTML = '';
     }
 
-    // ==================== SMART FETCH & MULTI-PROVIDER AI ENGINE ====================
-    function hasPuterNetFetch() {
-      return typeof puter !== 'undefined' && puter && puter.net && typeof puter.net.fetch === 'function';
-    }
-
-    function hasPuterAiChat() {
-      return typeof puter !== 'undefined' && puter && puter.ai && typeof puter.ai.chat === 'function';
-    }
-
-    async function smartFetch(url, options, preferPuter) {
-      if (preferPuter && hasPuterNetFetch()) {
-        try {
-          return await puter.net.fetch(url, options);
-        } catch (puterErr) {
-          // Fallback to standard fetch if puter.net.fetch fails
-          return await fetch(url, options);
-        }
+    // ==================== STREAMING AI ENGINE (NO PUTER) ====================
+    function abortChatRequest(chatKey) {
+      if (activeRequests[chatKey]) {
+        try { activeRequests[chatKey].abort(); } catch (e) {}
+        delete activeRequests[chatKey];
+        updateAiActionButtons();
       }
-      try {
-        return await fetch(url, options);
-      } catch (fetchErr) {
-        if (hasPuterNetFetch()) {
-          return await puter.net.fetch(url, options);
-        }
-        throw fetchErr;
+    }
+
+    function updateAiActionButtons() {
+      const wsBtn = $('wsAiSendBtn');
+      const wsInp = $('wsAiInput');
+      if (wsBtn && currentFileId) {
+        const busy = Boolean(activeRequests['file:' + currentFileId]);
+        wsBtn.textContent = busy ? '■' : '↑';
+        wsBtn.className = (busy ? 'btn-danger' : 'btn-primary') + ' px-3.5 py-2 text-xs shrink-0';
+        wsBtn.title = busy ? 'Остановить' : 'Отправить';
+        if (wsInp) wsInp.disabled = busy;
+      }
+
+      const mainBtn = $('aiMainSendBtn');
+      const mainInp = $('aiMainInput');
+      if (mainBtn) {
+        const mainKey = activeAiChat.type + ':' + activeAiChat.id;
+        const busy = Boolean(activeRequests[mainKey]);
+        mainBtn.textContent = busy ? '■' : '↑';
+        mainBtn.className = (busy ? 'btn-danger' : 'btn-primary') + ' px-4 py-2.5 text-xs shrink-0';
+        mainBtn.title = busy ? 'Остановить' : 'Отправить';
+        if (mainInp) mainInp.disabled = busy;
       }
     }
 
     function syncModelSelectors() {
-      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
       const models = AI_PROVIDERS[prov].models;
       const curModel = prov === 'custom'
         ? (state.aiSettings.customModel || 'qwen2.5-coder:7b')
@@ -1608,7 +1656,10 @@
       if ($('aiModelSelect')) $('aiModelSelect').innerHTML = optsHtml;
       if ($('wsAiModelSelect')) $('wsAiModelSelect').innerHTML = optsHtml;
       if ($('aiMainModelSelect')) $('aiMainModelSelect').innerHTML = optsHtml;
-      if ($('aiStatusText')) $('aiStatusText').textContent = AI_PROVIDERS[prov].name + ' • ' + curModel.split('/').pop();
+      if ($('aiStatusText')) {
+        const fastBadge = (prov === 'zai' && !state.aiSettings.thinkingEnabled) ? ' • Fast' : '';
+        $('aiStatusText').textContent = AI_PROVIDERS[prov].name + ' • ' + curModel.split('/').pop() + fastBadge;
+      }
     }
 
     function onQuickModelChange(modelId) {
@@ -1631,45 +1682,28 @@
       }
     }
 
-    function extractPuterText(resp) {
-      if (typeof resp === 'string') return resp;
-      if (resp && resp.message && typeof resp.message.content === 'string') return resp.message.content;
-      if (resp && resp.message && Array.isArray(resp.message.content)) {
-        return resp.message.content.map(function(c) { return c.text || ''; }).join('');
-      }
-      if (resp && typeof resp.text === 'string') return resp.text;
-      return String(resp || '');
+    function toggleAiThinking() {
+      state.aiSettings.thinkingEnabled = !state.aiSettings.thinkingEnabled;
+      updateAiSettingsVisibility();
+      syncModelSelectors();
+      persist();
+      toast(state.aiSettings.thinkingEnabled ? 'Thinking включён (глубже, но медленнее)' : 'Thinking отключён (быстрые ответы)');
     }
 
-    async function callRealAI(messages) {
+    async function callRealAIStream(messages, opts) {
+      opts = opts || {};
       const cfg = state.aiSettings || {};
-      const provKey = AI_PROVIDERS[cfg.provider] ? cfg.provider : 'puter';
+      const provKey = AI_PROVIDERS[cfg.provider] ? cfg.provider : 'zai';
       const prov = AI_PROVIDERS[provKey];
       const model = provKey === 'custom'
         ? (cfg.customModel || 'qwen2.5-coder:7b')
         : (cfg.model || prov.models[0].id);
 
-      // 1. Keyless Puter AI
-      if (provKey === 'puter') {
-        if (!hasPuterAiChat()) {
-          return { ok: false, error: 'Puter.js ещё загружается или нет интернета. Подождите 2 секунды и попробуйте снова.' };
-        }
-        try {
-          const resp = await puter.ai.chat(messages, { model: model });
-          const text = extractPuterText(resp);
-          if (text) return { ok: true, text: text };
-          return { ok: false, error: 'Пустой ответ от Puter AI (' + model + ')' };
-        } catch (err) {
-          return { ok: false, error: 'Ошибка Puter AI: ' + (err && err.message ? err.message : String(err)) };
-        }
-      }
-
-      // 2. OpenAI-compatible HTTP providers (Z.ai, GitHub Models, Kilo, Cerebras, Mistral, Cohere, Gemini, OpenRouter, Groq, Custom)
       const apiKey = (cfg.apiKey || '').trim();
       if (!apiKey && !prov.keyOptional) {
         return {
           ok: false,
-          error: 'Не указан API-ключ для ' + prov.name + '. Откройте Профиль → Настройки ИИ и вставьте ключ (или выберите Puter AI без ключа).'
+          error: 'Не указан API-ключ для ' + prov.name + '. Откройте Профиль → Настройки ИИ и вставьте ключ.'
         };
       }
 
@@ -1684,12 +1718,25 @@
         headers['X-Title'] = 'Anything Workspace';
       }
 
+      const useStream = opts.stream !== false;
+      const bodyObj = {
+        model: model,
+        messages: messages,
+        stream: useStream
+      };
+
+      // Disable hidden thinking on Z.ai GLM models by default for 5-10x faster responses
+      if (prov.supportsThinkingToggle) {
+        bodyObj.thinking = { type: cfg.thinkingEnabled ? 'enabled' : 'disabled' };
+      }
+
       try {
-        const res = await smartFetch(endpoint, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: headers,
-          body: JSON.stringify({ model: model, messages: messages })
-        }, Boolean(prov.preferPuterFetch));
+          body: JSON.stringify(bodyObj),
+          signal: opts.signal
+        });
 
         if (!res.ok) {
           let errDetail = 'HTTP ' + res.status;
@@ -1701,35 +1748,119 @@
           return { ok: false, error: 'Ошибка API (' + prov.name + '): ' + errDetail };
         }
 
-        const data = await res.json();
-        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-        if (content) return { ok: true, text: content };
+        const ctype = (res.headers.get('content-type') || '').toLowerCase();
+
+        // Standard JSON fallback (non-streaming response)
+        if (!useStream || !res.body || ctype.includes('application/json')) {
+          const data = await res.json();
+          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (content) {
+            if (opts.onChunk) opts.onChunk(content, false);
+            return { ok: true, text: content };
+          }
+          return { ok: false, error: 'Пустой ответ от модели ' + model };
+        }
+
+        // Real-time SSE Streaming
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        let fullText = '';
+        let sawReasoning = false;
+
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buffer += decoder.decode(chunk.value, { stream: true });
+
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line || !line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (payload === '[DONE]') continue;
+
+            try {
+              const parsed = JSON.parse(payload);
+              const delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
+              if (!delta) continue;
+
+              if (delta.reasoning_content && !fullText) {
+                sawReasoning = true;
+                if (opts.onChunk) opts.onChunk('', true);
+              }
+              if (typeof delta.content === 'string' && delta.content.length) {
+                fullText += delta.content;
+                if (opts.onChunk) opts.onChunk(fullText, false);
+              }
+            } catch (e) {
+              // Ignore partial/malformed SSE chunk
+            }
+          }
+        }
+
+        if (fullText.trim()) return { ok: true, text: fullText };
+        if (sawReasoning) return { ok: false, error: 'Модель завершила размышление без финального текста. Попробуйте повторить запрос.' };
         return { ok: false, error: 'Пустой ответ от модели ' + model };
       } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return { ok: false, aborted: true, error: 'Генерация остановлена.' };
+        }
         return { ok: false, error: 'Сетевая ошибка (' + prov.name + '): ' + (err && err.message ? err.message : 'Нет соединения / CORS') };
       }
     }
 
-    function extractCodeBlock(reply) {
-      const m = String(reply || '').match(/```(?:html|css|js|javascript|json|md)?\s*\n([\s\S]*?)```/i);
-      if (m && m[1]) return m[1].trim();
-      if (/<!doctype\s+html/i.test(reply) || /<html[\s>]/i.test(reply)) return reply.trim();
-      return null;
+    // ==================== SMART FILE UPDATE PARSER ====================
+    function parseSmartFileResponse(rawText) {
+      const text = String(rawText || '');
+
+      // 1. Explicit <<<FILE_UPDATE>>> ... <<<END_FILE_UPDATE>>> marker
+      const markerMatch = text.match(/<<<FILE_UPDATE>>>([\s\S]*?)<<<END_FILE_UPDATE>>>/i);
+      if (markerMatch) {
+        const inner = markerMatch[1].trim();
+        const fence = inner.match(/```(?:html|css|js|javascript|json|md|txt)?\s*\n?([\s\S]*?)```/i);
+        const code = (fence && fence[1]) ? fence[1].trim() : inner;
+        const explanation = text.replace(markerMatch[0], '').trim();
+        return { hasCode: Boolean(code), code: code, explanation: explanation };
+      }
+
+      // 2. Incomplete marker (e.g. if model hit max tokens right at the end)
+      const openMarkerIdx = text.indexOf('<<<FILE_UPDATE>>>');
+      if (openMarkerIdx !== -1) {
+        const before = text.slice(0, openMarkerIdx).trim();
+        let after = text.slice(openMarkerIdx + '<<<FILE_UPDATE>>>'.length).trim();
+        after = after.replace(/^```(?:html|css|js|javascript|json|md|txt)?\s*\n?/i, '').replace(/```\s*$/, '').trim();
+        return { hasCode: Boolean(after), code: after, explanation: before };
+      }
+
+      // 3. No update marker -> normal chat message! Do NOT touch the file.
+      return { hasCode: false, code: null, explanation: text.trim() };
+    }
+
+    function formatStreamingFilePreview(rawText) {
+      const idx = rawText.indexOf('<<<FILE_UPDATE>>>');
+      if (idx === -1) return rawText;
+      const before = rawText.slice(0, idx).trim();
+      const codeLen = Math.max(0, rawText.length - idx - '<<<FILE_UPDATE>>>'.length);
+      const status = 'Обновляю код файла... (' + codeLen + ' симв.)';
+      return before ? (before + '\n\n' + status) : status;
     }
 
     function renderAiBubbleHtml(m, targetId, idx) {
       if (m.role === 'user') {
-        return '<div class="flex justify-end"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[85%]">' + escHtml(m.text) + '</div></div>';
+        return '<div class="flex justify-end"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[85%] whitespace-pre-wrap">' + escHtml(m.text) + '</div></div>';
       }
       if (m.isError) {
         return '<div class="flex justify-start"><div class="surface-2 p-3.5 text-xs max-w-[92%] space-y-2.5" style="border-color:var(--danger);">' +
-          '<div class="leading-relaxed">' + escHtml(m.text) + '</div>' +
+          '<div class="leading-relaxed whitespace-pre-wrap">' + escHtml(m.text) + '</div>' +
           '<button onclick="openAiSettingsInProfile()" class="btn-primary px-3 py-1.5 text-[11px]">Открыть настройки ИИ</button></div></div>';
       }
       if (m.appliedCode) {
         const spoilerId = 'code-sp-' + targetId + '-' + idx;
         return '<div class="flex justify-start"><div class="surface-2 p-3.5 text-xs max-w-[92%] space-y-2.5">' +
-          '<div>' + escHtml(m.text) + '</div>' +
+          '<div class="whitespace-pre-wrap leading-relaxed">' + escHtml(m.text) + '</div>' +
           '<div class="flex flex-wrap items-center gap-1.5">' +
           '<button onclick="jumpToFilePreview(\'' + targetId + '\')" class="btn-primary px-3 py-1.5 text-[11px]">Обновить просмотр</button>' +
           '<button onclick="document.getElementById(\'' + spoilerId + '\').classList.toggle(\'hidden\')" class="btn-secondary px-3 py-1.5 text-[11px]">Показать код</button>' +
@@ -1738,16 +1869,17 @@
           '<pre id="' + spoilerId + '" class="hidden p-2.5 rounded-lg font-mono text-[11px] overflow-x-auto max-h-56" style="background:var(--bg);border:1px solid var(--border);">' + escHtml(m.appliedCode) + '</pre>' +
           '</div></div>';
       }
-      return '<div class="flex justify-start"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed">' + escHtml(m.text) + '</div></div>';
+      const streamCls = m.isStreaming ? ' stream-cursor' : '';
+      return '<div class="flex justify-start"><div class="surface-2 px-3.5 py-2.5 text-xs max-w-[90%] whitespace-pre-wrap leading-relaxed' + streamCls + '">' + escHtml(m.text) + '</div></div>';
     }
 
-    // ==================== ISOLATED FILE AI CHAT ====================
+    // ==================== ISOLATED SMART FILE AI CHAT ====================
     function renderFileAiMessages() {
       const box = $('wsAiMessages');
       if (!box || !currentFileId) return;
       const msgs = state.aiChatsByFile[currentFileId] || [];
       if (!msgs.length) {
-        box.innerHTML = '<div class="text-xs text-center py-8" style="color:var(--muted);">Напишите запрос — ИИ напишет или изменит код этого файла.</div>';
+        box.innerHTML = '<div class="text-xs text-center py-8" style="color:var(--muted);">Можете задать вопрос, обсудить идею или попросить изменить код этого файла.</div>';
         return;
       }
       box.innerHTML = msgs.map(function(m, idx) { return renderAiBubbleHtml(m, currentFileId, idx); }).join('');
@@ -1776,60 +1908,137 @@
       toast('Изменения отменены');
     }
 
+    function onWsAiActionBtn() {
+      if (!currentFileId) return;
+      const key = 'file:' + currentFileId;
+      if (activeRequests[key]) {
+        abortChatRequest(key);
+        return;
+      }
+      sendFileAiPrompt();
+    }
+
     async function runFileAiRequest(fileId, promptText) {
       const f = state.files.find(function(x) { return x.id === fileId; });
       if (!f || !promptText) return;
-      if (!state.aiChatsByFile[fileId]) state.aiChatsByFile[fileId] = [];
 
-      state.aiChatsByFile[fileId].push({ role: 'user', text: promptText });
-      const loadingIdx = state.aiChatsByFile[fileId].push({ role: 'assistant', text: 'Генерирую код...' }) - 1;
-      if (currentFileId === fileId) renderFileAiMessages();
-      if (currentTab === 'ai') renderAiMainMessages();
-
-      const prevCode = f.content || '';
-      const sys = 'You are a senior frontend developer. Modify or create the complete working file "' + f.name + '" (' + f.ext + ') according to the user request. Return ONLY the complete updated file code inside a single markdown code block ```' + f.ext + ' ... ```.';
-      const res = await callRealAI([
-        { role: 'system', content: sys },
-        { role: 'user', content: 'Current code:\n' + prevCode.slice(0, 6000) + '\n\nUser request: ' + promptText }
-      ]);
-
-      if (!res.ok) {
-        state.aiChatsByFile[fileId][loadingIdx] = { role: 'assistant', text: res.error, isError: true };
-      } else {
-        const extracted = extractCodeBlock(res.text);
-        if (extracted) {
-          f.content = extracted;
-          f.updatedAt = Date.now();
-          if (currentFileId === fileId) {
-            $('wsCodeTextarea').value = extracted;
-            updatePreview(false);
-          }
-          state.aiChatsByFile[fileId][loadingIdx] = {
-            role: 'assistant',
-            text: 'Готово! Код в файле «' + f.name + '» обновлён.',
-            appliedCode: extracted,
-            prevCode: prevCode
-          };
-        } else {
-          state.aiChatsByFile[fileId][loadingIdx] = { role: 'assistant', text: res.text };
-        }
+      const reqKey = 'file:' + fileId;
+      if (activeRequests[reqKey]) {
+        toast('Дождитесь завершения текущего ответа');
+        return;
       }
 
-      persist();
-      if (currentFileId === fileId) renderFileAiMessages();
-      if (currentTab === 'ai') renderAiMainMessages();
+      if (!state.aiChatsByFile[fileId]) state.aiChatsByFile[fileId] = [];
+
+      const controller = new AbortController();
+      activeRequests[reqKey] = controller;
+      updateAiActionButtons();
+
+      // Build recent chat history BEFORE pushing the new messages
+      const historyMsgs = state.aiChatsByFile[fileId]
+        .filter(function(m) { return !m.isError && !m.isStreaming && m.text; })
+        .slice(-8)
+        .map(function(m) { return { role: m.role, content: m.text }; });
+
+      state.aiChatsByFile[fileId].push({ role: 'user', text: promptText });
+      const msgIdx = state.aiChatsByFile[fileId].push({ role: 'assistant', text: 'Подключаюсь...', isStreaming: true }) - 1;
+
+      const refreshUI = function() {
+        if (currentFileId === fileId) renderFileAiMessages();
+        if (currentTab === 'ai' && activeAiChat.type === 'file' && activeAiChat.id === fileId) renderAiMainMessages();
+      };
+      refreshUI();
+
+      const prevCode = f.content || '';
+      const sysPrompt = [
+        'You are Anything AI, a smart, concise senior frontend developer and helpful assistant working alongside the user on the file "' + f.name + '" (.' + f.ext + ').',
+        '',
+        'CRITICAL RULES — SEPARATE CHAT FROM FILE EDITS:',
+        '1. If the user is greeting you ("Привет", "Хей", "Hi"), chatting, asking a question, or asking for an explanation/advice — reply normally in concise plain text in the user\'s language. Do NOT modify the file and do NOT output <<<FILE_UPDATE>>>.',
+        '2. ONLY when the user explicitly asks to edit, add, remove, fix, redesign, or create code in the file — write a brief 1–2 sentence explanation of what you changed, and then output the COMPLETE updated file wrapped strictly in:',
+        '<<<FILE_UPDATE>>>',
+        '```' + f.ext,
+        '...complete updated file content...',
+        '```',
+        '<<<END_FILE_UPDATE>>>',
+        '3. Never inject greetings or chat replies into the file code. Always preserve existing working functionality unless asked to remove it.'
+      ].join('\n');
+
+      const messages = [
+        { role: 'system', content: sysPrompt },
+        { role: 'system', content: 'Current content of "' + f.name + '":\n```' + f.ext + '\n' + prevCode.slice(0, 16000) + '\n```' }
+      ].concat(historyMsgs).concat([
+        { role: 'user', content: promptText }
+      ]);
+
+      let lastRender = 0;
+      try {
+        const res = await callRealAIStream(messages, {
+          signal: controller.signal,
+          onChunk: function(partial, isThinking) {
+            const now = Date.now();
+            if (isThinking) {
+              state.aiChatsByFile[fileId][msgIdx].text = 'Размышляю...';
+            } else {
+              state.aiChatsByFile[fileId][msgIdx].text = formatStreamingFilePreview(partial);
+            }
+            if (now - lastRender > 60) {
+              lastRender = now;
+              refreshUI();
+            }
+          }
+        });
+
+        if (res.aborted) {
+          const curText = state.aiChatsByFile[fileId][msgIdx].text;
+          state.aiChatsByFile[fileId][msgIdx] = {
+            role: 'assistant',
+            text: (curText && curText !== 'Подключаюсь...') ? (curText + '\n\n[Остановлено]') : 'Генерация остановлена.'
+          };
+        } else if (!res.ok) {
+          state.aiChatsByFile[fileId][msgIdx] = { role: 'assistant', text: res.error, isError: true };
+        } else {
+          const parsed = parseSmartFileResponse(res.text);
+          if (parsed.hasCode && parsed.code) {
+            f.content = parsed.code;
+            f.updatedAt = Date.now();
+            if (currentFileId === fileId) {
+              $('wsCodeTextarea').value = parsed.code;
+              updatePreview(false);
+            }
+            state.aiChatsByFile[fileId][msgIdx] = {
+              role: 'assistant',
+              text: parsed.explanation || ('Готово! Код в файле «' + f.name + '» обновлён.'),
+              appliedCode: parsed.code,
+              prevCode: prevCode
+            };
+          } else {
+            state.aiChatsByFile[fileId][msgIdx] = {
+              role: 'assistant',
+              text: parsed.explanation || res.text
+            };
+          }
+        }
+      } finally {
+        delete activeRequests[reqKey];
+        updateAiActionButtons();
+        persist();
+        refreshUI();
+      }
     }
 
     function sendFileAiPrompt() {
       const inp = $('wsAiInput');
       const text = inp.value.trim();
       if (!text || !currentFileId) return;
+      if (activeRequests['file:' + currentFileId]) return;
       inp.value = '';
       runFileAiRequest(currentFileId, text);
     }
 
     function clearFileAiChat() {
       if (!currentFileId) return;
+      abortChatRequest('file:' + currentFileId);
       state.aiChatsByFile[currentFileId] = [];
       renderFileAiMessages();
       persist();
@@ -1854,6 +2063,7 @@
       }).join('');
 
       renderAiMainMessages();
+      updateAiActionButtons();
     }
 
     function selectAiChat(type, id) {
@@ -1870,6 +2080,7 @@
     }
 
     function deleteGeneralChat(id) {
+      abortChatRequest('general:' + id);
       state.generalChats = state.generalChats.filter(function(c) { return c.id !== id; });
       if (!state.generalChats.length) state.generalChats.push({ id: 'gc-1', title: 'Общий чат', messages: [] });
       if (activeAiChat.type === 'general' && activeAiChat.id === id) {
@@ -1885,11 +2096,11 @@
       if (activeAiChat.type === 'file') {
         const f = state.files.find(function(x) { return x.id === activeAiChat.id; });
         $('activeAiChatTitle').textContent = f ? f.name : 'File';
-        $('activeAiChatSub').textContent = 'Чат проекта — код файла обновляется автоматически';
+        $('activeAiChatSub').textContent = 'Чат проекта — общается или правит файл по запросу';
         const msgs = state.aiChatsByFile[activeAiChat.id] || [];
         box.innerHTML = msgs.length
           ? msgs.map(function(m, idx) { return renderAiBubbleHtml(m, activeAiChat.id, idx); }).join('')
-          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Напишите запрос для редактирования этого файла</div>';
+          : '<div class="text-xs text-center py-8" style="color:var(--muted);">Напишите вопрос или попросите изменить этот файл</div>';
       } else {
         const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; }) || state.generalChats[0];
         if (!c) return;
@@ -1902,38 +2113,92 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    function onMainAiActionBtn() {
+      const key = activeAiChat.type + ':' + activeAiChat.id;
+      if (activeRequests[key]) {
+        abortChatRequest(key);
+        return;
+      }
+      sendMainAiPrompt();
+    }
+
     async function sendMainAiPrompt() {
       const inp = $('aiMainInput');
       const text = inp.value.trim();
       if (!text) return;
-      inp.value = '';
 
       if (activeAiChat.type === 'file') {
+        if (activeRequests['file:' + activeAiChat.id]) return;
+        inp.value = '';
         await runFileAiRequest(activeAiChat.id, text);
         return;
       }
 
       const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; });
       if (!c) return;
+
+      const reqKey = 'general:' + c.id;
+      if (activeRequests[reqKey]) {
+        toast('Дождитесь завершения текущего ответа');
+        return;
+      }
+
+      inp.value = '';
+      const controller = new AbortController();
+      activeRequests[reqKey] = controller;
+      updateAiActionButtons();
+
+      const history = c.messages
+        .filter(function(m) { return !m.isError && !m.isStreaming && m.text; })
+        .slice(-10)
+        .map(function(m) { return { role: m.role, content: m.text }; });
+
       c.messages.push({ role: 'user', text: text });
       if (c.messages.length === 1) c.title = text.slice(0, 28);
-      const loadingIdx = c.messages.push({ role: 'assistant', text: 'Думаю...' }) - 1;
+      const msgIdx = c.messages.push({ role: 'assistant', text: 'Подключаюсь...', isStreaming: true }) - 1;
       renderAiTab();
 
-      const history = c.messages.slice(0, loadingIdx).slice(-8).map(function(m) {
-        return { role: m.role, content: m.text };
-      });
-      const res = await callRealAI([{ role: 'system', content: 'You are Anything AI, a concise helpful assistant.' }].concat(history));
+      let lastRender = 0;
+      try {
+        const res = await callRealAIStream(
+          [{ role: 'system', content: 'You are Anything AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
+          {
+            signal: controller.signal,
+            onChunk: function(partial, isThinking) {
+              const now = Date.now();
+              c.messages[msgIdx].text = isThinking ? 'Размышляю...' : partial;
+              if (now - lastRender > 60) {
+                lastRender = now;
+                if (currentTab === 'ai' && activeAiChat.type === 'general' && activeAiChat.id === c.id) {
+                  renderAiMainMessages();
+                }
+              }
+            }
+          }
+        );
 
-      c.messages[loadingIdx] = res.ok
-        ? { role: 'assistant', text: res.text }
-        : { role: 'assistant', text: res.error, isError: true };
-
-      persist();
-      renderAiMainMessages();
+        if (res.aborted) {
+          const curText = c.messages[msgIdx].text;
+          c.messages[msgIdx] = {
+            role: 'assistant',
+            text: (curText && curText !== 'Подключаюсь...') ? (curText + '\n\n[Остановлено]') : 'Генерация остановлена.'
+          };
+        } else if (!res.ok) {
+          c.messages[msgIdx] = { role: 'assistant', text: res.error, isError: true };
+        } else {
+          c.messages[msgIdx] = { role: 'assistant', text: res.text };
+        }
+      } finally {
+        delete activeRequests[reqKey];
+        updateAiActionButtons();
+        persist();
+        renderAiMainMessages();
+      }
     }
 
     function clearActiveAiChat() {
+      const key = activeAiChat.type + ':' + activeAiChat.id;
+      abortChatRequest(key);
       if (activeAiChat.type === 'file') {
         state.aiChatsByFile[activeAiChat.id] = [];
       } else {
@@ -2197,11 +2462,15 @@
 
     // ==================== PROFILE, AI SETTINGS & FIREBASE SYNC ====================
     function updateAiSettingsVisibility() {
-      const provKey = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
+      const provKey = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
       const prov = AI_PROVIDERS[provKey];
       $('aiCustomFields').classList.toggle('hidden', provKey !== 'custom');
-      $('aiKeylessNote').classList.toggle('hidden', !prov.keyless);
-      $('aiKeyWrap').classList.toggle('hidden', Boolean(prov.keyless));
+      $('aiThinkingWrap').classList.toggle('hidden', !prov.supportsThinkingToggle);
+      if ($('aiThinkingToggleBtn')) {
+        const on = Boolean(state.aiSettings.thinkingEnabled);
+        $('aiThinkingToggleBtn').textContent = on ? 'Вкл' : 'Выкл';
+        $('aiThinkingToggleBtn').className = (on ? 'btn-primary' : 'btn-secondary') + ' px-3 py-1.5 text-xs shrink-0';
+      }
       if ($('aiKeyLabel')) {
         $('aiKeyLabel').textContent = prov.keyOptional ? 'API Key (необязательно)' : 'API Key (' + prov.name + ')';
       }
@@ -2210,14 +2479,14 @@
 
     function onProviderChange() {
       const prov = $('aiProviderSelect').value;
-      state.aiSettings.provider = AI_PROVIDERS[prov] ? prov : 'puter';
+      state.aiSettings.provider = AI_PROVIDERS[prov] ? prov : 'zai';
       state.aiSettings.model = AI_PROVIDERS[state.aiSettings.provider].models[0].id;
       updateAiSettingsVisibility();
       syncModelSelectors();
     }
 
     function renderProfile() {
-      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'puter';
+      const prov = AI_PROVIDERS[state.aiSettings.provider] ? state.aiSettings.provider : 'zai';
       $('aiProviderSelect').value = prov;
       $('aiCustomUrlInput').value = state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions';
       $('aiCustomModelInput').value = state.aiSettings.customModel || 'qwen2.5-coder:7b';
@@ -2250,11 +2519,12 @@
       const urlEl = $('aiCustomUrlInput');
       const cModelEl = $('aiCustomModelInput');
 
-      const prov = (provEl && AI_PROVIDERS[provEl.value]) ? provEl.value : (state.aiSettings.provider || 'puter');
+      const prov = (provEl && AI_PROVIDERS[provEl.value]) ? provEl.value : (state.aiSettings.provider || 'zai');
       state.aiSettings = {
         provider: prov,
         model: (modelEl && modelEl.value) ? modelEl.value : AI_PROVIDERS[prov].models[0].id,
         apiKey: keyEl ? keyEl.value.trim() : (state.aiSettings.apiKey || ''),
+        thinkingEnabled: Boolean(state.aiSettings.thinkingEnabled),
         customUrl: urlEl ? urlEl.value.trim() : (state.aiSettings.customUrl || 'http://localhost:11434/v1/chat/completions'),
         customModel: cModelEl ? cModelEl.value.trim() : (state.aiSettings.customModel || 'qwen2.5-coder:7b')
       };
@@ -2271,9 +2541,11 @@
         $('aiTestStatusText').textContent = 'Проверка ' + provName + '...';
       }
       toast('Проверка ' + provName + '...');
-      const res = await callRealAI([{ role: 'user', content: 'Reply with OK' }]);
+      const t0 = Date.now();
+      const res = await callRealAIStream([{ role: 'user', content: 'Reply with OK' }], { stream: false });
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
       if (res.ok) {
-        const msg = 'Работает (' + provName + '): ' + res.text.slice(0, 48);
+        const msg = 'Работает (' + provName + ', ' + sec + 'с): ' + res.text.slice(0, 40);
         if ($('aiTestStatusText')) {
           $('aiTestStatusText').style.color = 'var(--ok)';
           $('aiTestStatusText').textContent = msg;
@@ -2380,7 +2652,14 @@
           if (d.board) state.board = d.board;
           if (d.aiChatsByFile) state.aiChatsByFile = d.aiChatsByFile;
           if (Array.isArray(d.generalChats)) state.generalChats = d.generalChats;
-          if (d.aiSettings) state.aiSettings = Object.assign(state.aiSettings, d.aiSettings);
+          if (d.aiSettings) {
+            state.aiSettings = Object.assign(state.aiSettings, d.aiSettings);
+            if (!AI_PROVIDERS[state.aiSettings.provider]) {
+              state.aiSettings.provider = 'zai';
+              state.aiSettings.model = 'glm-4.5-flash';
+            }
+          }
+          cleanupStuckMessages();
           persist(true);
           renderHome();
           syncModelSelectors();
